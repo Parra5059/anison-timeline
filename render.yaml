@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: anison-timeline
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Opcional (recomendado para persistir contas/maestria na nuvem):
+      # Configure SUPABASE_URL e SUPABASE_SERVICE_KEY no painel do Render
+      # após rodar supabase/schema.sql no seu projeto gratuito do Supabase.

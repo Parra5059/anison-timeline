@@ -1,0 +1,7 @@
+node_modules/
+dist/
+tools/
+server/.shoe-state.json
+server/.db-data.json
+.DS_Store
+*.log

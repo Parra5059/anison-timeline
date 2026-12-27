@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-26T04:10:41.192Z",
+  "xmlTotal": 254,
+  "excludedByType": 65,
+  "eligible": 189,
+  "matchedCards": 391,
+  "uniqueAnimes": 184,
+  "uniqueFranchises": 112,
+  "deezerYearVerifications": 94,
+  "minYear": 1970,
+  "maxYear": 2026,
+  "skippedCount": 7,
+  "skipped": [
+    {
+      "malId": 62405,
+      "title": "Fujimoto Tatsuki 17-26",
+      "status": "Completed",
+      "reason": "Sem OP com áudio na AnisongDB"
+    },
+    {
+      "malId": 40262,
+      "title": "Haikyuu!! Riku vs. Kuu",
+      "status": "Completed",
+      "reason": "Sem OP com áudio na AnisongDB"
+    },
+    {
+      "malId": 51367,
+      "title": "JoJo no Kimyou na Bouken Part 6: Stone Ocean Part 2",
+      "status": "Completed",
+      "reason": "Sem OP com áudio na AnisongDB"
+    },
+    {
+      "malId": 53273,
+      "title": "JoJo no Kimyou na Bouken Part 6: Stone Ocean Part 3",
+      "status": "Completed",
+      "reason": "Sem OP com áudio na AnisongDB"
+    },
+    {
+      "malId": 48849,
+      "title": "Sonny Boy",
+      "status": "On-Hold",
+      "reason": "Sem OP com áudio na AnisongDB"
+    },
+    {
+      "malId": 61469,
+      "title": "Steel Ball Run: JoJo no Kimyou na Bouken",
+      "status": "Watching",
+      "reason": "Sem OP com áudio na AnisongDB"
+    },
+    {
+      "malId": 39710,
+      "title": "Yesterday wo Utatte",
+      "status": "Completed",
+      "reason": "Sem OP com áudio na AnisongDB"
+    }
+  ],
+  "lastMergedAt": "2026-12-26T04:15:57.555Z",
+  "lastMergedAdded": [
+    "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai. (OP1, 2011)",
+    "Takopii no Genzai (OP1, 2025)"
+  ]
+}
