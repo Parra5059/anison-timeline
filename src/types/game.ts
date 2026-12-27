@@ -117,8 +117,15 @@ export interface GameSettings {
   difficulty: DifficultyId;
   includeDropped: boolean;
   sfxEnabled: boolean;
+  // Decoupled table rules (apply to ANY deck: Top 150, Top 500, Top 1000+, or Lista MAL)
+  trackLimitSec?: number | null;
+  requireExactYear?: boolean;
+  startingCoins?: 1 | 2;
+  op1Only?: boolean;
+  // MyAnimeList deck configuration (when difficulty === 'mal')
   malUsernames?: string[];
   malStatuses?: number[];
+  // Legacy aliases kept for backwards compatibility
   customTrackLimitSec?: number | null;
   customRequireExactYear?: boolean;
 }

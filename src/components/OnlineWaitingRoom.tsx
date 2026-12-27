@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Copy,
@@ -11,17 +11,29 @@ import {
   Wifi,
   Sparkles,
 } from 'lucide-react';
-import type { DifficultyId, OnlineRoomState } from '../types/game';
+import type { AnimeCard, DifficultyId, OnlineRoomState } from '../types/game';
 import { PLAYER_COLORS } from '../utils/decadeTheme';
 import { getEffectivePlayerColor, getVinylSkinById } from '../utils/vinylSkins';
+import {
+  filterCatalogByDifficulty,
+  getEffectiveOp1Only,
+  getEffectiveRequireExactYear,
+  getEffectiveStartingCoins,
+  getEffectiveTrackLimitSec,
+} from '../utils/gameLogic';
 import { VinylDiscVisual } from './VinylDiscVisual';
-import { DEFAULT_MAL_STATUSES, DifficultyModeSelector, MalModePanel } from './MalModePanel';
+import {
+  DEFAULT_MAL_STATUSES,
+  DifficultyModeSelector,
+  MalModePanel,
+  TableRulesPanel,
+} from './MalModePanel';
 import { sfx } from '../utils/sfx';
 
 interface OnlineWaitingRoomProps {
   room: OnlineRoomState;
   myPlayerId: string;
-  totalCatalogCount: number;
+  catalog: AnimeCard[];
   unlockedVinyls?: string[];
   equippedVinylId?: string | null;
   onEquipVinyl?: (vinylId: string | null) => void;
@@ -29,10 +41,12 @@ interface OnlineWaitingRoomProps {
   onUpdateSettings: (data: {
     winTarget?: number;
     difficulty?: DifficultyId;
+    trackLimitSec?: number | null;
+    requireExactYear?: boolean;
+    startingCoins?: 1 | 2;
+    op1Only?: boolean;
     malUsernames?: string[];
     malStatuses?: number[];
-    customTrackLimitSec?: number | null;
-    customRequireExactYear?: boolean;
   }) => void;
   onStartGame: () => void;
   onLeaveRoom: () => void;
@@ -41,7 +55,7 @@ interface OnlineWaitingRoomProps {
 export const OnlineWaitingRoom: React.FC<OnlineWaitingRoomProps> = ({
   room,
   myPlayerId,
-  totalCatalogCount,
+  catalog,
   unlockedVinyls = [],
   equippedVinylId = null,
   onEquipVinyl,
@@ -63,6 +77,15 @@ export const OnlineWaitingRoom: React.FC<OnlineWaitingRoomProps> = ({
   const malPoolSize = room.malPoolSize || 0;
   const malMinNeeded = Math.max(6, room.players.length + 2);
   const malNotReady = activeDifficulty === 'mal' && malPoolSize < malMinNeeded;
+  const op1Only = getEffectiveOp1Only(room.settings);
+  const trackLimitSec = getEffectiveTrackLimitSec(room.settings);
+  const requireExactYear = getEffectiveRequireExactYear(room.settings);
+  const startingCoins = getEffectiveStartingCoins(room.settings) as 1 | 2;
+
+  const activeDeckOpCount = useMemo(() => {
+    if (activeDifficulty === 'mal') return malPoolSize;
+    return filterCatalogByDifficulty(catalog, activeDifficulty, op1Only).length;
+  }, [catalog, activeDifficulty, op1Only, malPoolSize]);
 
   useEffect(() => {
     setMalLoading(false);
@@ -362,19 +385,15 @@ export const OnlineWaitingRoom: React.FC<OnlineWaitingRoomProps> = ({
           </div>
         </div>
 
-        {/* Settings Section (Editable by Host, live-synced to everyone in the room) */}
+        {/* Settings Section: Bloco 1 (Baralho) + Bloco 2 (Regras da Mesa independentes) */}
         <div className="pt-3 border-t border-[#F5EFE4]/10 space-y-3.5">
-          {/* Upgraded Full-Width Mode & Difficulty Selector */}
+          {/* Bloco 1: Baralho (O que toca) */}
           <div className="rounded-2xl bg-[#13110F] border border-[#F5EFE4]/12 p-4 space-y-3.5">
             <DifficultyModeSelector
               value={activeDifficulty}
               editable={isHost}
               onChange={(diff) => onUpdateSettings({ difficulty: diff })}
-              opCountLabel={
-                activeDifficulty === 'mal'
-                  ? `${malPoolSize} OPs carregadas`
-                  : `${totalCatalogCount} OPs no catálogo`
-              }
+              opCountLabel={`${activeDeckOpCount} OPs no baralho`}
             />
 
             {activeDifficulty === 'mal' && (
@@ -390,50 +409,27 @@ export const OnlineWaitingRoom: React.FC<OnlineWaitingRoomProps> = ({
                     ? `Precisa de pelo menos ${malMinNeeded} OPs válidas para iniciar.`
                     : null
                 }
-                trackLimitSec={room.settings.customTrackLimitSec ?? null}
-                requireExactYear={Boolean(room.settings.customRequireExactYear)}
                 onAddUsernames={handleAddMalUsers}
                 onRemoveUsername={handleRemoveMalUser}
                 onToggleStatus={handleToggleMalStatus}
-                onChangeTrackLimitSec={(sec) => onUpdateSettings({ customTrackLimitSec: sec })}
-                onChangeRequireExactYear={(exact) =>
-                  onUpdateSettings({ customRequireExactYear: exact })
-                }
               />
             )}
           </div>
 
-          {/* Win Target Bar */}
-          <div className="rounded-2xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div>
-              <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.18em] text-[#A89E92] block">
-                META PARA VENCER {isHost ? '' : '(HOST)'}
-              </span>
-              <span className="font-mono-tech text-[10px] text-[#7D746A]">
-                Quem chegar primeiro vence a partida
-              </span>
-            </div>
-            <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#0D0B09] border border-[#F5EFE4]/10 sm:w-72">
-              {[10, 15, 20].map((target) => (
-                <button
-                  key={target}
-                  type="button"
-                  disabled={!isHost}
-                  onClick={() => {
-                    sfx.click();
-                    onUpdateSettings({ winTarget: target });
-                  }}
-                  className={`py-2 px-2.5 rounded-lg font-mono-tech text-xs font-extrabold whitespace-nowrap transition ${
-                    room.settings.winTarget === target
-                      ? 'bg-[#F5EFE4] text-[#141210] shadow'
-                      : 'text-[#B7AD9F]'
-                  } ${isHost ? 'cursor-pointer hover:text-[#FFF8EE]' : 'opacity-80 cursor-default'}`}
-                >
-                  {target} fichas
-                </button>
-              ))}
-            </div>
-          </div>
+          {/* Bloco 2: Regras da Mesa (combináveis com qualquer baralho!) */}
+          <TableRulesPanel
+            editable={isHost}
+            trackLimitSec={trackLimitSec}
+            requireExactYear={requireExactYear}
+            op1Only={op1Only}
+            startingCoins={startingCoins}
+            winTarget={room.settings.winTarget}
+            onChangeTrackLimitSec={(sec) => onUpdateSettings({ trackLimitSec: sec })}
+            onChangeRequireExactYear={(exact) => onUpdateSettings({ requireExactYear: exact })}
+            onChangeOp1Only={(v) => onUpdateSettings({ op1Only: v })}
+            onChangeStartingCoins={(c) => onUpdateSettings({ startingCoins: c })}
+            onChangeWinTarget={(t) => onUpdateSettings({ winTarget: t })}
+          />
         </div>
 
         {/* Start Button (Host) or Waiting Indicator (Guests) */}

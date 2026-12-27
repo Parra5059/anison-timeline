@@ -43,16 +43,32 @@ function sanitizeCustomTrackLimitSec(val) {
 
 function getEffectiveTrackLimitSec(settings) {
   if (!settings) return null;
-  if (settings.difficulty === 'hard') return 20;
-  if (settings.difficulty === 'mal') return sanitizeCustomTrackLimitSec(settings.customTrackLimitSec);
+  if ('trackLimitSec' in settings) return sanitizeCustomTrackLimitSec(settings.trackLimitSec);
+  if ('customTrackLimitSec' in settings) {
+    return sanitizeCustomTrackLimitSec(settings.customTrackLimitSec);
+  }
   return null;
 }
 
 function getEffectiveRequireExactYear(settings) {
   if (!settings) return false;
-  if (settings.difficulty === 'hard') return true;
-  if (settings.difficulty === 'mal') return Boolean(settings.customRequireExactYear);
+  if (typeof settings.requireExactYear === 'boolean') return settings.requireExactYear;
+  if (typeof settings.customRequireExactYear === 'boolean') return settings.customRequireExactYear;
   return false;
+}
+
+function getEffectiveStartingCoins(settings) {
+  return settings?.startingCoins === 1 ? 1 : 2;
+}
+
+function getEffectiveOp1Only(settings) {
+  return Boolean(settings?.op1Only);
+}
+
+function getCatalogPoolKey(settings) {
+  const diff = VALID_DIFFICULTIES.has(settings?.difficulty) ? settings.difficulty : 'medium';
+  if (diff === 'mal') return 'mal';
+  return getEffectiveOp1Only(settings) ? `${diff}_op1` : diff;
 }
 
 const CATALOG = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
@@ -74,17 +90,23 @@ function buildDifficultyCatalogs(catalog) {
     .map(([malId]) => malId);
   const top150 = new Set(rankedMalIds.slice(0, 150));
   const top500 = new Set(rankedMalIds.slice(0, 500));
+  const easyAll = catalog.filter((c) => top150.has(c.malId));
+  const mediumAll = catalog.filter((c) => top500.has(c.malId));
   return {
-    easy: catalog.filter((c) => top150.has(c.malId) && c.themeSlug === 'OP1'),
-    medium: catalog.filter((c) => top500.has(c.malId)),
+    easy: easyAll,
+    easy_op1: easyAll.filter((c) => c.themeSlug === 'OP1'),
+    medium: mediumAll,
+    medium_op1: mediumAll.filter((c) => c.themeSlug === 'OP1'),
     hard: catalog,
+    hard_op1: catalog.filter((c) => c.themeSlug === 'OP1'),
   };
 }
 
 const CATALOG_BY_DIFFICULTY = buildDifficultyCatalogs(CATALOG);
+const CATALOG_POOL_KEYS = Object.keys(CATALOG_BY_DIFFICULTY);
 const PLAYER_COLORS = ['#E04F2E', '#E5A93B', '#3BA3B8', '#41B383', '#E06C88', '#6E7BF2'];
 
-// --- Pure 100% Uniform Cryptographic Shuffle (every OP in the active difficulty has exact equal chance) ---
+// --- Pure 100% Uniform Cryptographic Shuffle (every OP in the active pool has exact equal chance) ---
 function shuffleDeck(items) {
   const arr = [...items];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -94,12 +116,8 @@ function shuffleDeck(items) {
   return arr;
 }
 
-// Persistent per-difficulty shoes so songs don't repeat across back-to-back games
-let unplayedShoeByDifficulty = {
-  easy: [],
-  medium: [],
-  hard: [],
-};
+// Persistent per-pool shoes so songs don't repeat across back-to-back games
+let unplayedShoeByDifficulty = Object.fromEntries(CATALOG_POOL_KEYS.map((k) => [k, []]));
 
 function loadShoeState() {
   const pools = CATALOG_BY_DIFFICULTY;
@@ -107,13 +125,13 @@ function loadShoeState() {
     if (fs.existsSync(SHOE_STATE_PATH)) {
       const parsed = JSON.parse(fs.readFileSync(SHOE_STATE_PATH, 'utf8'));
       if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-        for (const diff of ['easy', 'medium', 'hard']) {
-          const validIds = new Set(pools[diff].map((c) => c.id));
-          const list = Array.isArray(parsed[diff])
-            ? parsed[diff].filter((id) => validIds.has(id))
+        for (const key of CATALOG_POOL_KEYS) {
+          const validIds = new Set(pools[key].map((c) => c.id));
+          const list = Array.isArray(parsed[key])
+            ? parsed[key].filter((id) => validIds.has(id))
             : [];
-          unplayedShoeByDifficulty[diff] =
-            list.length > 0 ? list : shuffleDeck(pools[diff].map((c) => c.id));
+          unplayedShoeByDifficulty[key] =
+            list.length > 0 ? list : shuffleDeck(pools[key].map((c) => c.id));
         }
         saveShoeState();
         return;
@@ -122,8 +140,8 @@ function loadShoeState() {
   } catch {
     // Ignore corrupt state
   }
-  for (const diff of ['easy', 'medium', 'hard']) {
-    unplayedShoeByDifficulty[diff] = shuffleDeck(pools[diff].map((c) => c.id));
+  for (const key of CATALOG_POOL_KEYS) {
+    unplayedShoeByDifficulty[key] = shuffleDeck(pools[key].map((c) => c.id));
   }
   saveShoeState();
 }
@@ -140,10 +158,10 @@ function saveShoeState() {
  * Draws `count` uniformly random cards for `difficulty` without repeating
  * any card from recent matches until all openings in that tier are exhausted.
  */
-function drawFromGlobalShoe(count, excludeIds = new Set(), difficulty = 'medium') {
-  const diff = VALID_DIFFICULTIES.has(difficulty) ? difficulty : 'medium';
-  const pool = CATALOG_BY_DIFFICULTY[diff] || CATALOG;
-  let shoe = unplayedShoeByDifficulty[diff] || [];
+function drawFromGlobalShoe(count, excludeIds = new Set(), poolKey = 'medium') {
+  const key = CATALOG_BY_DIFFICULTY[poolKey] ? poolKey : 'medium';
+  const pool = CATALOG_BY_DIFFICULTY[key] || CATALOG;
+  let shoe = unplayedShoeByDifficulty[key] || [];
   const drawn = [];
   let safety = 0;
 
@@ -163,7 +181,7 @@ function drawFromGlobalShoe(count, excludeIds = new Set(), difficulty = 'medium'
     }
   }
 
-  unplayedShoeByDifficulty[diff] = shoe;
+  unplayedShoeByDifficulty[key] = shoe;
   saveShoeState();
   return drawn;
 }
@@ -455,13 +473,20 @@ function getActiveRoomCardIds(room) {
   return ids;
 }
 
+function getFilteredMalCards(room) {
+  const all = room.malCards || [];
+  return getEffectiveOp1Only(room.settings)
+    ? all.filter((c) => c.themeSlug === 'OP1')
+    : all;
+}
+
 function drawNextCard(room) {
   const diff = room.settings?.difficulty || 'medium';
   const exclude = getActiveRoomCardIds(room);
 
   if (diff === 'mal') {
     if (!Array.isArray(room.malShoe) || room.malShoe.length === 0) {
-      const pool = (room.malCards || []).filter((c) => !exclude.has(c.id));
+      const pool = getFilteredMalCards(room).filter((c) => !exclude.has(c.id));
       room.malShoe = shuffleDeck(pool.length > 0 ? pool : room.discardPile || []);
       if (pool.length === 0) room.discardPile = [];
     }
@@ -479,15 +504,16 @@ function drawNextCard(room) {
     return null;
   }
 
-  const [card] = drawFromGlobalShoe(1, exclude, diff);
+  const poolKey = getCatalogPoolKey(room.settings);
+  const [card] = drawFromGlobalShoe(1, exclude, poolKey);
   if (card) return card;
 
-  // Fallback only if literally all cards in this difficulty were used in a single marathon match
+  // Fallback only if literally all cards in this pool were used in a single marathon match
   if (room.discardPile.length > 0) {
     const reshuffled = shuffleDeck(room.discardPile);
     room.discardPile = [];
     const next = reshuffled.shift();
-    unplayedShoeByDifficulty[diff] = reshuffled.map((c) => c.id);
+    unplayedShoeByDifficulty[poolKey] = reshuffled.map((c) => c.id);
     saveShoeState();
     return next || null;
   }
@@ -563,8 +589,8 @@ function serializeRoom(room) {
     roundNumber: room.roundNumber,
     deckCount:
       room.settings?.difficulty === 'mal'
-        ? (room.malShoe?.length || room.malCards?.length || 0)
-        : (unplayedShoeByDifficulty[room.settings?.difficulty || 'medium'] || []).length,
+        ? (room.malShoe?.length || getFilteredMalCards(room).length || 0)
+        : (unplayedShoeByDifficulty[getCatalogPoolKey(room.settings)] || []).length,
     phase: room.phase,
     currentCard: projectCurrentCard(room),
     isBoughtCard: room.isBoughtCard,
@@ -586,7 +612,7 @@ function serializeRoom(room) {
     victoryLoserBoxes: Number(room.victoryLoserBoxes || 0),
     lastPlacedMasteryUpdate: room.lastPlacedMasteryUpdate || null,
     malUsersSummary: room.malUsersSummary || [],
-    malPoolSize: (room.malCards || []).length,
+    malPoolSize: getFilteredMalCards(room).length,
     extraGuessCatalog: room.extraGuessCatalog || [],
     serverNow: Date.now(),
   };
@@ -747,14 +773,14 @@ function checkEarlyChallengeFinish(room) {
 function startMatchInRoom(room) {
   clearRoomTimers(room);
   const diff = room.settings?.difficulty || 'medium';
-  const startingCoins = diff === 'hard' ? 1 : 2;
+  const startingCoins = getEffectiveStartingCoins(room.settings);
   let starters = [];
   if (diff === 'mal') {
-    room.malShoe = shuffleDeck(room.malCards || []);
+    room.malShoe = shuffleDeck(getFilteredMalCards(room));
     starters = room.malShoe.splice(0, room.players.length);
   } else {
     const usedInThisStart = new Set();
-    starters = drawFromGlobalShoe(room.players.length, usedInThisStart, diff);
+    starters = drawFromGlobalShoe(room.players.length, usedInThisStart, getCatalogPoolKey(room.settings));
   }
 
   room.players.forEach((p, idx) => {
@@ -843,10 +869,18 @@ async function handleMessage(ws, raw) {
         difficulty: VALID_DIFFICULTIES.has(msg.difficulty) ? msg.difficulty : 'medium',
         includeDropped: msg.includeDropped !== false,
         sfxEnabled: true,
+        trackLimitSec: sanitizeCustomTrackLimitSec(
+          'trackLimitSec' in msg ? msg.trackLimitSec : msg.customTrackLimitSec
+        ),
+        requireExactYear: Boolean(
+          typeof msg.requireExactYear === 'boolean'
+            ? msg.requireExactYear
+            : msg.customRequireExactYear
+        ),
+        startingCoins: msg.startingCoins === 1 ? 1 : 2,
+        op1Only: Boolean(msg.op1Only),
         malUsernames: normalizeMalUsernames(msg.malUsernames),
         malStatuses: normalizeMalStatuses(msg.malStatuses),
-        customTrackLimitSec: sanitizeCustomTrackLimitSec(msg.customTrackLimitSec),
-        customRequireExactYear: Boolean(msg.customRequireExactYear),
       },
       malCards: [],
       malUsersSummary: [],
@@ -1039,11 +1073,21 @@ async function handleMessage(ws, raw) {
     if ([10, 15, 20].includes(msg.winTarget)) room.settings.winTarget = msg.winTarget;
     if (VALID_DIFFICULTIES.has(msg.difficulty)) room.settings.difficulty = msg.difficulty;
     if (typeof msg.includeDropped === 'boolean') room.settings.includeDropped = msg.includeDropped;
-    if ('customTrackLimitSec' in msg) {
-      room.settings.customTrackLimitSec = sanitizeCustomTrackLimitSec(msg.customTrackLimitSec);
+    if ('trackLimitSec' in msg) {
+      room.settings.trackLimitSec = sanitizeCustomTrackLimitSec(msg.trackLimitSec);
+    } else if ('customTrackLimitSec' in msg) {
+      room.settings.trackLimitSec = sanitizeCustomTrackLimitSec(msg.customTrackLimitSec);
     }
-    if (typeof msg.customRequireExactYear === 'boolean') {
-      room.settings.customRequireExactYear = msg.customRequireExactYear;
+    if (typeof msg.requireExactYear === 'boolean') {
+      room.settings.requireExactYear = msg.requireExactYear;
+    } else if (typeof msg.customRequireExactYear === 'boolean') {
+      room.settings.requireExactYear = msg.customRequireExactYear;
+    }
+    if (msg.startingCoins === 1 || msg.startingCoins === 2) {
+      room.settings.startingCoins = msg.startingCoins;
+    }
+    if (typeof msg.op1Only === 'boolean') {
+      room.settings.op1Only = msg.op1Only;
     }
     const statusesChanged = Array.isArray(msg.malStatuses);
     if (statusesChanged) {
@@ -1068,7 +1112,7 @@ async function handleMessage(ws, raw) {
         );
       }
       const minNeeded = Math.max(6, room.players.length + 2);
-      if ((room.malCards || []).length < minNeeded) {
+      if (getFilteredMalCards(room).length < minNeeded) {
         sendJson(ws, {
           type: 'ERROR',
           message: `Carregue pelo menos ${minNeeded} openings válidas de usuários do MyAnimeList antes de iniciar!`,

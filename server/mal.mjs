@@ -14,7 +14,7 @@ const SEASON_EN_TO_PT = {
   autumn: 'Outono',
 };
 
-const SKIP_MEDIA_TYPES = new Set(['movie', 'music', 'special', 'pv', 'cm', 'tv special']);
+const SKIP_MEDIA_TYPES = new Set(['music', 'pv', 'cm']);
 
 const VALID_MAL_STATUSES = new Set([1, 2, 3, 4, 6]);
 export const DEFAULT_MAL_STATUSES = [1, 2, 3, 4];
@@ -240,8 +240,7 @@ async function fetchSingleMalUserList(username) {
   }
 
   // Keep all valid statuses (1=Watching, 2=Completed, 3=On-Hold, 4=Dropped, 6=Plan to Watch)
-  // so callers can toggle status filters dynamically without re-fetching MAL!
-  // Still exclude movies, music videos, specials, and 1-episode OVAs.
+  // Include TV, ONA, Movie, OVA, and Specials that have playable openings on AnisongDB!
   const filtered = [];
   const seenMal = new Set();
   for (const item of entries) {
@@ -251,8 +250,6 @@ async function fetchSingleMalUserList(username) {
     if (!malId || seenMal.has(malId)) continue;
     const mediaType = String(item.anime_media_type_string || 'TV').toLowerCase();
     if (SKIP_MEDIA_TYPES.has(mediaType)) continue;
-    const eps = Number(item.anime_num_episodes || 0);
-    if (mediaType === 'ova' && eps === 1) continue;
     seenMal.add(malId);
     filtered.push({
       malId,
@@ -352,8 +349,8 @@ export async function resolveMalDeck(rawUsernames, catalogByMalId, rawStatuses) 
     missingMalIds.push(malId);
   }
 
-  // Fetch missing anime openings from AnisongDB in batches of 45 (cap to 250 missing per request for fast UX)
-  const cappedMissing = missingMalIds.slice(0, 250);
+  // Fetch missing anime openings from AnisongDB in batches of 45 (supports Top 1200+, obscure anime, movies & OVAs!)
+  const cappedMissing = missingMalIds.slice(0, 450);
   const songsByMal = new Map();
   for (let i = 0; i < cappedMissing.length; i += 45) {
     const batch = cappedMissing.slice(i, i + 45);

@@ -33,6 +33,7 @@ import {
   filterCatalogByDifficulty,
   findSlotIndexForYear,
   getDifficultyBadgeText,
+  getEffectiveOp1Only,
   getEffectiveRequireExactYear,
   getEffectiveStartingCoins,
   getEffectiveTrackLimitSec,
@@ -444,15 +445,17 @@ export function App() {
     customMalDeck?: AnimeCard[]
   ) => {
     const diff = settings.difficulty || 'medium';
+    const op1Only = getEffectiveOp1Only(settings);
     let shuffled: AnimeCard[];
     if (diff === 'mal') {
-      const malPool = customMalDeck && customMalDeck.length > 0 ? customMalDeck : localCustomMalDeck;
+      const rawPool = customMalDeck && customMalDeck.length > 0 ? customMalDeck : localCustomMalDeck;
       if (customMalDeck && customMalDeck.length > 0) {
         setLocalCustomMalDeck(customMalDeck);
       }
+      const malPool = op1Only ? rawPool.filter((c) => c.themeSlug === 'OP1') : rawPool;
       shuffled = shuffleDeck(malPool);
     } else {
-      const filteredPool = filterCatalogByDifficulty(CATALOG, diff);
+      const filteredPool = filterCatalogByDifficulty(CATALOG, diff, op1Only);
       shuffled = buildUniformNonRepeatingDeck(filteredPool);
     }
     const startingCoins = getEffectiveStartingCoins(settings);
@@ -972,7 +975,7 @@ export function App() {
       <OnlineWaitingRoom
         room={online.room}
         myPlayerId={online.myPlayerId}
-        totalCatalogCount={catalogStats.total}
+        catalog={CATALOG}
         unlockedVinyls={auth.account?.unlockedVinyls || []}
         equippedVinylId={auth.account?.equippedVinylId || null}
         onEquipVinyl={(vId) => {

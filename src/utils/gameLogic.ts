@@ -18,9 +18,9 @@ export interface DifficultyConfig {
 export const DIFFICULTY_CONFIGS: Record<DifficultyId, DifficultyConfig> = {
   easy: {
     id: 'easy',
-    label: 'Fácil',
-    shortDesc: 'Top 150 · só OP1',
-    detail: '150 animes mais populares (só OP1) · Música inteira · 2 moedas',
+    label: 'Top 150',
+    shortDesc: 'Mais famosos',
+    detail: 'Os 150 animes mais populares do MyAnimeList (inclui filmes e OVAs com OP)',
     startingCoins: 2,
     trackLimitSec: null,
     requireExactYear: false,
@@ -29,9 +29,9 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyId, DifficultyConfig> = {
   },
   medium: {
     id: 'medium',
-    label: 'Médio',
-    shortDesc: 'Top 500 · OPs',
-    detail: '500 animes mais populares (todas as OPs) · Música inteira · 2 moedas',
+    label: 'Top 500',
+    shortDesc: 'Populares MAL',
+    detail: 'Os 500 animes mais populares do MyAnimeList (inclui filmes e OVAs com OP)',
     startingCoins: 2,
     trackLimitSec: null,
     requireExactYear: false,
@@ -40,20 +40,20 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyId, DifficultyConfig> = {
   },
   hard: {
     id: 'hard',
-    label: 'Difícil',
-    shortDesc: 'Tudo · 20s',
-    detail: 'Catálogo inteiro · 20s por música · 1 moeda · Ano exato · +50% ¥',
-    startingCoins: 1,
-    trackLimitSec: 20,
-    requireExactYear: true,
-    yenMultiplier: 1.5,
+    label: 'Top 1000+',
+    shortDesc: 'Catálogo inteiro',
+    detail: 'Catálogo completo (Top 1000+ do MyAnimeList + sua lista, filmes e OVAs)',
+    startingCoins: 2,
+    trackLimitSec: null,
+    requireExactYear: false,
+    yenMultiplier: 1,
     accentHex: '#E04F2E',
   },
   mal: {
     id: 'mal',
     label: 'Lista MAL',
-    shortDesc: 'Usuários do MAL',
-    detail: 'Cole nomes de usuário do MyAnimeList e personalize tempo e ano exato',
+    shortDesc: 'Por usuário',
+    detail: 'Mistura as listas públicas do MyAnimeList (funciona até com animes fora do Top 1000!)',
     startingCoins: 2,
     trackLimitSec: null,
     requireExactYear: false,
@@ -70,8 +70,11 @@ export const DIFFICULTY_LIST: DifficultyConfig[] = [
 ];
 
 export function getEffectiveTrackLimitSec(settings: Partial<GameSettings>): number | null {
-  if (settings.difficulty === 'hard') return 20;
-  if (settings.difficulty === 'mal') {
+  if ('trackLimitSec' in settings) {
+    const t = Number(settings.trackLimitSec);
+    return Number.isFinite(t) && t > 0 ? t : null;
+  }
+  if ('customTrackLimitSec' in settings && settings.customTrackLimitSec !== undefined) {
     const t = Number(settings.customTrackLimitSec);
     return Number.isFinite(t) && t > 0 ? t : null;
   }
@@ -79,13 +82,17 @@ export function getEffectiveTrackLimitSec(settings: Partial<GameSettings>): numb
 }
 
 export function getEffectiveRequireExactYear(settings: Partial<GameSettings>): boolean {
-  if (settings.difficulty === 'hard') return true;
-  if (settings.difficulty === 'mal') return Boolean(settings.customRequireExactYear);
+  if (typeof settings.requireExactYear === 'boolean') return settings.requireExactYear;
+  if (typeof settings.customRequireExactYear === 'boolean') return settings.customRequireExactYear;
   return false;
 }
 
 export function getEffectiveStartingCoins(settings: Partial<GameSettings>): number {
-  return settings.difficulty === 'hard' ? 1 : 2;
+  return settings.startingCoins === 1 ? 1 : 2;
+}
+
+export function getEffectiveOp1Only(settings: Partial<GameSettings>): boolean {
+  return Boolean(settings.op1Only);
 }
 
 export function getEffectiveYenMultiplier(settings: Partial<GameSettings>): number {
@@ -95,47 +102,44 @@ export function getEffectiveYenMultiplier(settings: Partial<GameSettings>): numb
 export function getDifficultyBadgeText(settings: Partial<GameSettings>): string {
   const diff = settings.difficulty || 'medium';
   const cfg = DIFFICULTY_CONFIGS[diff] || DIFFICULTY_CONFIGS.medium;
+  const parts = [cfg.label.toUpperCase()];
+  if (getEffectiveOp1Only(settings)) parts.push('SÓ OP1');
   const limit = getEffectiveTrackLimitSec(settings);
-  const exact = getEffectiveRequireExactYear(settings);
-  if (diff === 'mal') {
-    const parts = ['LISTA MAL'];
-    if (limit) parts.push(`${limit}S`);
-    if (exact) parts.push('ANO EXATO');
-    return parts.join(' · ');
-  }
-  return `${cfg.label}${limit ? ` · ${limit}S` : ''}`;
+  if (limit) parts.push(`${limit}S`);
+  if (getEffectiveRequireExactYear(settings)) parts.push('ANO EXATO');
+  return parts.join(' · ');
 }
 
 /**
- * Filters the catalog according to difficulty:
- * - easy: Top 150 most popular anime, OP1 only
- * - medium: Top 500 most popular anime, all openings
- * - hard: Full catalog (all anime, all openings)
+ * Filters the catalog according to deck tier + optional op1Only toggle:
+ * - easy: Top 150 most popular anime
+ * - medium: Top 500 most popular anime
+ * - hard: Full catalog (Top 1000+ anime)
  */
 export function filterCatalogByDifficulty(
   catalog: AnimeCard[],
-  difficulty: DifficultyId = 'medium'
+  difficulty: DifficultyId = 'medium',
+  op1Only = false
 ): AnimeCard[] {
-  if (difficulty === 'hard') return catalog;
-
-  const popByMal = new Map<number, number>();
-  for (const c of catalog) {
-    const p = Number(c.popularity || 0);
-    if (p > (popByMal.get(c.malId) || 0)) {
-      popByMal.set(c.malId, p);
+  let pool: AnimeCard[] = catalog;
+  if (difficulty === 'easy' || difficulty === 'medium') {
+    const popByMal = new Map<number, number>();
+    for (const c of catalog) {
+      const p = Number(c.popularity || 0);
+      if (p > (popByMal.get(c.malId) || 0)) {
+        popByMal.set(c.malId, p);
+      }
     }
-  }
-  const ranked = [...popByMal.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .map(([malId]) => malId);
+    const ranked = [...popByMal.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([malId]) => malId);
 
-  if (difficulty === 'easy') {
-    const top150 = new Set(ranked.slice(0, 150));
-    return catalog.filter((c) => top150.has(c.malId) && c.themeSlug === 'OP1');
+    const limit = difficulty === 'easy' ? 150 : 500;
+    const topSet = new Set(ranked.slice(0, limit));
+    pool = catalog.filter((c) => topSet.has(c.malId));
   }
 
-  const top500 = new Set(ranked.slice(0, 500));
-  return catalog.filter((c) => top500.has(c.malId));
+  return op1Only ? pool.filter((c) => c.themeSlug === 'OP1') : pool;
 }
 
 export function findSlotIndexForYear(timeline: AnimeCard[], year: number): number {

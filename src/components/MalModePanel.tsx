@@ -4,14 +4,17 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  Coins,
   Crosshair,
   Disc3,
   Filter,
   Flame,
   ListMusic,
   Loader2,
+  Music,
   Plus,
   Sparkles,
+  Trophy,
   Users,
   X,
 } from 'lucide-react';
@@ -82,9 +85,9 @@ const MODE_META: Record<
   DifficultyId,
   { icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; subtitle: string }
 > = {
-  easy: { icon: Sparkles, subtitle: 'Top 150 · OP1' },
-  medium: { icon: Disc3, subtitle: 'Top 500 · OPs' },
-  hard: { icon: Flame, subtitle: 'Tudo · 20s' },
+  easy: { icon: Sparkles, subtitle: 'Mais famosos' },
+  medium: { icon: Disc3, subtitle: 'Populares MAL' },
+  hard: { icon: Flame, subtitle: 'Catálogo inteiro' },
   mal: { icon: ListMusic, subtitle: 'Por usuário' },
 };
 
@@ -109,7 +112,7 @@ export const DifficultyModeSelector: React.FC<DifficultyModeSelectorProps> = ({
     <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.18em] text-[#A89E92]">
-          MODO & DIFICULDADE {!editable && '(HOST)'}
+          BARALHO (O QUE TOCA) {!editable && '(HOST)'}
         </span>
         {headerRight ||
           (opCountLabel ? (
@@ -210,13 +213,9 @@ interface MalModePanelProps {
   totalOps: number;
   isLoading: boolean;
   error: string | null;
-  trackLimitSec: number | null;
-  requireExactYear: boolean;
   onAddUsernames: (rawInput: string) => void;
   onRemoveUsername: (username: string) => void;
   onToggleStatus: (statusId: number) => void;
-  onChangeTrackLimitSec: (sec: number | null) => void;
-  onChangeRequireExactYear: (exact: boolean) => void;
 }
 
 export const MalModePanel: React.FC<MalModePanelProps> = ({
@@ -227,13 +226,9 @@ export const MalModePanel: React.FC<MalModePanelProps> = ({
   totalOps,
   isLoading,
   error,
-  trackLimitSec,
-  requireExactYear,
   onAddUsernames,
   onRemoveUsername,
   onToggleStatus,
-  onChangeTrackLimitSec,
-  onChangeRequireExactYear,
 }) => {
   const [inputValue, setInputValue] = useState('');
   const activeStatusSet = new Set(statuses.length > 0 ? statuses : DEFAULT_MAL_STATUSES);
@@ -252,7 +247,7 @@ export const MalModePanel: React.FC<MalModePanelProps> = ({
       {/* Subtle MAL Cobalt Top Accent Line */}
       <div className="h-[2.5px] w-full bg-gradient-to-r from-[#2E51A2] via-[#7EA6FF] to-[#2E51A2]" />
 
-      <div className="p-3.5 sm:p-4 space-y-3.5">
+      <div className="p-3.5 sm:p-4 space-y-3">
         {/* Section 1: MAL Usernames */}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -272,7 +267,7 @@ export const MalModePanel: React.FC<MalModePanelProps> = ({
               </span>
             ) : (
               <span className="font-mono-tech text-[10px] text-[#7D8BA8]">
-                Perfis públicos · até 10 usuários
+                Perfis públicos · funciona com qualquer ranking
               </span>
             )}
           </div>
@@ -367,8 +362,8 @@ export const MalModePanel: React.FC<MalModePanelProps> = ({
           )}
         </div>
 
-        {/* Section 2: MAL Status Filter (Watching / Completed / On-Hold / Dropped / Plan to Watch) */}
-        <div className="pt-3 border-t border-[#5B8DEF]/18 space-y-2">
+        {/* Section 2: MAL Status Filter */}
+        <div className="pt-2.5 border-t border-[#5B8DEF]/18 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.15em] text-[#9FB2D8]">
               <Filter className="w-3 h-3 text-[#7EA6FF]" />
@@ -431,79 +426,211 @@ export const MalModePanel: React.FC<MalModePanelProps> = ({
             })}
           </div>
         </div>
+      </div>
+    </div>
+  );
+};
 
-        {/* Section 3: Time Limit + Exact Year Rule side-by-side */}
-        <div className="pt-3 border-t border-[#5B8DEF]/18 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {/* Tempo da Música */}
-          <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.15em] text-[#9FB2D8]">
-              <Clock className="w-3 h-3 text-[#7EA6FF]" />
-              TEMPO DA MÚSICA
-            </span>
-            <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-[#0A0E17] border border-[#5B8DEF]/20">
-              {MAL_TIME_OPTIONS.map((opt) => {
-                const active = trackLimitSec === opt.value;
-                return (
-                  <button
-                    key={String(opt.value)}
-                    type="button"
-                    disabled={!editable}
-                    onClick={() => {
-                      sfx.click();
-                      onChangeTrackLimitSec(opt.value);
-                    }}
-                    className={`py-1.5 px-1 rounded-lg font-mono-tech text-[10.5px] font-bold transition-all ${
-                      active
-                        ? 'bg-[#2E51A2] text-[#FFF8EE] shadow-[0_2px_10px_rgba(46,81,162,0.55)]'
-                        : 'text-[#8495B8] hover:text-[#DCE8FF]'
-                    } ${editable ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
+interface TableRulesPanelProps {
+  editable: boolean;
+  trackLimitSec: number | null;
+  requireExactYear: boolean;
+  op1Only: boolean;
+  startingCoins: 1 | 2;
+  winTarget: number;
+  onChangeTrackLimitSec: (sec: number | null) => void;
+  onChangeRequireExactYear: (exact: boolean) => void;
+  onChangeOp1Only: (op1Only: boolean) => void;
+  onChangeStartingCoins: (coins: 1 | 2) => void;
+  onChangeWinTarget: (target: number) => void;
+}
+
+export const TableRulesPanel: React.FC<TableRulesPanelProps> = ({
+  editable,
+  trackLimitSec,
+  requireExactYear,
+  op1Only,
+  startingCoins,
+  winTarget,
+  onChangeTrackLimitSec,
+  onChangeRequireExactYear,
+  onChangeOp1Only,
+  onChangeStartingCoins,
+  onChangeWinTarget,
+}) => {
+  return (
+    <div className="rounded-2xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5 sm:p-4 space-y-3.5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.18em] text-[#A89E92]">
+          REGRAS DA MESA {!editable && '(HOST)'}
+        </span>
+        <span className="font-mono-tech text-[9.5px] text-[#7D746A]">
+          Combine livremente com qualquer baralho
+        </span>
+      </div>
+
+      {/* Row 1: Tempo da Música + Regra do Ano */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="space-y-1.5">
+          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-[#B7AD9F]">
+            <Clock className="w-3 h-3 text-[#E5A93B]" />
+            TEMPO DA MÚSICA
+          </span>
+          <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-[#0C0A09] border border-[#F5EFE4]/10">
+            {MAL_TIME_OPTIONS.map((opt) => {
+              const active = trackLimitSec === opt.value;
+              return (
+                <button
+                  key={String(opt.value)}
+                  type="button"
+                  disabled={!editable}
+                  onClick={() => {
+                    sfx.click();
+                    onChangeTrackLimitSec(opt.value);
+                  }}
+                  className={`py-1.5 px-1 rounded-lg font-mono-tech text-[10.5px] font-bold transition-all ${
+                    active
+                      ? 'bg-[#E5A93B] text-[#17120A] shadow'
+                      : 'text-[#9A9084] hover:text-[#FFF8EE]'
+                  } ${editable ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
           </div>
+        </div>
 
-          {/* Regra do Ano */}
-          <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.15em] text-[#9FB2D8]">
-              <Crosshair className="w-3 h-3 text-[#E5A93B]" />
-              REGRA DO ANO
-            </span>
-            <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0A0E17] border border-[#5B8DEF]/20">
-              <button
-                type="button"
-                disabled={!editable}
-                onClick={() => {
-                  sfx.click();
-                  onChangeRequireExactYear(false);
-                }}
-                className={`py-1.5 px-2 rounded-lg font-mono-tech text-[10.5px] font-bold transition-all ${
-                  !requireExactYear
-                    ? 'bg-[#22473B] text-[#B8F5DB] border border-[#38C172]/45'
-                    : 'text-[#8495B8] hover:text-[#DCE8FF] border border-transparent'
-                } ${editable ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
-              >
-                Linha do Tempo
-              </button>
+        <div className="space-y-1.5">
+          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-[#B7AD9F]">
+            <Crosshair className="w-3 h-3 text-[#E04F2E]" />
+            REGRA DO ANO
+          </span>
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0C0A09] border border-[#F5EFE4]/10">
+            <button
+              type="button"
+              disabled={!editable}
+              onClick={() => {
+                sfx.click();
+                onChangeRequireExactYear(false);
+              }}
+              className={`py-1.5 px-2 rounded-lg font-mono-tech text-[10.5px] font-bold transition-all border ${
+                !requireExactYear
+                  ? 'bg-[#213B31] border-[#41B383]/55 text-[#A8F5D4]'
+                  : 'border-transparent text-[#9A9084] hover:text-[#FFF8EE]'
+              } ${editable ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
+            >
+              Linha do Tempo
+            </button>
+            <button
+              type="button"
+              disabled={!editable}
+              onClick={() => {
+                sfx.click();
+                onChangeRequireExactYear(true);
+              }}
+              className={`py-1.5 px-2 rounded-lg font-mono-tech text-[10.5px] font-bold transition-all border ${
+                requireExactYear
+                  ? 'bg-[#421C15] border-[#E04F2E]/60 text-[#FFD0C4]'
+                  : 'border-transparent text-[#9A9084] hover:text-[#FFF8EE]'
+              } ${editable ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
+            >
+              Ano Exato +50%¥
+            </button>
+          </div>
+        </div>
+      </div>
 
-              <button
-                type="button"
-                disabled={!editable}
-                onClick={() => {
-                  sfx.click();
-                  onChangeRequireExactYear(true);
-                }}
-                className={`py-1.5 px-2 rounded-lg font-mono-tech text-[10.5px] font-bold transition-all ${
-                  requireExactYear
-                    ? 'bg-[#4A1F18] text-[#FFD0C4] border border-[#E04F2E]/55'
-                    : 'text-[#8495B8] hover:text-[#DCE8FF] border border-transparent'
-                } ${editable ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
-              >
-                Ano Exato +50%¥
-              </button>
-            </div>
+      {/* Row 2: Openings + Moedas Iniciais + Meta */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="space-y-1.5">
+          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-[#B7AD9F]">
+            <Music className="w-3 h-3 text-[#5B8DEF]" />
+            OPENINGS
+          </span>
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0C0A09] border border-[#F5EFE4]/10">
+            <button
+              type="button"
+              disabled={!editable}
+              onClick={() => {
+                sfx.click();
+                onChangeOp1Only(false);
+              }}
+              className={`py-1.5 px-2 rounded-lg font-mono-tech text-[10.5px] font-bold transition-all ${
+                !op1Only ? 'bg-[#F5EFE4] text-[#141210] shadow' : 'text-[#9A9084] hover:text-[#FFF8EE]'
+              } ${editable ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
+            >
+              Todas
+            </button>
+            <button
+              type="button"
+              disabled={!editable}
+              onClick={() => {
+                sfx.click();
+                onChangeOp1Only(true);
+              }}
+              className={`py-1.5 px-2 rounded-lg font-mono-tech text-[10.5px] font-bold transition-all ${
+                op1Only ? 'bg-[#F5EFE4] text-[#141210] shadow' : 'text-[#9A9084] hover:text-[#FFF8EE]'
+              } ${editable ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
+            >
+              Só OP1
+            </button>
+          </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-[#B7AD9F]">
+            <Coins className="w-3 h-3 text-[#F7D78C]" />
+            MOEDAS INICIAIS
+          </span>
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0C0A09] border border-[#F5EFE4]/10">
+            {([2, 1] as const).map((c) => {
+              const active = startingCoins === c;
+              return (
+                <button
+                  key={c}
+                  type="button"
+                  disabled={!editable}
+                  onClick={() => {
+                    sfx.click();
+                    onChangeStartingCoins(c);
+                  }}
+                  className={`py-1.5 px-2 rounded-lg font-mono-tech text-[10.5px] font-bold transition-all ${
+                    active ? 'bg-[#F5EFE4] text-[#141210] shadow' : 'text-[#9A9084] hover:text-[#FFF8EE]'
+                  } ${editable ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
+                >
+                  {c} {c === 1 ? 'moeda' : 'moedas'}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-[#B7AD9F]">
+            <Trophy className="w-3 h-3 text-[#41B383]" />
+            META P/ VENCER
+          </span>
+          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0C0A09] border border-[#F5EFE4]/10">
+            {[10, 15, 20].map((target) => {
+              const active = winTarget === target;
+              return (
+                <button
+                  key={target}
+                  type="button"
+                  disabled={!editable}
+                  onClick={() => {
+                    sfx.click();
+                    onChangeWinTarget(target);
+                  }}
+                  className={`py-1.5 px-1 rounded-lg font-mono-tech text-[10.5px] font-bold whitespace-nowrap transition-all ${
+                    active ? 'bg-[#F5EFE4] text-[#141210] shadow' : 'text-[#9A9084] hover:text-[#FFF8EE]'
+                  } ${editable ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
+                >
+                  {target}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
