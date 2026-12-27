@@ -26,11 +26,11 @@ import type { AccountProfile, AnimeCard, DifficultyId, GameSettings, GameState, 
 import { PLAYER_COLORS } from '../utils/decadeTheme';
 import { FRANCHISE_ARTS, RARITY_TIERS } from '../utils/cardArts';
 import { getEffectivePlayerColor, VINYL_SKINS } from '../utils/vinylSkins';
-import { DIFFICULTY_CONFIGS, DIFFICULTY_LIST, filterCatalogByDifficulty } from '../utils/gameLogic';
+import { DIFFICULTY_CONFIGS, filterCatalogByDifficulty } from '../utils/gameLogic';
 import { CoinIcon } from './CoinBadge';
 import { VinylSleeveCard } from './VinylSleeveCard';
 import { VinylDiscVisual } from './VinylDiscVisual';
-import { MalModePanel } from './MalModePanel';
+import { DEFAULT_MAL_STATUSES, DifficultyModeSelector, MalModePanel } from './MalModePanel';
 import { sfx } from '../utils/sfx';
 
 interface LobbyPlayerDraft {
@@ -118,11 +118,12 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
     { name: 'Jogador 2', color: PLAYER_COLORS[1].hex },
   ]);
 
-  // Shared game settings
+  // Local game settings (Online rooms configure difficulty/MAL/target inside the waiting room!)
   const [winTarget, setWinTarget] = useState<number>(10);
   const [difficulty, setDifficulty] = useState<DifficultyId>('medium');
   const [malUsernames, setMalUsernames] = useState<string[]>([]);
   const [malUsersSummary, setMalUsersSummary] = useState<MalUserSummary[]>([]);
+  const [malStatuses, setMalStatuses] = useState<number[]>(DEFAULT_MAL_STATUSES);
   const [malCards, setMalCards] = useState<AnimeCard[]>([]);
   const [malLoading, setMalLoading] = useState<boolean>(false);
   const [malError, setMalError] = useState<string | null>(null);
@@ -132,7 +133,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
   const [previewComboWins, setPreviewComboWins] = useState<0 | 50 | 100>(0);
   const [enteringIchiraku, setEnteringIchiraku] = useState<boolean>(false);
 
-  const fetchMalDeckForUsers = async (nextUsers: string[]) => {
+  const fetchMalDeckForUsers = async (nextUsers: string[], nextStatuses: number[] = malStatuses) => {
     setMalUsernames(nextUsers);
     setMalError(null);
     if (nextUsers.length === 0) {
@@ -145,7 +146,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
       const res = await fetch('/api/mal/fetch', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ usernames: nextUsers }),
+        body: JSON.stringify({ usernames: nextUsers, statuses: nextStatuses }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -156,12 +157,24 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
       setMalUsersSummary(data.users || []);
       setMalCards(data.cards || []);
       if ((data.cards || []).length === 0) {
-        setMalError('Nenhuma opening jogável encontrada para esses usuários.');
+        setMalError('Nenhuma opening jogável encontrada para os filtros selecionados.');
       }
     } catch {
       setMalError('Falha de rede ao consultar o MyAnimeList.');
     } finally {
       setMalLoading(false);
+    }
+  };
+
+  const handleToggleMalStatus = (statusId: number) => {
+    const exists = malStatuses.includes(statusId);
+    if (exists && malStatuses.length <= 1) return;
+    const next = exists
+      ? malStatuses.filter((s) => s !== statusId)
+      : [...malStatuses, statusId].sort((a, b) => a - b);
+    setMalStatuses(next);
+    if (malUsernames.length > 0) {
+      void fetchMalDeckForUsers(malUsernames, next);
     }
   };
 
@@ -269,6 +282,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
         includeDropped: true,
         sfxEnabled: true,
         malUsernames: difficulty === 'mal' ? malUsernames : undefined,
+        malStatuses: difficulty === 'mal' ? malStatuses : undefined,
         customTrackLimitSec: difficulty === 'mal' ? malTrackLimitSec : null,
         customRequireExactYear: difficulty === 'mal' ? malRequireExactYear : false,
       },
@@ -281,12 +295,9 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
     onCreateOnlineRoom({
       playerName: myName.trim() || 'Host',
       color: myColor,
-      winTarget,
-      difficulty,
+      winTarget: 10,
+      difficulty: 'medium',
       includeDropped: true,
-      malUsernames: difficulty === 'mal' ? malUsernames : undefined,
-      customTrackLimitSec: difficulty === 'mal' ? malTrackLimitSec : null,
-      customRequireExactYear: difficulty === 'mal' ? malRequireExactYear : false,
     });
   };
 
@@ -458,7 +469,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                   MOEDAS INICIAIS
                 </p>
                 <p className="font-mono-tech font-bold text-xl text-[#F7D78C] mt-0.5 flex items-center gap-1">
-                  <CoinIcon size="xs" /> {activeDiffCfg.startingCoins}
+                  <CoinIcon size="xs" /> {mode === 'local' ? activeDiffCfg.startingCoins : 2}
                 </p>
                 <p className="font-mono-tech text-[10px] text-[#B7AD9F]">sem limite</p>
               </div>
@@ -666,95 +677,6 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                 <span className="flex-1 h-[1px] bg-[#F5EFE4]/10" />
               </div>
 
-              {/* Match Options for Create Room: Difficulty + Win Target */}
-              <div className="space-y-3">
-                <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3">
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084]">
-                      DIFICULDADE / MODO
-                    </span>
-                    <span className="font-mono-tech text-[10px] text-[#E5A93B]">
-                      {difficultyCounts[difficulty]} OPs no baralho
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {DIFFICULTY_LIST.map((d) => {
-                      const active = difficulty === d.id;
-                      return (
-                        <button
-                          key={d.id}
-                          type="button"
-                          onClick={() => {
-                            sfx.click();
-                            setDifficulty(d.id);
-                          }}
-                          className={`py-2 px-1.5 rounded-lg text-center transition cursor-pointer border ${
-                            active
-                              ? 'bg-[#26201B] text-[#FFF8EE] shadow'
-                              : 'bg-[#1D1916] border-transparent text-[#B7AD9F] hover:text-[#FFF8EE]'
-                          }`}
-                          style={active ? { borderColor: d.accentHex } : undefined}
-                        >
-                          <span
-                            className="font-mono-tech text-[11px] font-extrabold block"
-                            style={{ color: active ? d.accentHex : undefined }}
-                          >
-                            {d.label}
-                          </span>
-                          <span className="font-mono-tech text-[9px] opacity-80 block mt-0.5 truncate">
-                            {d.shortDesc}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="font-mono-tech text-[10px] text-[#B7AD9F] mt-2 leading-snug">
-                    {activeDiffCfg.detail}
-                  </p>
-                  {difficulty === 'mal' && (
-                    <MalModePanel
-                      editable
-                      usernames={malUsernames}
-                      usersSummary={malUsersSummary}
-                      totalOps={malCards.length}
-                      isLoading={malLoading}
-                      error={malError}
-                      trackLimitSec={malTrackLimitSec}
-                      requireExactYear={malRequireExactYear}
-                      onAddUsernames={handleAddMalUsernames}
-                      onRemoveUsername={handleRemoveMalUsername}
-                      onChangeTrackLimitSec={setMalTrackLimitSec}
-                      onChangeRequireExactYear={setMalRequireExactYear}
-                    />
-                  )}
-                </div>
-
-                <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3">
-                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084] block mb-2">
-                    META PARA VENCER
-                  </span>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[10, 15, 20].map((target) => (
-                      <button
-                        key={target}
-                        type="button"
-                        onClick={() => {
-                          sfx.click();
-                          setWinTarget(target);
-                        }}
-                        className={`py-2 px-2 rounded-lg font-mono-tech text-xs font-bold whitespace-nowrap transition cursor-pointer ${
-                          winTarget === target
-                            ? 'bg-[#F5EFE4] text-[#141210]'
-                            : 'bg-[#1D1916] text-[#B7AD9F] hover:text-[#FFF8EE]'
-                        }`}
-                      >
-                        {target} fichas
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
               <button
                 type="button"
                 disabled={isConnecting}
@@ -764,6 +686,10 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                 <Wifi className="w-5 h-5" />
                 {isConnecting ? 'Conectando à sala...' : 'Criar Sala Online (até 4 Jogadores)'}
               </button>
+
+              <p className="text-center font-mono-tech text-[10px] text-[#9A9084]">
+                Dificuldade, Lista MAL e meta de fichas são configurados dentro da sala pelo Host
+              </p>
             </div>
           ) : (
             /* === TAB 2: LOCAL PASS-AND-PLAY === */
@@ -874,54 +800,19 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
 
               {/* Match Options: Difficulty + Win Target */}
               <div className="space-y-3 mb-6">
-                <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3">
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084]">
-                      DIFICULDADE / MODO
-                    </span>
-                    <span className="font-mono-tech text-[10px] text-[#E5A93B]">
-                      {difficultyCounts[difficulty]} OPs no baralho
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {DIFFICULTY_LIST.map((d) => {
-                      const active = difficulty === d.id;
-                      return (
-                        <button
-                          key={d.id}
-                          type="button"
-                          onClick={() => {
-                            sfx.click();
-                            setDifficulty(d.id);
-                          }}
-                          className={`py-2 px-1.5 rounded-lg text-center transition cursor-pointer border ${
-                            active
-                              ? 'bg-[#26201B] text-[#FFF8EE] shadow'
-                              : 'bg-[#1D1916] border-transparent text-[#B7AD9F] hover:text-[#FFF8EE]'
-                          }`}
-                          style={active ? { borderColor: d.accentHex } : undefined}
-                        >
-                          <span
-                            className="font-mono-tech text-[11px] font-extrabold block"
-                            style={{ color: active ? d.accentHex : undefined }}
-                          >
-                            {d.label}
-                          </span>
-                          <span className="font-mono-tech text-[9px] opacity-80 block mt-0.5 truncate">
-                            {d.shortDesc}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="font-mono-tech text-[10px] text-[#B7AD9F] mt-2 leading-snug">
-                    {activeDiffCfg.detail}
-                  </p>
+                <div className="rounded-2xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5 space-y-3">
+                  <DifficultyModeSelector
+                    value={difficulty}
+                    editable
+                    onChange={setDifficulty}
+                    opCountLabel={`${difficultyCounts[difficulty]} OPs`}
+                  />
                   {difficulty === 'mal' && (
                     <MalModePanel
                       editable
                       usernames={malUsernames}
                       usersSummary={malUsersSummary}
+                      statuses={malStatuses}
                       totalOps={malCards.length}
                       isLoading={malLoading}
                       error={malError}
@@ -929,17 +820,18 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                       requireExactYear={malRequireExactYear}
                       onAddUsernames={handleAddMalUsernames}
                       onRemoveUsername={handleRemoveMalUsername}
+                      onToggleStatus={handleToggleMalStatus}
                       onChangeTrackLimitSec={setMalTrackLimitSec}
                       onChangeRequireExactYear={setMalRequireExactYear}
                     />
                   )}
                 </div>
 
-                <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3">
-                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084] block mb-2">
+                <div className="rounded-2xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5">
+                  <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.18em] text-[#A89E92] block mb-2">
                     META PARA VENCER
                   </span>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#0D0B09] border border-[#F5EFE4]/10">
                     {[10, 15, 20].map((target) => (
                       <button
                         key={target}
@@ -948,10 +840,10 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                           sfx.click();
                           setWinTarget(target);
                         }}
-                        className={`py-2 px-2 rounded-lg font-mono-tech text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                        className={`py-2 px-2 rounded-lg font-mono-tech text-xs font-extrabold whitespace-nowrap transition cursor-pointer ${
                           winTarget === target
-                            ? 'bg-[#F5EFE4] text-[#141210]'
-                            : 'bg-[#1D1916] text-[#B7AD9F] hover:text-[#FFF8EE]'
+                            ? 'bg-[#F5EFE4] text-[#141210] shadow'
+                            : 'text-[#B7AD9F] hover:text-[#FFF8EE]'
                         }`}
                       >
                         {target} fichas
@@ -977,8 +869,9 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
 
           <p className="mt-3.5 text-center font-mono-tech text-[10px] text-[#8F8579] flex items-center justify-center gap-1.5">
             <Sparkles className="w-3 h-3 text-[#E5A93B]" />
-            Cada jogador começa com 1 ficha virada na estante + {activeDiffCfg.startingCoins}{' '}
-            {activeDiffCfg.startingCoins === 1 ? 'moeda' : 'moedas'}
+            Cada jogador começa com 1 ficha virada na estante +{' '}
+            {mode === 'local' ? activeDiffCfg.startingCoins : 2}{' '}
+            {(mode === 'local' ? activeDiffCfg.startingCoins : 2) === 1 ? 'moeda' : 'moedas'}
           </p>
         </motion.div>
       </main>

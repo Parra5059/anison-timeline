@@ -16,6 +16,23 @@ const SEASON_EN_TO_PT = {
 
 const SKIP_MEDIA_TYPES = new Set(['movie', 'music', 'special', 'pv', 'cm', 'tv special']);
 
+const VALID_MAL_STATUSES = new Set([1, 2, 3, 4, 6]);
+export const DEFAULT_MAL_STATUSES = [1, 2, 3, 4];
+
+export function normalizeMalStatuses(input) {
+  if (!Array.isArray(input) || input.length === 0) return [...DEFAULT_MAL_STATUSES];
+  const clean = [];
+  const seen = new Set();
+  for (const val of input) {
+    const n = Number(val);
+    if (VALID_MAL_STATUSES.has(n) && !seen.has(n)) {
+      seen.add(n);
+      clean.push(n);
+    }
+  }
+  return clean.length > 0 ? clean.sort((a, b) => a - b) : [...DEFAULT_MAL_STATUSES];
+}
+
 // In-memory caches
 const userListCache = new Map(); // lowerUsername -> { fetchedAt, ok, entries, error }
 const dynamicOpsByMalId = new Map(); // malId -> AnimeCard[]
@@ -222,13 +239,14 @@ async function fetchSingleMalUserList(username) {
     await sleep(250);
   }
 
-  // Filter: Watching(1), Completed(2), On-Hold(3), Dropped(4) — exclude Plan to Watch(6)
-  // Exclude movies, music videos, specials, and 1-episode OVAs
+  // Keep all valid statuses (1=Watching, 2=Completed, 3=On-Hold, 4=Dropped, 6=Plan to Watch)
+  // so callers can toggle status filters dynamically without re-fetching MAL!
+  // Still exclude movies, music videos, specials, and 1-episode OVAs.
   const filtered = [];
   const seenMal = new Set();
   for (const item of entries) {
     const status = Number(item.status);
-    if (status < 1 || status > 4) continue;
+    if (!VALID_MAL_STATUSES.has(status)) continue;
     const malId = Number(item.anime_id);
     if (!malId || seenMal.has(malId)) continue;
     const mediaType = String(item.anime_media_type_string || 'TV').toLowerCase();
@@ -238,6 +256,7 @@ async function fetchSingleMalUserList(username) {
     seenMal.add(malId);
     filtered.push({
       malId,
+      status,
       title: String(item.anime_title || ''),
       titleEnglish: item.anime_title_eng ? String(item.anime_title_eng) : null,
       mediaType: String(item.anime_media_type_string || 'TV'),
@@ -294,11 +313,14 @@ async function fetchAnisongDbByMalIds(malIds) {
  * Resolves a playable AnimeCard[] deck from 1..10 public MyAnimeList usernames.
  * Uses local catalog first (instant), then fetches missing anime openings via AnisongDB with caching.
  */
-export async function resolveMalDeck(rawUsernames, catalogByMalId) {
+export async function resolveMalDeck(rawUsernames, catalogByMalId, rawStatuses) {
   const usernames = normalizeMalUsernames(rawUsernames);
+  const statuses = normalizeMalStatuses(rawStatuses);
+  const statusSet = new Set(statuses);
   if (usernames.length === 0) {
     return {
       usernames: [],
+      statuses,
       users: [],
       totalUniqueAnime: 0,
       totalOps: 0,
@@ -311,11 +333,12 @@ export async function resolveMalDeck(rawUsernames, catalogByMalId) {
     usernames.map(async (u) => ({ username: u, data: await fetchSingleMalUserList(u) }))
   );
 
-  // Collect union of all MAL entries + identify missing malIds not in catalog or cache
+  // Collect union of all MAL entries matching selected statuses + identify missing malIds
   const malMetaById = new Map();
   for (const { data } of fetchedLists) {
     if (!data.ok) continue;
     for (const entry of data.entries) {
+      if (!statusSet.has(entry.status)) continue;
       if (!malMetaById.has(entry.malId)) {
         malMetaById.set(entry.malId, entry);
       }
@@ -424,6 +447,7 @@ export async function resolveMalDeck(rawUsernames, catalogByMalId) {
     let userPlayableAnime = 0;
     let userOps = 0;
     for (const entry of data.entries) {
+      if (!statusSet.has(entry.status)) continue;
       const ops = catalogByMalId.get(entry.malId) || dynamicOpsByMalId.get(entry.malId) || [];
       if (ops.length === 0) continue;
       userPlayableAnime += 1;
@@ -447,6 +471,7 @@ export async function resolveMalDeck(rawUsernames, catalogByMalId) {
   const cards = [...cardById.values()];
   return {
     usernames,
+    statuses,
     users: usersSummary,
     totalUniqueAnime: playableAnimeIds.size,
     totalOps: cards.length,

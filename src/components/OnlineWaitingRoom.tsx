@@ -14,9 +14,8 @@ import {
 import type { DifficultyId, OnlineRoomState } from '../types/game';
 import { PLAYER_COLORS } from '../utils/decadeTheme';
 import { getEffectivePlayerColor, getVinylSkinById } from '../utils/vinylSkins';
-import { DIFFICULTY_CONFIGS, DIFFICULTY_LIST } from '../utils/gameLogic';
 import { VinylDiscVisual } from './VinylDiscVisual';
-import { MalModePanel } from './MalModePanel';
+import { DEFAULT_MAL_STATUSES, DifficultyModeSelector, MalModePanel } from './MalModePanel';
 import { sfx } from '../utils/sfx';
 
 interface OnlineWaitingRoomProps {
@@ -31,6 +30,7 @@ interface OnlineWaitingRoomProps {
     winTarget?: number;
     difficulty?: DifficultyId;
     malUsernames?: string[];
+    malStatuses?: number[];
     customTrackLimitSec?: number | null;
     customRequireExactYear?: boolean;
   }) => void;
@@ -55,6 +55,10 @@ export const OnlineWaitingRoom: React.FC<OnlineWaitingRoomProps> = ({
   const isHost = room.hostId === myPlayerId;
   const activeDifficulty = room.settings.difficulty || 'medium';
   const malUsernames = room.settings.malUsernames || [];
+  const malStatuses =
+    room.settings.malStatuses && room.settings.malStatuses.length > 0
+      ? room.settings.malStatuses
+      : DEFAULT_MAL_STATUSES;
   const malUsersSummary = room.malUsersSummary || [];
   const malPoolSize = room.malPoolSize || 0;
   const malMinNeeded = Math.max(6, room.players.length + 2);
@@ -62,7 +66,7 @@ export const OnlineWaitingRoom: React.FC<OnlineWaitingRoomProps> = ({
 
   useEffect(() => {
     setMalLoading(false);
-  }, [room.malUsersSummary, room.malPoolSize]);
+  }, [room.malUsersSummary, room.malPoolSize, room.settings.malStatuses]);
 
   const parseExtraUsernames = (raw: string): string[] => {
     const tokens = raw.split(/[\s,;]+/).map((t) => {
@@ -94,6 +98,17 @@ export const OnlineWaitingRoom: React.FC<OnlineWaitingRoomProps> = ({
     setMalLoading(true);
     onUpdateSettings({ malUsernames: next });
     window.setTimeout(() => setMalLoading(false), 800);
+  };
+
+  const handleToggleMalStatus = (statusId: number) => {
+    const exists = malStatuses.includes(statusId);
+    if (exists && malStatuses.length <= 1) return;
+    const next = exists
+      ? malStatuses.filter((s) => s !== statusId)
+      : [...malStatuses, statusId].sort((a, b) => a - b);
+    if (malUsernames.length > 0) setMalLoading(true);
+    onUpdateSettings({ malStatuses: next });
+    window.setTimeout(() => setMalLoading(false), 1500);
   };
 
   const inviteUrl = `${window.location.origin}${window.location.pathname}?sala=${room.code}`;
@@ -347,105 +362,78 @@ export const OnlineWaitingRoom: React.FC<OnlineWaitingRoomProps> = ({
           </div>
         </div>
 
-        {/* Settings Row (Editable by Host, visible to everyone) */}
-        <div className="pt-2 border-t border-[#F5EFE4]/10 space-y-3">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5">
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084]">
-                  MODO / DIFICULDADE {isHost ? '' : '(HOST)'}
-                </span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {DIFFICULTY_LIST.map((d) => {
-                  const active = activeDifficulty === d.id;
-                  return (
-                    <button
-                      key={d.id}
-                      type="button"
-                      disabled={!isHost}
-                      onClick={() => {
-                        sfx.click();
-                        onUpdateSettings({ difficulty: d.id });
-                      }}
-                      className={`py-2 px-1.5 rounded-lg text-center transition border ${
-                        active
-                          ? 'bg-[#26201B] text-[#FFF8EE]'
-                          : 'bg-[#1D1916] border-transparent text-[#B7AD9F]'
-                      } ${isHost ? 'cursor-pointer hover:text-[#FFF8EE]' : 'opacity-85 cursor-default'}`}
-                      style={active ? { borderColor: d.accentHex } : undefined}
-                    >
-                      <span
-                        className="font-mono-tech text-[11px] font-extrabold block"
-                        style={{ color: active ? d.accentHex : undefined }}
-                      >
-                        {d.label}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="font-mono-tech text-[10px] text-[#B7AD9F] mt-2 leading-snug">
-                {DIFFICULTY_CONFIGS[activeDifficulty].detail}
-              </p>
-            </div>
-
-            <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5">
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084]">
-                  META PARA VENCER {isHost ? '' : '(HOST)'}
-                </span>
-                <span className="font-mono-tech text-[10px] text-[#B7AD9F]">
-                  {activeDifficulty === 'mal'
-                    ? `${malPoolSize} OPs da lista MAL`
-                    : `${totalCatalogCount} OPs no catálogo`}
-                </span>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {[10, 15, 20].map((target) => (
-                  <button
-                    key={target}
-                    type="button"
-                    disabled={!isHost}
-                    onClick={() => {
-                      sfx.click();
-                      onUpdateSettings({ winTarget: target });
-                    }}
-                    className={`py-2 px-2 rounded-lg font-mono-tech text-xs font-bold whitespace-nowrap transition ${
-                      room.settings.winTarget === target
-                        ? 'bg-[#F5EFE4] text-[#141210]'
-                        : 'bg-[#1D1916] text-[#B7AD9F]'
-                    } ${isHost ? 'cursor-pointer hover:text-[#FFF8EE]' : 'opacity-80 cursor-default'}`}
-                  >
-                    {target} fichas
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {activeDifficulty === 'mal' && (
-            <MalModePanel
+        {/* Settings Section (Editable by Host, live-synced to everyone in the room) */}
+        <div className="pt-3 border-t border-[#F5EFE4]/10 space-y-3.5">
+          {/* Upgraded Full-Width Mode & Difficulty Selector */}
+          <div className="rounded-2xl bg-[#13110F] border border-[#F5EFE4]/12 p-4 space-y-3.5">
+            <DifficultyModeSelector
+              value={activeDifficulty}
               editable={isHost}
-              usernames={malUsernames}
-              usersSummary={malUsersSummary}
-              totalOps={malPoolSize}
-              isLoading={malLoading}
-              error={
-                malNotReady && malUsernames.length > 0 && !malLoading
-                  ? `Precisa de pelo menos ${malMinNeeded} OPs válidas para iniciar.`
-                  : null
-              }
-              trackLimitSec={room.settings.customTrackLimitSec ?? null}
-              requireExactYear={Boolean(room.settings.customRequireExactYear)}
-              onAddUsernames={handleAddMalUsers}
-              onRemoveUsername={handleRemoveMalUser}
-              onChangeTrackLimitSec={(sec) => onUpdateSettings({ customTrackLimitSec: sec })}
-              onChangeRequireExactYear={(exact) =>
-                onUpdateSettings({ customRequireExactYear: exact })
+              onChange={(diff) => onUpdateSettings({ difficulty: diff })}
+              opCountLabel={
+                activeDifficulty === 'mal'
+                  ? `${malPoolSize} OPs carregadas`
+                  : `${totalCatalogCount} OPs no catálogo`
               }
             />
-          )}
+
+            {activeDifficulty === 'mal' && (
+              <MalModePanel
+                editable={isHost}
+                usernames={malUsernames}
+                usersSummary={malUsersSummary}
+                statuses={malStatuses}
+                totalOps={malPoolSize}
+                isLoading={malLoading}
+                error={
+                  malNotReady && malUsernames.length > 0 && !malLoading
+                    ? `Precisa de pelo menos ${malMinNeeded} OPs válidas para iniciar.`
+                    : null
+                }
+                trackLimitSec={room.settings.customTrackLimitSec ?? null}
+                requireExactYear={Boolean(room.settings.customRequireExactYear)}
+                onAddUsernames={handleAddMalUsers}
+                onRemoveUsername={handleRemoveMalUser}
+                onToggleStatus={handleToggleMalStatus}
+                onChangeTrackLimitSec={(sec) => onUpdateSettings({ customTrackLimitSec: sec })}
+                onChangeRequireExactYear={(exact) =>
+                  onUpdateSettings({ customRequireExactYear: exact })
+                }
+              />
+            )}
+          </div>
+
+          {/* Win Target Bar */}
+          <div className="rounded-2xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div>
+              <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.18em] text-[#A89E92] block">
+                META PARA VENCER {isHost ? '' : '(HOST)'}
+              </span>
+              <span className="font-mono-tech text-[10px] text-[#7D746A]">
+                Quem chegar primeiro vence a partida
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#0D0B09] border border-[#F5EFE4]/10 sm:w-72">
+              {[10, 15, 20].map((target) => (
+                <button
+                  key={target}
+                  type="button"
+                  disabled={!isHost}
+                  onClick={() => {
+                    sfx.click();
+                    onUpdateSettings({ winTarget: target });
+                  }}
+                  className={`py-2 px-2.5 rounded-lg font-mono-tech text-xs font-extrabold whitespace-nowrap transition ${
+                    room.settings.winTarget === target
+                      ? 'bg-[#F5EFE4] text-[#141210] shadow'
+                      : 'text-[#B7AD9F]'
+                  } ${isHost ? 'cursor-pointer hover:text-[#FFF8EE]' : 'opacity-80 cursor-default'}`}
+                >
+                  {target} fichas
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Start Button (Host) or Waiting Indicator (Guests) */}

@@ -21,7 +21,7 @@ import {
   updateAccountColor,
 } from './db.mjs';
 import { MATCH_YEN_REWARDS } from './vinylShop.mjs';
-import { normalizeMalUsernames, resolveMalDeck } from './mal.mjs';
+import { normalizeMalStatuses, normalizeMalUsernames, resolveMalDeck } from './mal.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -424,9 +424,11 @@ function buildExtraGuessCatalog(malCards) {
   return extra;
 }
 
-async function applyRoomMalUsers(room, rawUsernames) {
+async function applyRoomMalUsers(room, rawUsernames, rawStatuses) {
   const clean = normalizeMalUsernames(rawUsernames);
+  const statuses = normalizeMalStatuses(rawStatuses ?? room.settings.malStatuses);
   room.settings.malUsernames = clean;
+  room.settings.malStatuses = statuses;
   if (clean.length === 0) {
     room.malCards = [];
     room.malUsersSummary = [];
@@ -434,8 +436,9 @@ async function applyRoomMalUsers(room, rawUsernames) {
     room.malShoe = [];
     return;
   }
-  const resolved = await resolveMalDeck(clean, CATALOG_BY_MAL_ID);
+  const resolved = await resolveMalDeck(clean, CATALOG_BY_MAL_ID, statuses);
   room.settings.malUsernames = resolved.usernames;
+  room.settings.malStatuses = resolved.statuses;
   room.malCards = resolved.cards;
   room.malUsersSummary = resolved.users;
   room.extraGuessCatalog = buildExtraGuessCatalog(resolved.cards);
@@ -841,6 +844,7 @@ async function handleMessage(ws, raw) {
         includeDropped: msg.includeDropped !== false,
         sfxEnabled: true,
         malUsernames: normalizeMalUsernames(msg.malUsernames),
+        malStatuses: normalizeMalStatuses(msg.malStatuses),
         customTrackLimitSec: sanitizeCustomTrackLimitSec(msg.customTrackLimitSec),
         customRequireExactYear: Boolean(msg.customRequireExactYear),
       },
@@ -882,7 +886,9 @@ async function handleMessage(ws, raw) {
     };
 
     if (room.settings.malUsernames.length > 0) {
-      await applyRoomMalUsers(room, room.settings.malUsernames).catch(() => {});
+      await applyRoomMalUsers(room, room.settings.malUsernames, room.settings.malStatuses).catch(
+        () => {}
+      );
     }
 
     rooms.set(code, room);
@@ -1039,8 +1045,16 @@ async function handleMessage(ws, raw) {
     if (typeof msg.customRequireExactYear === 'boolean') {
       room.settings.customRequireExactYear = msg.customRequireExactYear;
     }
+    const statusesChanged = Array.isArray(msg.malStatuses);
+    if (statusesChanged) {
+      room.settings.malStatuses = normalizeMalStatuses(msg.malStatuses);
+    }
     if (Array.isArray(msg.malUsernames) || typeof msg.malUsernames === 'string') {
-      await applyRoomMalUsers(room, msg.malUsernames).catch(() => {});
+      await applyRoomMalUsers(room, msg.malUsernames, room.settings.malStatuses).catch(() => {});
+    } else if (statusesChanged && (room.settings.malUsernames || []).length > 0) {
+      await applyRoomMalUsers(room, room.settings.malUsernames, room.settings.malStatuses).catch(
+        () => {}
+      );
     }
     broadcastRoom(room);
     return;
@@ -1049,7 +1063,9 @@ async function handleMessage(ws, raw) {
   if (type === 'START_GAME' && room.screen === 'waiting' && isHost) {
     if (room.settings.difficulty === 'mal') {
       if ((room.malCards || []).length === 0 && (room.settings.malUsernames || []).length > 0) {
-        await applyRoomMalUsers(room, room.settings.malUsernames).catch(() => {});
+        await applyRoomMalUsers(room, room.settings.malUsernames, room.settings.malStatuses).catch(
+          () => {}
+        );
       }
       const minNeeded = Math.max(6, room.players.length + 2);
       if ((room.malCards || []).length < minNeeded) {
@@ -1514,7 +1530,7 @@ const server = http.createServer(async (req, res) => {
         });
         return;
       }
-      const resolved = await resolveMalDeck(usernames, CATALOG_BY_MAL_ID);
+      const resolved = await resolveMalDeck(usernames, CATALOG_BY_MAL_ID, body.statuses);
       writeJson(res, 200, { ok: true, ...resolved });
     } catch (err) {
       console.error('MAL fetch error:', err);

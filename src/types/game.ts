@@ -118,6 +118,7 @@ export interface GameSettings {
   includeDropped: boolean;
   sfxEnabled: boolean;
   malUsernames?: string[];
+  malStatuses?: number[];
   customTrackLimitSec?: number | null;
   customRequireExactYear?: boolean;
 }
