@@ -21,6 +21,7 @@ import {
   updateAccountColor,
 } from './db.mjs';
 import { MATCH_YEN_REWARDS } from './vinylShop.mjs';
+import { normalizeMalUsernames, resolveMalDeck } from './mal.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -32,11 +33,35 @@ const SHOE_STATE_PATH = path.join(__dirname, '.shoe-state.json');
 const PORT = Number(process.env.PORT || 8787);
 const CHALLENGE_DURATION_MS = 10_000;
 const BOUGHT_CARD_DURATION_MS = 20_000;
-const HARD_TRACK_DURATION_MS = 20_000;
-const VALID_DIFFICULTIES = new Set(['easy', 'medium', 'hard']);
+const VALID_DIFFICULTIES = new Set(['easy', 'medium', 'hard', 'mal']);
+const VALID_CUSTOM_TIMERS = new Set([15, 20, 30]);
+
+function sanitizeCustomTrackLimitSec(val) {
+  const n = Number(val);
+  return VALID_CUSTOM_TIMERS.has(n) ? n : null;
+}
+
+function getEffectiveTrackLimitSec(settings) {
+  if (!settings) return null;
+  if (settings.difficulty === 'hard') return 20;
+  if (settings.difficulty === 'mal') return sanitizeCustomTrackLimitSec(settings.customTrackLimitSec);
+  return null;
+}
+
+function getEffectiveRequireExactYear(settings) {
+  if (!settings) return false;
+  if (settings.difficulty === 'hard') return true;
+  if (settings.difficulty === 'mal') return Boolean(settings.customRequireExactYear);
+  return false;
+}
 
 const CATALOG = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
 const CATALOG_BY_ID = new Map(CATALOG.map((c) => [c.id, c]));
+const CATALOG_BY_MAL_ID = new Map();
+for (const c of CATALOG) {
+  if (!CATALOG_BY_MAL_ID.has(c.malId)) CATALOG_BY_MAL_ID.set(c.malId, []);
+  CATALOG_BY_MAL_ID.get(c.malId).push(c);
+}
 
 function buildDifficultyCatalogs(catalog) {
   const popByMal = new Map();
@@ -369,14 +394,52 @@ function scheduleHardTrackTimer(room) {
     clearTimeout(room.trackTimer);
     room.trackTimer = null;
   }
-  if (room.settings.difficulty === 'hard' && !room.isBoughtCard) {
-    room.trackEndsAt = Date.now() + HARD_TRACK_DURATION_MS;
+  const limitSec = getEffectiveTrackLimitSec(room.settings);
+  if (limitSec && !room.isBoughtCard) {
+    const durationMs = limitSec * 1000;
+    room.trackEndsAt = Date.now() + durationMs;
     room.trackTimer = setTimeout(() => {
       triggerTimeout(room);
-    }, HARD_TRACK_DURATION_MS);
+    }, durationMs);
   } else {
     room.trackEndsAt = null;
   }
+}
+
+function buildExtraGuessCatalog(malCards) {
+  const seenMal = new Set();
+  const extra = [];
+  for (const c of malCards || []) {
+    if (CATALOG_BY_MAL_ID.has(c.malId) || seenMal.has(c.malId)) continue;
+    seenMal.add(c.malId);
+    extra.push({
+      id: c.id,
+      malId: c.malId,
+      franchiseKey: c.franchiseKey,
+      title: c.title,
+      titleEnglish: c.titleEnglish || null,
+      titleNative: c.titleNative || null,
+    });
+  }
+  return extra;
+}
+
+async function applyRoomMalUsers(room, rawUsernames) {
+  const clean = normalizeMalUsernames(rawUsernames);
+  room.settings.malUsernames = clean;
+  if (clean.length === 0) {
+    room.malCards = [];
+    room.malUsersSummary = [];
+    room.extraGuessCatalog = [];
+    room.malShoe = [];
+    return;
+  }
+  const resolved = await resolveMalDeck(clean, CATALOG_BY_MAL_ID);
+  room.settings.malUsernames = resolved.usernames;
+  room.malCards = resolved.cards;
+  room.malUsersSummary = resolved.users;
+  room.extraGuessCatalog = buildExtraGuessCatalog(resolved.cards);
+  room.malShoe = [];
 }
 
 function getActiveRoomCardIds(room) {
@@ -392,6 +455,27 @@ function getActiveRoomCardIds(room) {
 function drawNextCard(room) {
   const diff = room.settings?.difficulty || 'medium';
   const exclude = getActiveRoomCardIds(room);
+
+  if (diff === 'mal') {
+    if (!Array.isArray(room.malShoe) || room.malShoe.length === 0) {
+      const pool = (room.malCards || []).filter((c) => !exclude.has(c.id));
+      room.malShoe = shuffleDeck(pool.length > 0 ? pool : room.discardPile || []);
+      if (pool.length === 0) room.discardPile = [];
+    }
+    while (room.malShoe.length > 0) {
+      const next = room.malShoe.shift();
+      if (next && !exclude.has(next.id)) return next;
+    }
+    if (room.discardPile.length > 0) {
+      const reshuffled = shuffleDeck(room.discardPile);
+      room.discardPile = [];
+      const next = reshuffled.shift();
+      room.malShoe = reshuffled;
+      return next || null;
+    }
+    return null;
+  }
+
   const [card] = drawFromGlobalShoe(1, exclude, diff);
   if (card) return card;
 
@@ -474,7 +558,10 @@ function serializeRoom(room) {
     })),
     activePlayerIndex: room.activePlayerIndex,
     roundNumber: room.roundNumber,
-    deckCount: (unplayedShoeByDifficulty[room.settings?.difficulty || 'medium'] || []).length,
+    deckCount:
+      room.settings?.difficulty === 'mal'
+        ? (room.malShoe?.length || room.malCards?.length || 0)
+        : (unplayedShoeByDifficulty[room.settings?.difficulty || 'medium'] || []).length,
     phase: room.phase,
     currentCard: projectCurrentCard(room),
     isBoughtCard: room.isBoughtCard,
@@ -495,6 +582,9 @@ function serializeRoom(room) {
     victoryWinnerBoxes: Number(room.victoryWinnerBoxes || 0),
     victoryLoserBoxes: Number(room.victoryLoserBoxes || 0),
     lastPlacedMasteryUpdate: room.lastPlacedMasteryUpdate || null,
+    malUsersSummary: room.malUsersSummary || [],
+    malPoolSize: (room.malCards || []).length,
+    extraGuessCatalog: room.extraGuessCatalog || [],
     serverNow: Date.now(),
   };
 }
@@ -524,6 +614,7 @@ function triggerReveal(room) {
   if (!room.currentCard || room.selectedSlotIndex === null) return;
   if (room.phase === 'reveal' || room.phase === 'timeout') return;
 
+  const requireExactYear = getEffectiveRequireExactYear(room.settings);
   const { cardDiscarded, resolution } = resolveCardFlip(
     room.players,
     room.activePlayerIndex,
@@ -532,7 +623,7 @@ function triggerReveal(room) {
     room.challenges,
     room.isBoughtCard,
     {
-      requireExactYear: room.settings?.difficulty === 'hard',
+      requireExactYear,
       exactYearGuess: room.exactYearGuess,
     }
   );
@@ -557,7 +648,7 @@ function triggerReveal(room) {
   if (cardWinner && cardWinner.accountId && room.currentCard) {
     const placedCardId = room.currentCard.id;
     const isChallengeSteal = resolution.outcome === 'challenger_won';
-    const yenMultiplier = room.settings?.difficulty === 'hard' ? 1.5 : 1;
+    const yenMultiplier = getEffectiveRequireExactYear(room.settings) ? 1.5 : 1;
     recordCardPlacement(cardWinner.accountId, placedCardId, { isChallengeSteal, yenMultiplier })
       .then((upd) => {
         if (upd) {
@@ -654,8 +745,14 @@ function startMatchInRoom(room) {
   clearRoomTimers(room);
   const diff = room.settings?.difficulty || 'medium';
   const startingCoins = diff === 'hard' ? 1 : 2;
-  const usedInThisStart = new Set();
-  const starters = drawFromGlobalShoe(room.players.length, usedInThisStart, diff);
+  let starters = [];
+  if (diff === 'mal') {
+    room.malShoe = shuffleDeck(room.malCards || []);
+    starters = room.malShoe.splice(0, room.players.length);
+  } else {
+    const usedInThisStart = new Set();
+    starters = drawFromGlobalShoe(room.players.length, usedInThisStart, diff);
+  }
 
   room.players.forEach((p, idx) => {
     const starter = starters[idx];
@@ -743,7 +840,14 @@ async function handleMessage(ws, raw) {
         difficulty: VALID_DIFFICULTIES.has(msg.difficulty) ? msg.difficulty : 'medium',
         includeDropped: msg.includeDropped !== false,
         sfxEnabled: true,
+        malUsernames: normalizeMalUsernames(msg.malUsernames),
+        customTrackLimitSec: sanitizeCustomTrackLimitSec(msg.customTrackLimitSec),
+        customRequireExactYear: Boolean(msg.customRequireExactYear),
       },
+      malCards: [],
+      malUsersSummary: [],
+      extraGuessCatalog: [],
+      malShoe: [],
       players: [player],
       activePlayerIndex: 0,
       roundNumber: 1,
@@ -776,6 +880,10 @@ async function handleMessage(ws, raw) {
       trackTimer: null,
       lastActivity: Date.now(),
     };
+
+    if (room.settings.malUsernames.length > 0) {
+      await applyRoomMalUsers(room, room.settings.malUsernames).catch(() => {});
+    }
 
     rooms.set(code, room);
     ws._roomCode = code;
@@ -925,11 +1033,33 @@ async function handleMessage(ws, raw) {
     if ([10, 15, 20].includes(msg.winTarget)) room.settings.winTarget = msg.winTarget;
     if (VALID_DIFFICULTIES.has(msg.difficulty)) room.settings.difficulty = msg.difficulty;
     if (typeof msg.includeDropped === 'boolean') room.settings.includeDropped = msg.includeDropped;
+    if ('customTrackLimitSec' in msg) {
+      room.settings.customTrackLimitSec = sanitizeCustomTrackLimitSec(msg.customTrackLimitSec);
+    }
+    if (typeof msg.customRequireExactYear === 'boolean') {
+      room.settings.customRequireExactYear = msg.customRequireExactYear;
+    }
+    if (Array.isArray(msg.malUsernames) || typeof msg.malUsernames === 'string') {
+      await applyRoomMalUsers(room, msg.malUsernames).catch(() => {});
+    }
     broadcastRoom(room);
     return;
   }
 
   if (type === 'START_GAME' && room.screen === 'waiting' && isHost) {
+    if (room.settings.difficulty === 'mal') {
+      if ((room.malCards || []).length === 0 && (room.settings.malUsernames || []).length > 0) {
+        await applyRoomMalUsers(room, room.settings.malUsernames).catch(() => {});
+      }
+      const minNeeded = Math.max(6, room.players.length + 2);
+      if ((room.malCards || []).length < minNeeded) {
+        sendJson(ws, {
+          type: 'ERROR',
+          message: `Carregue pelo menos ${minNeeded} openings válidas de usuários do MyAnimeList antes de iniciar!`,
+        });
+        return;
+      }
+    }
     startMatchInRoom(room);
     return;
   }
@@ -1098,8 +1228,8 @@ async function handleMessage(ws, raw) {
       room.phase === 'position_card' &&
       room.selectedSlotIndex !== null
     ) {
-      if (room.settings?.difficulty === 'hard' && !room.isBoughtCard && !room.exactYearGuess) {
-        sendJson(ws, { type: 'ERROR', message: 'No modo Difícil, digite o ano exato (ex: 2016)!' });
+      if (getEffectiveRequireExactYear(room.settings) && !room.isBoughtCard && !room.exactYearGuess) {
+        sendJson(ws, { type: 'ERROR', message: 'Digite o ano exato de estreia (4 dígitos, ex: 2016)!' });
         return;
       }
       clearRoomTimers(room);
@@ -1371,6 +1501,25 @@ const server = http.createServer(async (req, res) => {
       catalog: CATALOG.length,
       storage: getStorageMode(),
     });
+    return;
+  }
+
+  if (urlPath === '/api/mal/fetch' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const usernames = normalizeMalUsernames(body.usernames);
+      if (usernames.length === 0) {
+        writeJson(res, 400, {
+          error: 'Informe pelo menos um nome de usuário válido do MyAnimeList.',
+        });
+        return;
+      }
+      const resolved = await resolveMalDeck(usernames, CATALOG_BY_MAL_ID);
+      writeJson(res, 200, { ok: true, ...resolved });
+    } catch (err) {
+      console.error('MAL fetch error:', err);
+      writeJson(res, 500, { error: 'Erro ao consultar listas do MyAnimeList.' });
+    }
     return;
   }
 

@@ -32,6 +32,10 @@ import {
   DIFFICULTY_CONFIGS,
   filterCatalogByDifficulty,
   findSlotIndexForYear,
+  getDifficultyBadgeText,
+  getEffectiveRequireExactYear,
+  getEffectiveStartingCoins,
+  getEffectiveTrackLimitSec,
   loadGameState,
   resolveCardFlip,
   saveGameState,
@@ -78,6 +82,7 @@ export function App() {
   const [lootboxModalTab, setLootboxModalTab] = useState<'open' | 'armory' | null>(null);
   const [localVictoryBoxesAwarded, setLocalVictoryBoxesAwarded] = useState<number>(0);
   const [localVictoryDidIWin, setLocalVictoryDidIWin] = useState<boolean>(true);
+  const [localCustomMalDeck, setLocalCustomMalDeck] = useState<AnimeCard[]>([]);
   const [yenDeltaFlash, setYenDeltaFlash] = useState<{ amount: number; key: number } | null>(null);
   const prevYenRef = useRef<number | null>(null);
 
@@ -144,6 +149,59 @@ export function App() {
   }, []);
 
   const isOnline = Boolean(online.room);
+
+  // Merge static catalog + any extra MAL anime titles so autocomplete finds every anime in custom MAL lists
+  const guessCatalog = useMemo(() => {
+    const includeDropped = isOnline
+      ? online.room?.settings.includeDropped !== false
+      : localGame.settings.includeDropped !== false;
+    const base = includeDropped
+      ? CATALOG
+      : CATALOG.filter((c) => c.myStatus !== 'Dropped');
+    const extras: AnimeCard[] = [];
+    const seenMal = new Set(base.map((c) => c.malId));
+    if (isOnline && online.room?.extraGuessCatalog?.length) {
+      for (const opt of online.room.extraGuessCatalog) {
+        if (seenMal.has(opt.malId)) continue;
+        seenMal.add(opt.malId);
+        extras.push({
+          id: opt.id,
+          malId: opt.malId,
+          franchiseKey: opt.franchiseKey,
+          catalogCode: `MAL-${opt.malId}`,
+          title: opt.title,
+          titleEnglish: opt.titleEnglish,
+          titleNative: opt.titleNative,
+          year: 0,
+          season: null,
+          themeSlug: 'OP1',
+          songTitle: '',
+          artists: [],
+          audioUrl: '',
+          videoUrl: null,
+          coverUrl: null,
+          accentColor: null,
+          myStatus: 'MAL',
+          myScore: 0,
+          type: 'TV',
+          genres: [],
+        });
+      }
+    } else if (!isOnline && localCustomMalDeck.length > 0) {
+      for (const c of localCustomMalDeck) {
+        if (seenMal.has(c.malId)) continue;
+        seenMal.add(c.malId);
+        extras.push(c);
+      }
+    }
+    return extras.length > 0 ? [...base, ...extras] : base;
+  }, [
+    isOnline,
+    online.room?.settings.includeDropped,
+    online.room?.extraGuessCatalog,
+    localGame.settings.includeDropped,
+    localCustomMalDeck,
+  ]);
 
   // Keep SFX synced
   useEffect(() => {
@@ -382,12 +440,22 @@ export function App() {
 
   const handleStartLocalGame = (
     drafts: { name: string; color: string }[],
-    settings: GameSettings
+    settings: GameSettings,
+    customMalDeck?: AnimeCard[]
   ) => {
     const diff = settings.difficulty || 'medium';
-    const filteredPool = filterCatalogByDifficulty(CATALOG, diff);
-    const shuffled = buildUniformNonRepeatingDeck(filteredPool);
-    const startingCoins = DIFFICULTY_CONFIGS[diff].startingCoins;
+    let shuffled: AnimeCard[];
+    if (diff === 'mal') {
+      const malPool = customMalDeck && customMalDeck.length > 0 ? customMalDeck : localCustomMalDeck;
+      if (customMalDeck && customMalDeck.length > 0) {
+        setLocalCustomMalDeck(customMalDeck);
+      }
+      shuffled = shuffleDeck(malPool);
+    } else {
+      const filteredPool = filterCatalogByDifficulty(CATALOG, diff);
+      shuffled = buildUniformNonRepeatingDeck(filteredPool);
+    }
+    const startingCoins = getEffectiveStartingCoins(settings);
 
     const players: Player[] = drafts.map((d, idx) => {
       const starterCard = shuffled[idx];
@@ -412,7 +480,9 @@ export function App() {
     setLocalVictoryDidIWin(true);
 
     const remaining = shuffled.slice(drafts.length);
-    saveLocalRemainingShoe(remaining);
+    if (diff !== 'mal') {
+      saveLocalRemainingShoe(remaining);
+    }
 
     setSelectedChallengerId(null);
     setViewingPlayerIndex(0);
@@ -450,7 +520,7 @@ export function App() {
         prev.challenges,
         prev.isBoughtCard,
         {
-          requireExactYear: prev.settings.difficulty === 'hard',
+          requireExactYear: getEffectiveRequireExactYear(prev.settings),
           exactYearGuess: prev.exactYearGuess,
         }
       );
@@ -565,12 +635,13 @@ export function App() {
     return () => window.clearTimeout(id);
   }, [isOnline, localGame.screen, localGame.isBoughtCard, localGame.phase, localBoughtTimer, handleLocalTimeout]);
 
-  // Local 20s Hard-Mode track countdown
+  // Local timed track countdown (Hard 20s or MAL custom 15s / 20s / 30s)
+  const localTrackLimitSec = getEffectiveTrackLimitSec(localGame.settings);
   useEffect(() => {
     if (
       isOnline ||
       localGame.screen !== 'playing' ||
-      localGame.settings.difficulty !== 'hard' ||
+      !localTrackLimitSec ||
       localGame.isBoughtCard ||
       (localGame.phase !== 'guess_anime' && localGame.phase !== 'position_card')
     ) {
@@ -589,7 +660,7 @@ export function App() {
   }, [
     isOnline,
     localGame.screen,
-    localGame.settings.difficulty,
+    localTrackLimitSec,
     localGame.isBoughtCard,
     localGame.phase,
     localHardTimer,
@@ -604,7 +675,7 @@ export function App() {
       return;
     }
     setSelectedChallengerId(null);
-    setLocalHardTimer(HARD_TRACK_SECONDS);
+    setLocalHardTimer(getEffectiveTrackLimitSec(localGame.settings) || HARD_TRACK_SECONDS);
     setExactYearInput('');
     setLocalGame((prev) => {
       const { card, nextDeck, nextDiscard } = drawNextCardLocal(prev.deck, prev.discardPile);
@@ -669,7 +740,7 @@ export function App() {
     }
     const active = localGame.players[localGame.activePlayerIndex];
     if (!active || active.coins < 1 || localGame.swappedThisTurn || localGame.isBoughtCard) return;
-    setLocalHardTimer(HARD_TRACK_SECONDS);
+    setLocalHardTimer(getEffectiveTrackLimitSec(localGame.settings) || HARD_TRACK_SECONDS);
     setExactYearInput('');
     setLocalGame((prev) => {
       const baseDiscard = prev.currentCard
@@ -702,7 +773,7 @@ export function App() {
       online.sendAction({ type: 'FREE_SWAP_BROKEN_TRACK' });
       return;
     }
-    setLocalHardTimer(HARD_TRACK_SECONDS);
+    setLocalHardTimer(getEffectiveTrackLimitSec(localGame.settings) || HARD_TRACK_SECONDS);
     setExactYearInput('');
     setLocalGame((prev) => {
       const baseDiscard = prev.currentCard
@@ -1242,7 +1313,8 @@ export function App() {
   const guessedAnimeLabel = isOnline ? online.room!.guessedAnimeLabel : localGame.guessedAnimeLabel;
   const selectedSlotIndex = isOnline ? online.room!.selectedSlotIndex : localGame.selectedSlotIndex;
   const exactYearGuess = isOnline ? (online.room!.exactYearGuess ?? null) : localGame.exactYearGuess;
-  const isHardMode = (settings.difficulty || 'medium') === 'hard';
+  const effectiveTrackLimitSec = getEffectiveTrackLimitSec(settings);
+  const requireExactYear = getEffectiveRequireExactYear(settings);
   const activeDiffInfo = DIFFICULTY_CONFIGS[settings.difficulty || 'medium'];
   const challenges = isOnline ? online.room!.challenges : localGame.challenges;
   const passedChallengePlayerIds = isOnline ? online.room!.passedChallengePlayerIds : [];
@@ -1333,8 +1405,7 @@ export function App() {
                 backgroundColor: `${activeDiffInfo.accentHex}16`,
               }}
             >
-              {activeDiffInfo.label}
-              {isHardMode ? ' · 20S' : ''}
+              {getDifficultyBadgeText(settings)}
             </span>
           </div>
 
@@ -1440,8 +1511,10 @@ export function App() {
             onSongEnded={handleSongEnded}
             onFreeSwapBrokenTrack={handleFreeSwapBrokenTrack}
             boughtCountdownSec={isOnline ? onlineBoughtSecLeft : localBoughtTimer}
-            hardTimeLimitSec={isHardMode ? HARD_TRACK_SECONDS : null}
-            hardCountdownSec={isHardMode ? (isOnline ? onlineHardSecLeft : localHardTimer) : null}
+            hardTimeLimitSec={effectiveTrackLimitSec}
+            hardCountdownSec={
+              effectiveTrackLimitSec ? (isOnline ? onlineHardSecLeft : localHardTimer) : null
+            }
           />
         </div>
 
@@ -1554,11 +1627,7 @@ export function App() {
 
                 <AnimeGuessInput
                   key={currentCard.id}
-                  catalog={
-                    settings.includeDropped
-                      ? CATALOG
-                      : CATALOG.filter((c) => c.myStatus !== 'Dropped')
-                  }
+                  catalog={guessCatalog}
                   onSubmitGuess={handleSubmitAnimeGuess}
                   onSkip={handleSkipAnimeGuess}
                 />
@@ -1653,16 +1722,24 @@ export function App() {
                     <h3 className="font-display font-bold text-lg text-[#FFF8EE] mt-0.5">
                       {isBoughtCard
                         ? `Encaixe ${currentCard.title} (${currentCard.year})`
-                        : isHardMode
+                        : requireExactYear
                         ? 'Digite o ano exato de estreia!'
                         : 'Agora escolha o espaço na estante abaixo'}
                     </h3>
                     <p className="text-xs text-[#B7AD9F] mt-1">
                       {isBoughtCard
                         ? 'Você tem 20 segundos para escolher a posição certa na estante.'
-                        : isHardMode
-                        ? 'Modo Difícil: digite o ano exato (ex: 2016) antes dos 20s acabarem — a posição na estante encaixa automaticamente!'
-                        : 'Clique no "+" entre os discos na estante abaixo e trave antes da opening acabar! Empate conta como acerto.'}
+                        : requireExactYear
+                        ? `Ano Exato: digite o ano de estreia (ex: 2016) antes ${
+                            effectiveTrackLimitSec
+                              ? `dos ${effectiveTrackLimitSec}s acabarem`
+                              : 'da opening acabar'
+                          } — a posição na estante encaixa automaticamente!`
+                        : `Clique no "+" entre os discos na estante abaixo e trave antes ${
+                            effectiveTrackLimitSec
+                              ? `dos ${effectiveTrackLimitSec}s acabarem`
+                              : 'da opening acabar'
+                          }! Empate conta como acerto.`}
                     </p>
                   </div>
                 ) : (
@@ -1694,7 +1771,7 @@ export function App() {
 
               {isMyTurn && (
                 <div className="space-y-2.5">
-                  {isHardMode && !isBoughtCard && (
+                  {requireExactYear && !isBoughtCard && (
                     <div className="rounded-xl bg-[#13110F] border-2 border-[#E04F2E]/60 p-3 flex items-center justify-between gap-3">
                       <label
                         htmlFor="hard-exact-year"
@@ -1726,21 +1803,21 @@ export function App() {
                     type="button"
                     disabled={
                       selectedSlotIndex === null ||
-                      (isHardMode && !isBoughtCard && !exactYearGuess)
+                      (requireExactYear && !isBoughtCard && !exactYearGuess)
                     }
                     onClick={handleConfirmPosition}
                     className="te-btn w-full py-3.5 px-4 rounded-xl bg-[#E04F2E] hover:bg-[#EE5D3B] text-[#FFF8EE] font-display font-extrabold text-sm uppercase tracking-wide flex items-center justify-center gap-2 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
                   >
                     <Lock className="w-4 h-4" />
-                    {isHardMode && !isBoughtCard && !exactYearGuess
+                    {requireExactYear && !isBoughtCard && !exactYearGuess
                       ? 'Digite o ano exato (4 dígitos)'
                       : selectedSlotIndex === null
                       ? 'Selecione um espaço na estante'
                       : isBoughtCard || players.length <= 1
-                      ? isHardMode && exactYearGuess
+                      ? requireExactYear && exactYearGuess
                         ? `Confirmar Ano ${exactYearGuess}`
                         : 'Confirmar e Encaixar'
-                      : isHardMode && exactYearGuess
+                      : requireExactYear && exactYearGuess
                       ? `Travar ${exactYearGuess} (Abre 10s p/ Duvidar)`
                       : 'Travar Posição (Abre 10s p/ Duvidar)'}
                   </button>

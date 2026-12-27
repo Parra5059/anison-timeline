@@ -205,8 +205,11 @@ export function useOnlineRoom() {
       playerName: string;
       color: string;
       winTarget: number;
-      difficulty?: 'easy' | 'medium' | 'hard';
+      difficulty?: 'easy' | 'medium' | 'hard' | 'mal';
       includeDropped: boolean;
+      malUsernames?: string[];
+      customTrackLimitSec?: number | null;
+      customRequireExactYear?: boolean;
       authToken?: string;
     }) => {
       const sessionToken = getOrCreateToken();
@@ -218,6 +221,9 @@ export function useOnlineRoom() {
           winTarget: opts.winTarget,
           difficulty: opts.difficulty || 'medium',
           includeDropped: opts.includeDropped,
+          malUsernames: opts.malUsernames || [],
+          customTrackLimitSec: opts.customTrackLimitSec ?? null,
+          customRequireExactYear: Boolean(opts.customRequireExactYear),
           authToken: opts.authToken || getStoredAuthToken(),
           sessionToken,
         },

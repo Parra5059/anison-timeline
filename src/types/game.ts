@@ -1,4 +1,21 @@
-export type DifficultyId = 'easy' | 'medium' | 'hard';
+export type DifficultyId = 'easy' | 'medium' | 'hard' | 'mal';
+
+export interface MalUserSummary {
+  username: string;
+  ok: boolean;
+  animeCount: number;
+  opCount: number;
+  error?: string;
+}
+
+export interface MalCatalogOption {
+  id: string;
+  malId: number;
+  franchiseKey?: string;
+  title: string;
+  titleEnglish: string | null;
+  titleNative: string | null;
+}
 
 export interface AnimeCard {
   id: string;
@@ -100,6 +117,9 @@ export interface GameSettings {
   difficulty: DifficultyId;
   includeDropped: boolean;
   sfxEnabled: boolean;
+  malUsernames?: string[];
+  customTrackLimitSec?: number | null;
+  customRequireExactYear?: boolean;
 }
 
 export interface GameState {
@@ -177,5 +197,8 @@ export interface OnlineRoomState {
   victoryWinnerBoxes?: number;
   victoryLoserBoxes?: number;
   lastPlacedMasteryUpdate?: MasteryUpdateItem | null;
+  malUsersSummary?: MalUserSummary[];
+  malPoolSize?: number;
+  extraGuessCatalog?: MalCatalogOption[];
   serverNow: number;
 }

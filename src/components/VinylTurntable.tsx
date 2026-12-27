@@ -357,7 +357,7 @@ export const VinylTurntable: React.FC<VinylTurntableProps> = ({
                       {isRevealed
                         ? 'FAIXA REVELADA'
                         : isHardLimited
-                        ? 'MODO DIFÍCIL · LIMITE DE 20S'
+                        ? `LIMITE DE TEMPO · ${hardTimeLimitSec}S`
                         : 'TEMPO RESTANTE DA OPENING'}
                     </span>
                     <div

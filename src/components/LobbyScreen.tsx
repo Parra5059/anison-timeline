@@ -22,7 +22,7 @@ import {
   Crown,
   Store,
 } from 'lucide-react';
-import type { AccountProfile, AnimeCard, DifficultyId, GameSettings, GameState } from '../types/game';
+import type { AccountProfile, AnimeCard, DifficultyId, GameSettings, GameState, MalUserSummary } from '../types/game';
 import { PLAYER_COLORS } from '../utils/decadeTheme';
 import { FRANCHISE_ARTS, RARITY_TIERS } from '../utils/cardArts';
 import { getEffectivePlayerColor, VINYL_SKINS } from '../utils/vinylSkins';
@@ -30,6 +30,7 @@ import { DIFFICULTY_CONFIGS, DIFFICULTY_LIST, filterCatalogByDifficulty } from '
 import { CoinIcon } from './CoinBadge';
 import { VinylSleeveCard } from './VinylSleeveCard';
 import { VinylDiscVisual } from './VinylDiscVisual';
+import { MalModePanel } from './MalModePanel';
 import { sfx } from '../utils/sfx';
 
 interface LobbyPlayerDraft {
@@ -59,9 +60,16 @@ interface LobbyScreenProps {
     winTarget: number;
     difficulty: DifficultyId;
     includeDropped: boolean;
+    malUsernames?: string[];
+    customTrackLimitSec?: number | null;
+    customRequireExactYear?: boolean;
   }) => void;
   onJoinOnlineRoom: (opts: { roomCode: string; playerName: string; color: string }) => void;
-  onStartLocalGame: (players: LobbyPlayerDraft[], settings: GameSettings) => void;
+  onStartLocalGame: (
+    players: LobbyPlayerDraft[],
+    settings: GameSettings,
+    customMalDeck?: AnimeCard[]
+  ) => void;
   onResumeGame: () => void;
   onDiscardSavedGame: () => void;
 }
@@ -113,19 +121,88 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
   // Shared game settings
   const [winTarget, setWinTarget] = useState<number>(10);
   const [difficulty, setDifficulty] = useState<DifficultyId>('medium');
+  const [malUsernames, setMalUsernames] = useState<string[]>([]);
+  const [malUsersSummary, setMalUsersSummary] = useState<MalUserSummary[]>([]);
+  const [malCards, setMalCards] = useState<AnimeCard[]>([]);
+  const [malLoading, setMalLoading] = useState<boolean>(false);
+  const [malError, setMalError] = useState<string | null>(null);
+  const [malTrackLimitSec, setMalTrackLimitSec] = useState<number | null>(null);
+  const [malRequireExactYear, setMalRequireExactYear] = useState<boolean>(false);
   const [showRules, setShowRules] = useState<boolean>(false);
   const [previewComboWins, setPreviewComboWins] = useState<0 | 50 | 100>(0);
   const [enteringIchiraku, setEnteringIchiraku] = useState<boolean>(false);
+
+  const fetchMalDeckForUsers = async (nextUsers: string[]) => {
+    setMalUsernames(nextUsers);
+    setMalError(null);
+    if (nextUsers.length === 0) {
+      setMalUsersSummary([]);
+      setMalCards([]);
+      return;
+    }
+    setMalLoading(true);
+    try {
+      const res = await fetch('/api/mal/fetch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ usernames: nextUsers }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMalError(data.error || 'Erro ao buscar listas do MyAnimeList.');
+        return;
+      }
+      setMalUsernames(data.usernames || nextUsers);
+      setMalUsersSummary(data.users || []);
+      setMalCards(data.cards || []);
+      if ((data.cards || []).length === 0) {
+        setMalError('Nenhuma opening jogável encontrada para esses usuários.');
+      }
+    } catch {
+      setMalError('Falha de rede ao consultar o MyAnimeList.');
+    } finally {
+      setMalLoading(false);
+    }
+  };
+
+  const handleAddMalUsernames = (rawInput: string) => {
+    const tokens = rawInput.split(/[\s,;]+/).map((t) => {
+      const m = t.trim().match(/myanimelist\.net\/(?:profile|animelist)\/([a-zA-Z0-9_-]{2,20})/i);
+      return (m ? m[1] : t.trim()).replace(/^@+/, '').replace(/\/+$/, '');
+    });
+    const merged = [...malUsernames];
+    const seen = new Set(merged.map((u) => u.toLowerCase()));
+    for (const t of tokens) {
+      if (!/^[a-zA-Z0-9_-]{2,20}$/.test(t)) continue;
+      if (!seen.has(t.toLowerCase())) {
+        seen.add(t.toLowerCase());
+        merged.push(t);
+      }
+    }
+    if (merged.length === malUsernames.length) {
+      setMalError('Digite nomes de usuário válidos do MyAnimeList (letras, números, _ ou -).');
+      return;
+    }
+    void fetchMalDeckForUsers(merged.slice(0, 10));
+  };
+
+  const handleRemoveMalUsername = (username: string) => {
+    const next = malUsernames.filter((u) => u.toLowerCase() !== username.toLowerCase());
+    void fetchMalDeckForUsers(next);
+  };
 
   const difficultyCounts = useMemo(
     () => ({
       easy: filterCatalogByDifficulty(catalog, 'easy').length,
       medium: filterCatalogByDifficulty(catalog, 'medium').length,
       hard: catalog.length,
+      mal: malCards.length,
     }),
-    [catalog]
+    [catalog, malCards.length]
   );
   const activeDiffCfg = DIFFICULTY_CONFIGS[difficulty];
+  const minMalCardsForLocal = Math.max(6, players.length + 2);
+  const isLocalMalBlocked = difficulty === 'mal' && malCards.length < minMalCardsForLocal;
 
   const handleEnterIchirakuStorefront = () => {
     if (enteringIchiraku) return;
@@ -178,17 +255,25 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
   };
 
   const handleStartLocal = () => {
+    if (isLocalMalBlocked) return;
     sfx.needleDrop();
     const sanitized = players.map((p, i) => ({
       ...p,
       name: p.name.trim() || `Jogador ${i + 1}`,
     }));
-    onStartLocalGame(sanitized, {
-      winTarget,
-      difficulty,
-      includeDropped: true,
-      sfxEnabled: true,
-    });
+    onStartLocalGame(
+      sanitized,
+      {
+        winTarget,
+        difficulty,
+        includeDropped: true,
+        sfxEnabled: true,
+        malUsernames: difficulty === 'mal' ? malUsernames : undefined,
+        customTrackLimitSec: difficulty === 'mal' ? malTrackLimitSec : null,
+        customRequireExactYear: difficulty === 'mal' ? malRequireExactYear : false,
+      },
+      difficulty === 'mal' ? malCards : undefined
+    );
   };
 
   const handleCreateOnline = () => {
@@ -199,6 +284,9 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
       winTarget,
       difficulty,
       includeDropped: true,
+      malUsernames: difficulty === 'mal' ? malUsernames : undefined,
+      customTrackLimitSec: difficulty === 'mal' ? malTrackLimitSec : null,
+      customRequireExactYear: difficulty === 'mal' ? malRequireExactYear : false,
     });
   };
 
@@ -583,13 +671,13 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                 <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3">
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084]">
-                      DIFICULDADE
+                      DIFICULDADE / MODO
                     </span>
                     <span className="font-mono-tech text-[10px] text-[#E5A93B]">
                       {difficultyCounts[difficulty]} OPs no baralho
                     </span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {DIFFICULTY_LIST.map((d) => {
                       const active = difficulty === d.id;
                       return (
@@ -600,7 +688,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                             sfx.click();
                             setDifficulty(d.id);
                           }}
-                          className={`py-2 px-2 rounded-lg text-center transition cursor-pointer border ${
+                          className={`py-2 px-1.5 rounded-lg text-center transition cursor-pointer border ${
                             active
                               ? 'bg-[#26201B] text-[#FFF8EE] shadow'
                               : 'bg-[#1D1916] border-transparent text-[#B7AD9F] hover:text-[#FFF8EE]'
@@ -608,7 +696,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                           style={active ? { borderColor: d.accentHex } : undefined}
                         >
                           <span
-                            className="font-mono-tech text-xs font-extrabold block"
+                            className="font-mono-tech text-[11px] font-extrabold block"
                             style={{ color: active ? d.accentHex : undefined }}
                           >
                             {d.label}
@@ -623,6 +711,22 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                   <p className="font-mono-tech text-[10px] text-[#B7AD9F] mt-2 leading-snug">
                     {activeDiffCfg.detail}
                   </p>
+                  {difficulty === 'mal' && (
+                    <MalModePanel
+                      editable
+                      usernames={malUsernames}
+                      usersSummary={malUsersSummary}
+                      totalOps={malCards.length}
+                      isLoading={malLoading}
+                      error={malError}
+                      trackLimitSec={malTrackLimitSec}
+                      requireExactYear={malRequireExactYear}
+                      onAddUsernames={handleAddMalUsernames}
+                      onRemoveUsername={handleRemoveMalUsername}
+                      onChangeTrackLimitSec={setMalTrackLimitSec}
+                      onChangeRequireExactYear={setMalRequireExactYear}
+                    />
+                  )}
                 </div>
 
                 <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3">
@@ -773,13 +877,13 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                 <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3">
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084]">
-                      DIFICULDADE
+                      DIFICULDADE / MODO
                     </span>
                     <span className="font-mono-tech text-[10px] text-[#E5A93B]">
                       {difficultyCounts[difficulty]} OPs no baralho
                     </span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {DIFFICULTY_LIST.map((d) => {
                       const active = difficulty === d.id;
                       return (
@@ -790,7 +894,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                             sfx.click();
                             setDifficulty(d.id);
                           }}
-                          className={`py-2 px-2 rounded-lg text-center transition cursor-pointer border ${
+                          className={`py-2 px-1.5 rounded-lg text-center transition cursor-pointer border ${
                             active
                               ? 'bg-[#26201B] text-[#FFF8EE] shadow'
                               : 'bg-[#1D1916] border-transparent text-[#B7AD9F] hover:text-[#FFF8EE]'
@@ -798,7 +902,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                           style={active ? { borderColor: d.accentHex } : undefined}
                         >
                           <span
-                            className="font-mono-tech text-xs font-extrabold block"
+                            className="font-mono-tech text-[11px] font-extrabold block"
                             style={{ color: active ? d.accentHex : undefined }}
                           >
                             {d.label}
@@ -813,6 +917,22 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                   <p className="font-mono-tech text-[10px] text-[#B7AD9F] mt-2 leading-snug">
                     {activeDiffCfg.detail}
                   </p>
+                  {difficulty === 'mal' && (
+                    <MalModePanel
+                      editable
+                      usernames={malUsernames}
+                      usersSummary={malUsersSummary}
+                      totalOps={malCards.length}
+                      isLoading={malLoading}
+                      error={malError}
+                      trackLimitSec={malTrackLimitSec}
+                      requireExactYear={malRequireExactYear}
+                      onAddUsernames={handleAddMalUsernames}
+                      onRemoveUsername={handleRemoveMalUsername}
+                      onChangeTrackLimitSec={setMalTrackLimitSec}
+                      onChangeRequireExactYear={setMalRequireExactYear}
+                    />
+                  )}
                 </div>
 
                 <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3">
@@ -843,12 +963,14 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
 
               <button
                 type="button"
-                disabled={activeDeckSize < players.length + 2}
+                disabled={activeDeckSize < players.length + 2 || isLocalMalBlocked || malLoading}
                 onClick={handleStartLocal}
                 className="te-btn w-full py-4 rounded-xl bg-[#E04F2E] hover:bg-[#EE5D3B] text-[#FFF8EE] font-display font-extrabold text-base sm:text-lg tracking-wide uppercase flex items-center justify-center gap-2.5 disabled:opacity-40 cursor-pointer"
               >
                 <Play className="w-5 h-5 fill-current" />
-                Soltar a Agulha e Começar
+                {isLocalMalBlocked
+                  ? `Carregue pelo menos ${minMalCardsForLocal} OPs do MAL acima`
+                  : 'Soltar a Agulha e Começar'}
               </button>
             </div>
           )}

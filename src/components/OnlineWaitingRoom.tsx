@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Copy,
@@ -16,6 +16,7 @@ import { PLAYER_COLORS } from '../utils/decadeTheme';
 import { getEffectivePlayerColor, getVinylSkinById } from '../utils/vinylSkins';
 import { DIFFICULTY_CONFIGS, DIFFICULTY_LIST } from '../utils/gameLogic';
 import { VinylDiscVisual } from './VinylDiscVisual';
+import { MalModePanel } from './MalModePanel';
 import { sfx } from '../utils/sfx';
 
 interface OnlineWaitingRoomProps {
@@ -26,7 +27,13 @@ interface OnlineWaitingRoomProps {
   equippedVinylId?: string | null;
   onEquipVinyl?: (vinylId: string | null) => void;
   onUpdateProfile: (data: { name?: string; color?: string }) => void;
-  onUpdateSettings: (data: { winTarget?: number; difficulty?: DifficultyId }) => void;
+  onUpdateSettings: (data: {
+    winTarget?: number;
+    difficulty?: DifficultyId;
+    malUsernames?: string[];
+    customTrackLimitSec?: number | null;
+    customRequireExactYear?: boolean;
+  }) => void;
   onStartGame: () => void;
   onLeaveRoom: () => void;
 }
@@ -44,7 +51,50 @@ export const OnlineWaitingRoom: React.FC<OnlineWaitingRoomProps> = ({
   onLeaveRoom,
 }) => {
   const [copiedType, setCopiedType] = useState<'none' | 'link' | 'code'>('none');
+  const [malLoading, setMalLoading] = useState(false);
   const isHost = room.hostId === myPlayerId;
+  const activeDifficulty = room.settings.difficulty || 'medium';
+  const malUsernames = room.settings.malUsernames || [];
+  const malUsersSummary = room.malUsersSummary || [];
+  const malPoolSize = room.malPoolSize || 0;
+  const malMinNeeded = Math.max(6, room.players.length + 2);
+  const malNotReady = activeDifficulty === 'mal' && malPoolSize < malMinNeeded;
+
+  useEffect(() => {
+    setMalLoading(false);
+  }, [room.malUsersSummary, room.malPoolSize]);
+
+  const parseExtraUsernames = (raw: string): string[] => {
+    const tokens = raw.split(/[\s,;]+/).map((t) => {
+      const m = t.trim().match(/myanimelist\.net\/(?:profile|animelist)\/([a-zA-Z0-9_-]{2,20})/i);
+      return (m ? m[1] : t.trim()).replace(/^@+/, '').replace(/\/+$/, '');
+    });
+    const merged = [...malUsernames];
+    const seen = new Set(merged.map((u) => u.toLowerCase()));
+    for (const t of tokens) {
+      if (!/^[a-zA-Z0-9_-]{2,20}$/.test(t)) continue;
+      if (!seen.has(t.toLowerCase())) {
+        seen.add(t.toLowerCase());
+        merged.push(t);
+      }
+    }
+    return merged.slice(0, 10);
+  };
+
+  const handleAddMalUsers = (raw: string) => {
+    const next = parseExtraUsernames(raw);
+    if (next.length === malUsernames.length) return;
+    setMalLoading(true);
+    onUpdateSettings({ malUsernames: next });
+    window.setTimeout(() => setMalLoading(false), 1800);
+  };
+
+  const handleRemoveMalUser = (username: string) => {
+    const next = malUsernames.filter((u) => u.toLowerCase() !== username.toLowerCase());
+    setMalLoading(true);
+    onUpdateSettings({ malUsernames: next });
+    window.setTimeout(() => setMalLoading(false), 800);
+  };
 
   const inviteUrl = `${window.location.origin}${window.location.pathname}?sala=${room.code}`;
 
@@ -298,92 +348,123 @@ export const OnlineWaitingRoom: React.FC<OnlineWaitingRoomProps> = ({
         </div>
 
         {/* Settings Row (Editable by Host, visible to everyone) */}
-        <div className="pt-2 border-t border-[#F5EFE4]/10 grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5">
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084]">
-                DIFICULDADE {isHost ? '' : '(HOST)'}
-              </span>
+        <div className="pt-2 border-t border-[#F5EFE4]/10 space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084]">
+                  MODO / DIFICULDADE {isHost ? '' : '(HOST)'}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {DIFFICULTY_LIST.map((d) => {
+                  const active = activeDifficulty === d.id;
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      disabled={!isHost}
+                      onClick={() => {
+                        sfx.click();
+                        onUpdateSettings({ difficulty: d.id });
+                      }}
+                      className={`py-2 px-1.5 rounded-lg text-center transition border ${
+                        active
+                          ? 'bg-[#26201B] text-[#FFF8EE]'
+                          : 'bg-[#1D1916] border-transparent text-[#B7AD9F]'
+                      } ${isHost ? 'cursor-pointer hover:text-[#FFF8EE]' : 'opacity-85 cursor-default'}`}
+                      style={active ? { borderColor: d.accentHex } : undefined}
+                    >
+                      <span
+                        className="font-mono-tech text-[11px] font-extrabold block"
+                        style={{ color: active ? d.accentHex : undefined }}
+                      >
+                        {d.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="font-mono-tech text-[10px] text-[#B7AD9F] mt-2 leading-snug">
+                {DIFFICULTY_CONFIGS[activeDifficulty].detail}
+              </p>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              {DIFFICULTY_LIST.map((d) => {
-                const active = (room.settings.difficulty || 'medium') === d.id;
-                return (
+
+            <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084]">
+                  META PARA VENCER {isHost ? '' : '(HOST)'}
+                </span>
+                <span className="font-mono-tech text-[10px] text-[#B7AD9F]">
+                  {activeDifficulty === 'mal'
+                    ? `${malPoolSize} OPs da lista MAL`
+                    : `${totalCatalogCount} OPs no catálogo`}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {[10, 15, 20].map((target) => (
                   <button
-                    key={d.id}
+                    key={target}
                     type="button"
                     disabled={!isHost}
                     onClick={() => {
                       sfx.click();
-                      onUpdateSettings({ difficulty: d.id });
+                      onUpdateSettings({ winTarget: target });
                     }}
-                    className={`py-2 px-2 rounded-lg text-center transition border ${
-                      active
-                        ? 'bg-[#26201B] text-[#FFF8EE]'
-                        : 'bg-[#1D1916] border-transparent text-[#B7AD9F]'
-                    } ${isHost ? 'cursor-pointer hover:text-[#FFF8EE]' : 'opacity-85 cursor-default'}`}
-                    style={active ? { borderColor: d.accentHex } : undefined}
+                    className={`py-2 px-2 rounded-lg font-mono-tech text-xs font-bold whitespace-nowrap transition ${
+                      room.settings.winTarget === target
+                        ? 'bg-[#F5EFE4] text-[#141210]'
+                        : 'bg-[#1D1916] text-[#B7AD9F]'
+                    } ${isHost ? 'cursor-pointer hover:text-[#FFF8EE]' : 'opacity-80 cursor-default'}`}
                   >
-                    <span
-                      className="font-mono-tech text-xs font-extrabold block"
-                      style={{ color: active ? d.accentHex : undefined }}
-                    >
-                      {d.label}
-                    </span>
+                    {target} fichas
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
-            <p className="font-mono-tech text-[10px] text-[#B7AD9F] mt-2 leading-snug">
-              {DIFFICULTY_CONFIGS[room.settings.difficulty || 'medium'].detail}
-            </p>
           </div>
 
-          <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5">
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084]">
-                META PARA VENCER {isHost ? '' : '(HOST)'}
-              </span>
-              <span className="font-mono-tech text-[10px] text-[#B7AD9F]">
-                {totalCatalogCount} OPs no catálogo
-              </span>
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              {[10, 15, 20].map((target) => (
-                <button
-                  key={target}
-                  type="button"
-                  disabled={!isHost}
-                  onClick={() => {
-                    sfx.click();
-                    onUpdateSettings({ winTarget: target });
-                  }}
-                  className={`py-2 px-2 rounded-lg font-mono-tech text-xs font-bold whitespace-nowrap transition ${
-                    room.settings.winTarget === target
-                      ? 'bg-[#F5EFE4] text-[#141210]'
-                      : 'bg-[#1D1916] text-[#B7AD9F]'
-                  } ${isHost ? 'cursor-pointer hover:text-[#FFF8EE]' : 'opacity-80 cursor-default'}`}
-                >
-                  {target} fichas
-                </button>
-              ))}
-            </div>
-          </div>
+          {activeDifficulty === 'mal' && (
+            <MalModePanel
+              editable={isHost}
+              usernames={malUsernames}
+              usersSummary={malUsersSummary}
+              totalOps={malPoolSize}
+              isLoading={malLoading}
+              error={
+                malNotReady && malUsernames.length > 0 && !malLoading
+                  ? `Precisa de pelo menos ${malMinNeeded} OPs válidas para iniciar.`
+                  : null
+              }
+              trackLimitSec={room.settings.customTrackLimitSec ?? null}
+              requireExactYear={Boolean(room.settings.customRequireExactYear)}
+              onAddUsernames={handleAddMalUsers}
+              onRemoveUsername={handleRemoveMalUser}
+              onChangeTrackLimitSec={(sec) => onUpdateSettings({ customTrackLimitSec: sec })}
+              onChangeRequireExactYear={(exact) =>
+                onUpdateSettings({ customRequireExactYear: exact })
+              }
+            />
+          )}
         </div>
 
         {/* Start Button (Host) or Waiting Indicator (Guests) */}
         {isHost ? (
           <button
             type="button"
+            disabled={malNotReady}
             onClick={() => {
               sfx.needleDrop();
               onStartGame();
             }}
-            className="te-btn w-full py-4 rounded-xl bg-[#E04F2E] hover:bg-[#EE5D3B] text-[#FFF8EE] font-display font-extrabold text-base sm:text-lg tracking-wide uppercase flex items-center justify-center gap-2.5 cursor-pointer"
+            className="te-btn w-full py-4 rounded-xl bg-[#E04F2E] hover:bg-[#EE5D3B] text-[#FFF8EE] font-display font-extrabold text-base sm:text-lg tracking-wide uppercase flex items-center justify-center gap-2.5 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
           >
             <Play className="w-5 h-5 fill-current" />
-            Soltar a Agulha e Iniciar Partida ({room.players.length}{' '}
-            {room.players.length === 1 ? 'jogador' : 'jogadores'})
+            {malNotReady
+              ? 'Carregue usuários do MAL acima para iniciar'
+              : `Soltar a Agulha e Iniciar Partida (${room.players.length} ${
+                  room.players.length === 1 ? 'jogador' : 'jogadores'
+                })`}
           </button>
         ) : (
           <div className="rounded-xl bg-[#231F1B] border border-[#E5A93B]/35 py-4 px-5 flex items-center justify-center gap-2.5 text-sm font-mono-tech text-[#F7D78C]">

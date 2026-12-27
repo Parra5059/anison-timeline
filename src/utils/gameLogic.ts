@@ -1,4 +1,4 @@
-import type { AnimeCard, ChallengeBet, DifficultyId, GameState, Player, TurnResolution } from '../types/game';
+import type { AnimeCard, ChallengeBet, DifficultyId, GameSettings, GameState, Player, TurnResolution } from '../types/game';
 
 const STORAGE_KEY = 'anison_timeline_match_v1';
 const LOCAL_SHOE_KEY = 'anison_local_shoe_v1';
@@ -30,7 +30,7 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyId, DifficultyConfig> = {
   medium: {
     id: 'medium',
     label: 'Médio',
-    shortDesc: 'Top 500 · todas OPs',
+    shortDesc: 'Top 500 · OPs',
     detail: '500 animes mais populares (todas as OPs) · Música inteira · 2 moedas',
     startingCoins: 2,
     trackLimitSec: null,
@@ -41,7 +41,7 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyId, DifficultyConfig> = {
   hard: {
     id: 'hard',
     label: 'Difícil',
-    shortDesc: 'Tudo · 20s · Ano exato',
+    shortDesc: 'Tudo · 20s',
     detail: 'Catálogo inteiro · 20s por música · 1 moeda · Ano exato · +50% ¥',
     startingCoins: 1,
     trackLimitSec: 20,
@@ -49,13 +49,62 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyId, DifficultyConfig> = {
     yenMultiplier: 1.5,
     accentHex: '#E04F2E',
   },
+  mal: {
+    id: 'mal',
+    label: 'Lista MAL',
+    shortDesc: 'Usuários do MAL',
+    detail: 'Cole nomes de usuário do MyAnimeList e personalize tempo e ano exato',
+    startingCoins: 2,
+    trackLimitSec: null,
+    requireExactYear: false,
+    yenMultiplier: 1,
+    accentHex: '#5B8DEF',
+  },
 };
 
 export const DIFFICULTY_LIST: DifficultyConfig[] = [
   DIFFICULTY_CONFIGS.easy,
   DIFFICULTY_CONFIGS.medium,
   DIFFICULTY_CONFIGS.hard,
+  DIFFICULTY_CONFIGS.mal,
 ];
+
+export function getEffectiveTrackLimitSec(settings: Partial<GameSettings>): number | null {
+  if (settings.difficulty === 'hard') return 20;
+  if (settings.difficulty === 'mal') {
+    const t = Number(settings.customTrackLimitSec);
+    return Number.isFinite(t) && t > 0 ? t : null;
+  }
+  return null;
+}
+
+export function getEffectiveRequireExactYear(settings: Partial<GameSettings>): boolean {
+  if (settings.difficulty === 'hard') return true;
+  if (settings.difficulty === 'mal') return Boolean(settings.customRequireExactYear);
+  return false;
+}
+
+export function getEffectiveStartingCoins(settings: Partial<GameSettings>): number {
+  return settings.difficulty === 'hard' ? 1 : 2;
+}
+
+export function getEffectiveYenMultiplier(settings: Partial<GameSettings>): number {
+  return getEffectiveRequireExactYear(settings) ? 1.5 : 1;
+}
+
+export function getDifficultyBadgeText(settings: Partial<GameSettings>): string {
+  const diff = settings.difficulty || 'medium';
+  const cfg = DIFFICULTY_CONFIGS[diff] || DIFFICULTY_CONFIGS.medium;
+  const limit = getEffectiveTrackLimitSec(settings);
+  const exact = getEffectiveRequireExactYear(settings);
+  if (diff === 'mal') {
+    const parts = ['LISTA MAL'];
+    if (limit) parts.push(`${limit}S`);
+    if (exact) parts.push('ANO EXATO');
+    return parts.join(' · ');
+  }
+  return `${cfg.label}${limit ? ` · ${limit}S` : ''}`;
+}
 
 /**
  * Filters the catalog according to difficulty:
