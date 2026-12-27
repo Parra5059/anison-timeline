@@ -10,7 +10,6 @@ import {
   Lock,
   ShieldAlert,
   FastForward,
-  Layers,
   Clock,
   CheckCircle2,
   XCircle,
@@ -1235,7 +1234,6 @@ export function App() {
     : localGame.activePlayerIndex;
   const settings = isOnline ? online.room!.settings : localGame.settings;
   const roundNumber = isOnline ? online.room!.roundNumber : localGame.roundNumber;
-  const deckCount = isOnline ? online.room!.deckCount : localGame.deck.length;
   const phase = isOnline ? online.room!.phase : localGame.phase;
   const currentCard = isOnline ? online.room!.currentCard : localGame.currentCard;
   const isBoughtCard = isOnline ? online.room!.isBoughtCard : localGame.isBoughtCard;
@@ -1384,11 +1382,6 @@ export function App() {
               </AnimatePresence>
             </div>
           )}
-
-          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] px-2.5 py-1 rounded-lg bg-[#1A1714] border border-[#F5EFE4]/12 text-[#B7AD9F]">
-            <Layers className="w-3.5 h-3.5 text-[#E5A93B]" />
-            {deckCount} no baralho
-          </span>
 
           <button
             type="button"
