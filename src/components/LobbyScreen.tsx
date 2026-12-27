@@ -21,12 +21,24 @@ import {
   Lock,
   Crown,
   Store,
+  Flame,
+  Trophy,
+  Zap,
 } from 'lucide-react';
-import type { AccountProfile, AnimeCard, DifficultyId, GameSettings, GameState, MalUserSummary } from '../types/game';
+import type {
+  AccountProfile,
+  AnimeCard,
+  DifficultyId,
+  GameSettings,
+  GameState,
+  MalUserSummary,
+  SoloConfig,
+  SoloLeaderboardEntry,
+} from '../types/game';
 import { PLAYER_COLORS } from '../utils/decadeTheme';
 import { FRANCHISE_ARTS, RARITY_TIERS } from '../utils/cardArts';
 import { getEffectivePlayerColor, VINYL_SKINS } from '../utils/vinylSkins';
-import { filterCatalogByDifficulty } from '../utils/gameLogic';
+import { computeSoloMultiplier, filterCatalogByDifficulty } from '../utils/gameLogic';
 import { CoinIcon } from './CoinBadge';
 import { VinylSleeveCard } from './VinylSleeveCard';
 import { VinylDiscVisual } from './VinylDiscVisual';
@@ -75,6 +87,10 @@ interface LobbyScreenProps {
     settings: GameSettings,
     customMalDeck?: AnimeCard[]
   ) => void;
+  onStartSoloGame: (config: SoloConfig) => void;
+  soloStarting?: boolean;
+  soloError?: string | null;
+  soloLeaderboard?: SoloLeaderboardEntry[];
   onResumeGame: () => void;
   onDiscardSavedGame: () => void;
 }
@@ -98,10 +114,14 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
   onCreateOnlineRoom,
   onJoinOnlineRoom,
   onStartLocalGame,
+  onStartSoloGame,
+  soloStarting = false,
+  soloError = null,
+  soloLeaderboard = [],
   onResumeGame,
   onDiscardSavedGame,
 }) => {
-  const [mode, setMode] = useState<'online' | 'local'>('online');
+  const [mode, setMode] = useState<'online' | 'solo' | 'local'>('online');
 
   // Online draft state
   const [myName, setMyName] = useState<string>(account?.username || '');
@@ -227,6 +247,30 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
   );
   const minMalCardsForLocal = Math.max(6, players.length + 2);
   const isLocalMalBlocked = difficulty === 'mal' && filteredMalCards.length < minMalCardsForLocal;
+  const isSoloMalBlocked = difficulty === 'mal' && filteredMalCards.length < 3;
+  const soloMultiplier = useMemo(
+    () =>
+      computeSoloMultiplier({
+        difficulty,
+        trackLimitSec,
+        requireExactYear,
+        op1Only,
+      }),
+    [difficulty, trackLimitSec, requireExactYear, op1Only]
+  );
+
+  const handleStartSolo = () => {
+    if (isSoloMalBlocked || soloStarting) return;
+    sfx.needleDrop();
+    onStartSoloGame({
+      difficulty,
+      trackLimitSec,
+      requireExactYear,
+      op1Only,
+      malUsernames: difficulty === 'mal' ? malUsernames : undefined,
+      malStatuses: difficulty === 'mal' ? malStatuses : undefined,
+    });
+  };
 
   const handleEnterIchirakuStorefront = () => {
     if (enteringIchiraku) return;
@@ -553,22 +597,38 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
           animate={{ opacity: 1, y: 0 }}
           className="lg:col-span-6 rounded-2xl bg-[#1A1714] border border-[#F5EFE4]/15 p-5 sm:p-6 shadow-[0_28px_70px_rgba(0,0,0,0.6)]"
         >
-          {/* Hardware 2-Tab Switch: ONLINE vs PRESENCIAL */}
-          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#12100E] border border-[#F5EFE4]/12 mb-5">
+          {/* Hardware 3-Tab Switch: ONLINE vs SOLO INFINITO vs PRESENCIAL */}
+          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#12100E] border border-[#F5EFE4]/12 mb-5">
             <button
               type="button"
               onClick={() => {
                 sfx.click();
                 setMode('online');
               }}
-              className={`py-2.5 px-3 rounded-lg font-mono-tech text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer ${
+              className={`py-2.5 px-2 rounded-lg font-mono-tech text-[11px] font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 transition cursor-pointer ${
                 mode === 'online'
                   ? 'bg-[#F5EFE4] text-[#141210] shadow'
                   : 'text-[#A89E92] hover:text-[#FFF8EE]'
               }`}
             >
-              <Wifi className="w-3.5 h-3.5" />
-              Sala Online
+              <Wifi className="w-3.5 h-3.5 shrink-0" />
+              <span>Online</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                sfx.click();
+                setMode('solo');
+              }}
+              className={`py-2.5 px-2 rounded-lg font-mono-tech text-[11px] font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                mode === 'solo'
+                  ? 'bg-[#E04F2E] text-[#FFF8EE] shadow'
+                  : 'text-[#FFB3A1] hover:text-[#FFF8EE]'
+              }`}
+            >
+              <Flame className="w-3.5 h-3.5 shrink-0" />
+              <span>Solo Infinito</span>
             </button>
 
             <button
@@ -577,14 +637,14 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                 sfx.click();
                 setMode('local');
               }}
-              className={`py-2.5 px-3 rounded-lg font-mono-tech text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer ${
+              className={`py-2.5 px-2 rounded-lg font-mono-tech text-[11px] font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 transition cursor-pointer ${
                 mode === 'local'
                   ? 'bg-[#F5EFE4] text-[#141210] shadow'
                   : 'text-[#A89E92] hover:text-[#FFF8EE]'
               }`}
             >
-              <Users className="w-3.5 h-3.5" />
-              Presencial (1 Tela)
+              <Users className="w-3.5 h-3.5 shrink-0" />
+              <span>Presencial</span>
             </button>
           </div>
 
@@ -704,8 +764,165 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                 Dificuldade, Lista MAL e meta de fichas são configurados dentro da sala pelo Host
               </p>
             </div>
+          ) : mode === 'solo' ? (
+            /* === TAB 2: SOLO INFINITO (SURVIVAL / ENDLESS) === */
+            <div className="space-y-4">
+              {/* Survival Header Telemetry: Record + Multiplier + Reduced Box Milestones */}
+              <div className="rounded-2xl bg-gradient-to-r from-[#261410] via-[#1C1411] to-[#1A1612] border border-[#E04F2E]/40 p-3.5 space-y-2.5">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#E04F2E]/20 border border-[#E04F2E]/50 font-mono-tech text-[10px] font-extrabold text-[#FFB3A1] uppercase">
+                      <Flame className="w-3 h-3" />
+                      SEM MOEDAS · ERROU, PERDEU!
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#E5A93B]/18 border border-[#E5A93B]/50 font-mono-tech text-[10.5px] font-extrabold text-[#FFE082]">
+                    <Zap className="w-3 h-3" />
+                    {soloMultiplier.toFixed(2).replace(/\.00$/, '')}x ¥
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 pt-0.5">
+                  <div className="rounded-xl bg-black/30 border border-[#F5EFE4]/10 px-3 py-2 flex items-center justify-between">
+                    <span className="font-mono-tech text-[9.5px] uppercase text-[#A89E92]">
+                      SEU RECORDE
+                    </span>
+                    <span className="font-mono-tech text-sm font-black text-[#FFE082] inline-flex items-center gap-1">
+                      <Trophy className="w-3.5 h-3.5 text-[#E5A93B]" />
+                      {account?.bestSoloStreak || 0}
+                    </span>
+                  </div>
+                  <div className="rounded-xl bg-black/30 border border-[#F5EFE4]/10 px-3 py-2 flex items-center justify-between">
+                    <span className="font-mono-tech text-[9.5px] uppercase text-[#A89E92]">
+                      MARCOS CAIXA
+                    </span>
+                    <span className="font-mono-tech text-[11px] font-extrabold text-[#7CE3B8]">
+                      {requireExactYear ? '6 · 12 · 20...' : '12 · 24 · 40...'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {soloError && (
+                <div className="rounded-xl bg-[#E04F2E]/18 border border-[#E04F2E]/55 px-3.5 py-2.5 flex items-center gap-2 text-xs text-[#FFB3A1]">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{soloError}</span>
+                </div>
+              )}
+
+              {/* Bloco 1: Baralho */}
+              <div className="rounded-2xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5 space-y-3">
+                <DifficultyModeSelector
+                  value={difficulty}
+                  editable
+                  onChange={setDifficulty}
+                  opCountLabel={`${difficultyCounts[difficulty]} OPs`}
+                />
+                {difficulty === 'mal' && (
+                  <>
+                    <MalModePanel
+                      editable
+                      usernames={malUsernames}
+                      usersSummary={malUsersSummary}
+                      statuses={malStatuses}
+                      totalOps={filteredMalCards.length}
+                      isLoading={malLoading}
+                      error={malError}
+                      onAddUsernames={handleAddMalUsernames}
+                      onRemoveUsername={handleRemoveMalUsername}
+                      onToggleStatus={handleToggleMalStatus}
+                    />
+                    {filteredMalCards.length > 0 && filteredMalCards.length < 40 && (
+                      <p className="font-mono-tech text-[10px] text-[#F7D78C] bg-[#E5A93B]/10 border border-[#E5A93B]/35 rounded-lg px-2.5 py-1.5">
+                        Aviso: Lista MAL com menos de 40 OPs roda em Modo Treino (sem Caixas/¥/Ranking).
+                      </p>
+                    )}
+                  </>
+                )}
+              </div>
+
+              {/* Bloco 2: Regras Solo (Tempo + Ano Exato + Openings) */}
+              <TableRulesPanel
+                editable
+                soloMode
+                trackLimitSec={trackLimitSec}
+                requireExactYear={requireExactYear}
+                op1Only={op1Only}
+                onChangeTrackLimitSec={setTrackLimitSec}
+                onChangeRequireExactYear={setRequireExactYear}
+                onChangeOp1Only={setOp1Only}
+              />
+
+              <button
+                type="button"
+                disabled={isSoloMalBlocked || malLoading || soloStarting}
+                onClick={handleStartSolo}
+                className="te-btn w-full py-4 rounded-xl bg-[#E04F2E] hover:bg-[#EE5D3B] text-[#FFF8EE] font-display font-extrabold text-base uppercase tracking-wide flex items-center justify-center gap-2.5 disabled:opacity-40 cursor-pointer"
+              >
+                <Flame className="w-5 h-5" />
+                {soloStarting
+                  ? 'Preparando discos...'
+                  : isSoloMalBlocked
+                  ? 'Carregue uma Lista MAL acima'
+                  : 'Iniciar Solo Infinito'}
+              </button>
+
+              {/* Top Solo Leaderboard */}
+              {soloLeaderboard.length > 0 && (
+                <div className="rounded-2xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.16em] text-[#E5A93B]">
+                      <Trophy className="w-3.5 h-3.5" />
+                      RANKING SOLO INFINITO
+                    </span>
+                    <span className="font-mono-tech text-[9.5px] text-[#7D746A]">
+                      Top {soloLeaderboard.length}
+                    </span>
+                  </div>
+                  <div className="space-y-1">
+                    {soloLeaderboard.slice(0, 5).map((entry, idx) => (
+                      <div
+                        key={entry.username}
+                        className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#1A1714] border border-[#F5EFE4]/8"
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span
+                            className={`font-mono-tech text-[10px] font-black w-4 text-center ${
+                              idx === 0
+                                ? 'text-[#FFD56B]'
+                                : idx === 1
+                                ? 'text-[#D6CEC2]'
+                                : idx === 2
+                                ? 'text-[#D98E47]'
+                                : 'text-[#7D746A]'
+                            }`}
+                          >
+                            #{idx + 1}
+                          </span>
+                          <span
+                            className="w-2.5 h-2.5 rounded-full shrink-0"
+                            style={{
+                              backgroundColor: getEffectivePlayerColor(
+                                entry.favoriteColor,
+                                entry.equippedVinylId
+                              ),
+                            }}
+                          />
+                          <span className="font-display text-xs font-bold text-[#FFF8EE] truncate">
+                            {entry.username}
+                          </span>
+                        </div>
+                        <span className="font-mono-tech text-xs font-extrabold text-[#FFE082] shrink-0">
+                          {entry.bestStreak} acertos
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           ) : (
-            /* === TAB 2: LOCAL PASS-AND-PLAY === */
+            /* === TAB 3: LOCAL PASS-AND-PLAY === */
             <div>
               {/* Saved Game Banner */}
               {savedGame && savedGame.screen === 'playing' && (
@@ -867,9 +1084,15 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
 
           <p className="mt-3.5 text-center font-mono-tech text-[10px] text-[#8F8579] flex items-center justify-center gap-1.5">
             <Sparkles className="w-3 h-3 text-[#E5A93B]" />
-            Cada jogador começa com 1 ficha virada na estante +{' '}
-            {mode === 'local' ? startingCoins : 2}{' '}
-            {(mode === 'local' ? startingCoins : 2) === 1 ? 'moeda' : 'moedas'}
+            {mode === 'solo' ? (
+              'Começa com 1 ficha virada · Sem moedas · Errou, perdeu!'
+            ) : (
+              <>
+                Cada jogador começa com 1 ficha virada na estante +{' '}
+                {mode === 'local' ? startingCoins : 2}{' '}
+                {(mode === 'local' ? startingCoins : 2) === 1 ? 'moeda' : 'moedas'}
+              </>
+            )}
           </p>
         </motion.div>
       </main>

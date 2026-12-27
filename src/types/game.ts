@@ -49,6 +49,7 @@ export interface AccountProfile {
   matchesPlayed: number;
   lootboxes: number;
   yen: number;
+  bestSoloStreak?: number;
   unlockedArts: string[];
   disabledArts: string[];
   unlockedVinyls: string[];
@@ -208,5 +209,47 @@ export interface OnlineRoomState {
   malUsersSummary?: MalUserSummary[];
   malPoolSize?: number;
   extraGuessCatalog?: MalCatalogOption[];
+  serverNow: number;
+}
+
+export interface SoloLeaderboardEntry {
+  username: string;
+  favoriteColor: string;
+  equippedVinylId: string | null;
+  bestStreak: number;
+}
+
+export interface SoloConfig {
+  difficulty: DifficultyId;
+  trackLimitSec: number | null;
+  requireExactYear: boolean;
+  op1Only: boolean;
+  malUsernames?: string[];
+  malStatuses?: number[];
+}
+
+export interface SoloRunState {
+  sessionId: string;
+  config: SoloConfig;
+  status: 'playing' | 'gameover' | 'cleared';
+  streak: number;
+  bestBeforeRun: number;
+  isNewRecord: boolean;
+  multiplier: number;
+  rewardsEnabled: boolean;
+  deckTotal: number;
+  remainingCount: number;
+  totalYenEarned: number;
+  totalBoxesEarned: number;
+  nextBoxAt: number;
+  prevBoxAt: number;
+  timeline: AnimeCard[];
+  currentCard: AnimeCard | null;
+  trackEndsAt: number | null;
+  failedCard: AnimeCard | null;
+  failReason: string | null;
+  lastHitCard: AnimeCard | null;
+  lastHitYen: number;
+  lastHitBoxes: number;
   serverNow: number;
 }

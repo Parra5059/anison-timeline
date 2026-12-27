@@ -110,6 +110,27 @@ export function getDifficultyBadgeText(settings: Partial<GameSettings>): string 
   return parts.join(' · ');
 }
 
+export function computeSoloMultiplier(opts: {
+  difficulty: DifficultyId;
+  trackLimitSec: number | null;
+  requireExactYear: boolean;
+  op1Only: boolean;
+}): number {
+  const deckM =
+    opts.difficulty === 'hard' ? 1.5 : opts.difficulty === 'medium' ? 1.2 : 1.0;
+  const timeM =
+    opts.trackLimitSec === 15
+      ? 1.5
+      : opts.trackLimitSec === 20
+      ? 1.3
+      : opts.trackLimitSec === 30
+      ? 1.15
+      : 1.0;
+  const yearM = opts.requireExactYear ? 2.0 : 1.0;
+  const opM = opts.op1Only ? 0.85 : 1.0;
+  return Math.round(deckM * timeM * yearM * opM * 100) / 100;
+}
+
 /**
  * Filters the catalog according to deck tier + optional op1Only toggle:
  * - easy: Top 150 most popular anime

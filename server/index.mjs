@@ -10,6 +10,7 @@ import {
   buyAccountVinyl,
   equipAccountVinyl,
   getAccountByToken,
+  getSoloLeaderboard,
   getStorageMode,
   loginAccount,
   logoutSession,
@@ -22,6 +23,12 @@ import {
 } from './db.mjs';
 import { MATCH_YEN_REWARDS } from './vinylShop.mjs';
 import { normalizeMalStatuses, normalizeMalUsernames, resolveMalDeck } from './mal.mjs';
+import {
+  freeSwapBrokenSoloTrack,
+  placeSoloCard,
+  startSoloSession,
+  timeoutSoloRun,
+} from './solo.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1579,6 +1586,138 @@ const server = http.createServer(async (req, res) => {
     } catch (err) {
       console.error('MAL fetch error:', err);
       writeJson(res, 500, { error: 'Erro ao consultar listas do MyAnimeList.' });
+    }
+    return;
+  }
+
+  // --- SOLO INFINITO (SURVIVAL / ENDLESS) API ---
+  if (urlPath === '/api/solo/leaderboard' && req.method === 'GET') {
+    try {
+      const leaderboard = await getSoloLeaderboard(10);
+      writeJson(res, 200, { leaderboard });
+    } catch (err) {
+      console.error('Solo leaderboard error:', err);
+      writeJson(res, 500, { error: 'Erro ao carregar ranking Solo.' });
+    }
+    return;
+  }
+
+  if (urlPath === '/api/solo/start' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const token = getBearerToken(req);
+      const account = token ? await getAccountByToken(token).catch(() => null) : null;
+
+      const difficulty = VALID_DIFFICULTIES.has(body.difficulty) ? body.difficulty : 'medium';
+      const trackLimitSec = sanitizeCustomTrackLimitSec(body.trackLimitSec);
+      const requireExactYear = Boolean(body.requireExactYear);
+      const op1Only = Boolean(body.op1Only);
+      const malUsernames = normalizeMalUsernames(body.malUsernames);
+      const malStatuses = normalizeMalStatuses(body.malStatuses);
+
+      let deckPool;
+      if (difficulty === 'mal') {
+        if (malUsernames.length === 0) {
+          writeJson(res, 400, {
+            error: 'Carregue pelo menos um usuário do MyAnimeList antes de iniciar.',
+          });
+          return;
+        }
+        const resolved = await resolveMalDeck(malUsernames, CATALOG_BY_MAL_ID, malStatuses);
+        deckPool = op1Only
+          ? resolved.cards.filter((c) => c.themeSlug === 'OP1')
+          : resolved.cards;
+      } else {
+        const poolKey = op1Only ? `${difficulty}_op1` : difficulty;
+        deckPool = CATALOG_BY_DIFFICULTY[poolKey] || CATALOG;
+      }
+
+      const result = await startSoloSession({
+        accountId: account?.id || null,
+        config: {
+          difficulty,
+          trackLimitSec,
+          requireExactYear,
+          op1Only,
+          malUsernames: difficulty === 'mal' ? malUsernames : undefined,
+          malStatuses: difficulty === 'mal' ? malStatuses : undefined,
+        },
+        deckPool,
+      });
+
+      if (result.error) {
+        writeJson(res, 400, { error: result.error });
+        return;
+      }
+      writeJson(res, 200, result);
+    } catch (err) {
+      console.error('Solo start error:', err);
+      writeJson(res, 500, { error: 'Erro ao iniciar o modo Solo Infinito.' });
+    }
+    return;
+  }
+
+  if (urlPath === '/api/solo/place' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const token = getBearerToken(req);
+      const account = token ? await getAccountByToken(token).catch(() => null) : null;
+      const result = await placeSoloCard({
+        sessionId: String(body.sessionId || ''),
+        accountId: account?.id || null,
+        slotIndex: body.slotIndex,
+        exactYearGuess: body.exactYearGuess,
+      });
+      if (result.error) {
+        writeJson(res, 400, { error: result.error });
+        return;
+      }
+      writeJson(res, 200, result);
+    } catch (err) {
+      console.error('Solo place error:', err);
+      writeJson(res, 500, { error: 'Erro ao validar jogada Solo.' });
+    }
+    return;
+  }
+
+  if (urlPath === '/api/solo/timeout' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const token = getBearerToken(req);
+      const account = token ? await getAccountByToken(token).catch(() => null) : null;
+      const result = await timeoutSoloRun({
+        sessionId: String(body.sessionId || ''),
+        accountId: account?.id || null,
+      });
+      if (result.error) {
+        writeJson(res, 400, { error: result.error });
+        return;
+      }
+      writeJson(res, 200, result);
+    } catch (err) {
+      console.error('Solo timeout error:', err);
+      writeJson(res, 500, { error: 'Erro ao encerrar tempo no Solo.' });
+    }
+    return;
+  }
+
+  if (urlPath === '/api/solo/free-swap' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const token = getBearerToken(req);
+      const account = token ? await getAccountByToken(token).catch(() => null) : null;
+      const result = freeSwapBrokenSoloTrack({
+        sessionId: String(body.sessionId || ''),
+        accountId: account?.id || null,
+      });
+      if (result.error) {
+        writeJson(res, 400, { error: result.error });
+        return;
+      }
+      writeJson(res, 200, result);
+    } catch (err) {
+      console.error('Solo swap error:', err);
+      writeJson(res, 500, { error: 'Erro ao trocar faixa no Solo.' });
     }
     return;
   }

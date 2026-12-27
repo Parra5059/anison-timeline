@@ -25,6 +25,9 @@ import type {
   GameSettings,
   GameState,
   Player,
+  SoloConfig,
+  SoloLeaderboardEntry,
+  SoloRunState,
 } from './types/game';
 import {
   buildUniformNonRepeatingDeck,
@@ -48,6 +51,7 @@ import { resolveActiveFranchiseArt } from './utils/cardArts';
 import { getEffectivePlayerColor } from './utils/vinylSkins';
 import { LobbyScreen } from './components/LobbyScreen';
 import { OnlineWaitingRoom } from './components/OnlineWaitingRoom';
+import { SoloGameView } from './components/SoloGameView';
 import { PlayerHudBar } from './components/PlayerHudBar';
 import { VinylTurntable } from './components/VinylTurntable';
 import { TimelineShelf } from './components/TimelineShelf';
@@ -84,6 +88,11 @@ export function App() {
   const [localVictoryBoxesAwarded, setLocalVictoryBoxesAwarded] = useState<number>(0);
   const [localVictoryDidIWin, setLocalVictoryDidIWin] = useState<boolean>(true);
   const [localCustomMalDeck, setLocalCustomMalDeck] = useState<AnimeCard[]>([]);
+  const [soloRun, setSoloRun] = useState<SoloRunState | null>(null);
+  const [lastSoloConfig, setLastSoloConfig] = useState<SoloConfig | null>(null);
+  const [soloStarting, setSoloStarting] = useState<boolean>(false);
+  const [soloError, setSoloError] = useState<string | null>(null);
+  const [soloLeaderboard, setSoloLeaderboard] = useState<SoloLeaderboardEntry[]>([]);
   const [yenDeltaFlash, setYenDeltaFlash] = useState<{ amount: number; key: number } | null>(null);
   const prevYenRef = useRef<number | null>(null);
 
@@ -150,6 +159,50 @@ export function App() {
   }, []);
 
   const isOnline = Boolean(online.room);
+
+  const fetchSoloLeaderboard = useCallback(async () => {
+    try {
+      const res = await fetch('/api/solo/leaderboard');
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.leaderboard)) setSoloLeaderboard(data.leaderboard);
+      }
+    } catch {
+      // Ignore
+    }
+  }, []);
+
+  useEffect(() => {
+    void fetchSoloLeaderboard();
+  }, [fetchSoloLeaderboard]);
+
+  const handleStartSoloGame = useCallback(
+    async (config: SoloConfig) => {
+      setSoloStarting(true);
+      setSoloError(null);
+      setLastSoloConfig(config);
+      try {
+        const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+        if (auth.token) headers.Authorization = `Bearer ${auth.token}`;
+        const res = await fetch('/api/solo/start', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(config),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.state) {
+          setSoloError(data.error || 'Não foi possível iniciar o Solo Infinito.');
+          return;
+        }
+        setSoloRun(data.state);
+      } catch {
+        setSoloError('Falha de rede ao iniciar o Solo Infinito.');
+      } finally {
+        setSoloStarting(false);
+      }
+    },
+    [auth.token]
+  );
 
   // Merge static catalog + any extra MAL anime titles so autocomplete finds every anime in custom MAL lists
   const guessCatalog = useMemo(() => {
@@ -989,6 +1042,68 @@ export function App() {
     );
   }
 
+  // 1.5 Solo Infinito (Survival / Endless)
+  if (!isOnline && soloRun) {
+    return (
+      <>
+        <SoloGameView
+          run={soloRun}
+          account={auth.account}
+          authToken={auth.token}
+          sfxEnabled={sfxEnabled}
+          onToggleSfx={() => setSfxEnabled((v) => !v)}
+          onUpdateRun={(next) => {
+            setSoloRun(next);
+            if (next.status !== 'playing') {
+              void fetchSoloLeaderboard();
+            }
+          }}
+          onRefreshAccount={() => auth.refreshProfile()}
+          onRestart={() => {
+            if (lastSoloConfig) {
+              void handleStartSoloGame(lastSoloConfig);
+            }
+          }}
+          onExitToLobby={() => {
+            setSoloRun(null);
+            void fetchSoloLeaderboard();
+            auth.refreshProfile();
+          }}
+          onOpenLootbox={() => {
+            auth.refreshProfile();
+            setLootboxModalTab('open');
+          }}
+          onInspectCard={(card, masteryWins, ownerColor, artId) =>
+            setInspectCard({ card, masteryWins, ownerColor, artId })
+          }
+        />
+        {lootboxModalTab && (
+          <LootboxModal
+            account={auth.account}
+            catalog={CATALOG}
+            initialTab={lootboxModalTab}
+            onOpenAuth={() => {
+              setLootboxModalTab(null);
+              setShowAuthModal(true);
+            }}
+            onOpenLootbox={auth.openLootbox}
+            onToggleFranchiseArt={auth.toggleFranchiseArt}
+            onClose={() => setLootboxModalTab(null)}
+          />
+        )}
+        {inspectCard && (
+          <CardInspectModal
+            card={inspectCard.card}
+            ownerColor={inspectCard.ownerColor}
+            masteryWins={inspectCard.masteryWins}
+            artId={inspectCard.artId}
+            onClose={() => setInspectCard(null)}
+          />
+        )}
+      </>
+    );
+  }
+
   // 2. Lobby (neither in online room nor playing local)
   if (!isOnline && localGame.screen === 'lobby') {
     return (
@@ -1025,6 +1140,10 @@ export function App() {
             online.joinRoom({ ...opts, authToken: auth.token })
           }
           onStartLocalGame={handleStartLocalGame}
+          onStartSoloGame={(cfg) => void handleStartSoloGame(cfg)}
+          soloStarting={soloStarting}
+          soloError={soloError}
+          soloLeaderboard={soloLeaderboard}
           onResumeGame={() => {
             if (!savedGame) return;
             setLocalGame(savedGame);

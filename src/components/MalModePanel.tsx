@@ -433,25 +433,27 @@ export const MalModePanel: React.FC<MalModePanelProps> = ({
 
 interface TableRulesPanelProps {
   editable: boolean;
+  soloMode?: boolean;
   trackLimitSec: number | null;
   requireExactYear: boolean;
   op1Only: boolean;
-  startingCoins: 1 | 2;
-  winTarget: number;
+  startingCoins?: 1 | 2;
+  winTarget?: number;
   onChangeTrackLimitSec: (sec: number | null) => void;
   onChangeRequireExactYear: (exact: boolean) => void;
   onChangeOp1Only: (op1Only: boolean) => void;
-  onChangeStartingCoins: (coins: 1 | 2) => void;
-  onChangeWinTarget: (target: number) => void;
+  onChangeStartingCoins?: (coins: 1 | 2) => void;
+  onChangeWinTarget?: (target: number) => void;
 }
 
 export const TableRulesPanel: React.FC<TableRulesPanelProps> = ({
   editable,
+  soloMode = false,
   trackLimitSec,
   requireExactYear,
   op1Only,
-  startingCoins,
-  winTarget,
+  startingCoins = 2,
+  winTarget = 10,
   onChangeTrackLimitSec,
   onChangeRequireExactYear,
   onChangeOp1Only,
@@ -541,8 +543,8 @@ export const TableRulesPanel: React.FC<TableRulesPanelProps> = ({
         </div>
       </div>
 
-      {/* Row 2: Openings + Moedas Iniciais + Meta */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      {/* Row 2: Openings (+ Moedas Iniciais + Meta when not soloMode) */}
+      <div className={`grid grid-cols-1 ${soloMode ? '' : 'sm:grid-cols-3'} gap-3`}>
         <div className="space-y-1.5">
           <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-[#B7AD9F]">
             <Music className="w-3 h-3 text-[#5B8DEF]" />
@@ -578,61 +580,65 @@ export const TableRulesPanel: React.FC<TableRulesPanelProps> = ({
           </div>
         </div>
 
-        <div className="space-y-1.5">
-          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-[#B7AD9F]">
-            <Coins className="w-3 h-3 text-[#F7D78C]" />
-            MOEDAS INICIAIS
-          </span>
-          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0C0A09] border border-[#F5EFE4]/10">
-            {([2, 1] as const).map((c) => {
-              const active = startingCoins === c;
-              return (
-                <button
-                  key={c}
-                  type="button"
-                  disabled={!editable}
-                  onClick={() => {
-                    sfx.click();
-                    onChangeStartingCoins(c);
-                  }}
-                  className={`py-1.5 px-2 rounded-lg font-mono-tech text-[10.5px] font-bold transition-all ${
-                    active ? 'bg-[#F5EFE4] text-[#141210] shadow' : 'text-[#9A9084] hover:text-[#FFF8EE]'
-                  } ${editable ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
-                >
-                  {c} {c === 1 ? 'moeda' : 'moedas'}
-                </button>
-              );
-            })}
+        {!soloMode && (
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-[#B7AD9F]">
+              <Coins className="w-3 h-3 text-[#F7D78C]" />
+              MOEDAS INICIAIS
+            </span>
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0C0A09] border border-[#F5EFE4]/10">
+              {([2, 1] as const).map((c) => {
+                const active = startingCoins === c;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    disabled={!editable}
+                    onClick={() => {
+                      sfx.click();
+                      onChangeStartingCoins?.(c);
+                    }}
+                    className={`py-1.5 px-2 rounded-lg font-mono-tech text-[10.5px] font-bold transition-all ${
+                      active ? 'bg-[#F5EFE4] text-[#141210] shadow' : 'text-[#9A9084] hover:text-[#FFF8EE]'
+                    } ${editable ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
+                  >
+                    {c} {c === 1 ? 'moeda' : 'moedas'}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
 
-        <div className="space-y-1.5">
-          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-[#B7AD9F]">
-            <Trophy className="w-3 h-3 text-[#41B383]" />
-            META P/ VENCER
-          </span>
-          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0C0A09] border border-[#F5EFE4]/10">
-            {[10, 15, 20].map((target) => {
-              const active = winTarget === target;
-              return (
-                <button
-                  key={target}
-                  type="button"
-                  disabled={!editable}
-                  onClick={() => {
-                    sfx.click();
-                    onChangeWinTarget(target);
-                  }}
-                  className={`py-1.5 px-1 rounded-lg font-mono-tech text-[10.5px] font-bold whitespace-nowrap transition-all ${
-                    active ? 'bg-[#F5EFE4] text-[#141210] shadow' : 'text-[#9A9084] hover:text-[#FFF8EE]'
-                  } ${editable ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
-                >
-                  {target}
-                </button>
-              );
-            })}
+        {!soloMode && (
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] text-[#B7AD9F]">
+              <Trophy className="w-3 h-3 text-[#41B383]" />
+              META P/ VENCER
+            </span>
+            <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0C0A09] border border-[#F5EFE4]/10">
+              {[10, 15, 20].map((target) => {
+                const active = winTarget === target;
+                return (
+                  <button
+                    key={target}
+                    type="button"
+                    disabled={!editable}
+                    onClick={() => {
+                      sfx.click();
+                      onChangeWinTarget?.(target);
+                    }}
+                    className={`py-1.5 px-1 rounded-lg font-mono-tech text-[10.5px] font-bold whitespace-nowrap transition-all ${
+                      active ? 'bg-[#F5EFE4] text-[#141210] shadow' : 'text-[#9A9084] hover:text-[#FFF8EE]'
+                    } ${editable ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
+                  >
+                    {target}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
