@@ -27649,640 +27649,6 @@
     ]
   },
   {
-    "id": "mal-28851-op1",
-    "malId": 28851,
-    "franchiseKey": "koe-no-katachi",
-    "catalogCode": "AN-0945",
-    "title": "Koe no Katachi",
-    "titleEnglish": "A Silent Voice",
-    "titleNative": "聲の形",
-    "year": 2016,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "MY GENERATION",
-    "artists": [
-      "THE WHO"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/p8acbr.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/5l0hk4.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20954-sYRfE5jQRtSB.jpg",
-    "accentColor": "#5dbbe4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 744463,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
-      "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-32281-op1",
-    "malId": 32281,
-    "franchiseKey": "kimi-no-na-wa",
-    "catalogCode": "AN-0946",
-    "title": "Kimi no Na wa.",
-    "titleEnglish": "Your Name.",
-    "titleNative": "君の名は。",
-    "year": 2016,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Yume Tourou",
-    "artists": [
-      "RADWIMPS"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/mq0b2a.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/p2ievv.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21519-SUo3ZQuCbYhJ.png",
-    "accentColor": "#0da1e4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 738943,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
-      "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-40456-op1",
-    "malId": 40456,
-    "franchiseKey": "kimetsu-no-yaiba",
-    "catalogCode": "AN-0947",
-    "title": "Kimetsu no Yaiba: Mugen Ressha-hen",
-    "titleEnglish": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
-    "titleNative": "鬼滅の刃 無限列車編",
-    "year": 2020,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Homura",
-    "artists": [
-      "LiSA"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/ebodlo.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/w0f6i5.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112151-1qlQwPB1RrJe.png",
-    "accentColor": "#5dc9f1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 525156,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Drama",
-      "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-199-op1",
-    "malId": 199,
-    "franchiseKey": "sen-to-chihiro-no-kamikakushi",
-    "catalogCode": "AN-0948",
-    "title": "Sen to Chihiro no Kamikakushi",
-    "titleEnglish": "Spirited Away",
-    "titleNative": "千と千尋の神隠し",
-    "year": 2001,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Itsumo Nando demo",
-    "artists": [
-      "Yumi Kimura"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/q2lwec.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/5azbnv.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199-sWefXJvXkDOb.jpg",
-    "accentColor": "#e45d5d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 495934,
-    "type": "Movie",
-    "genres": [
-      "Adventure",
-      "Drama",
-      "Fantasy",
-      "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-48561-op1",
-    "malId": 48561,
-    "franchiseKey": "jujutsu-kaisen",
-    "catalogCode": "AN-0949",
-    "title": "Jujutsu Kaisen 0",
-    "titleEnglish": "JUJUTSU KAISEN 0",
-    "titleNative": "呪術廻戦 0",
-    "year": 2021,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Greatest Strength",
-    "artists": [
-      "Toft Willingham",
-      "Chez",
-      "Jessica Gelinas"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/uagfhe.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/jk1rqa.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131573-rpl82vDEDRm6.jpg",
-    "accentColor": "#f1c95d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 457133,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-36098-op1",
-    "malId": 36098,
-    "franchiseKey": "kimi-no-suizou-wo-tabetai",
-    "catalogCode": "AN-0950",
-    "title": "Kimi no Suizou wo Tabetai",
-    "titleEnglish": "I Want to Eat Your Pancreas",
-    "titleNative": "君の膵臓をたべたい",
-    "year": 2018,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Fanfare",
-    "artists": [
-      "sumika"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/xjz4wd.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/9nnwuv.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99750-pNyly9d3MEgV.jpg",
-    "accentColor": "#f1c9f1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 390624,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
-      "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-431-op1",
-    "malId": 431,
-    "franchiseKey": "howl-no-ugoku-shiro",
-    "catalogCode": "AN-0951",
-    "title": "Howl no Ugoku Shiro",
-    "titleEnglish": "Howl‘s Moving Castle",
-    "titleNative": "ハウルの動く城",
-    "year": 2004,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Sekai no Yakusoku",
-    "artists": [
-      "Chieko Baisho"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/42izbr.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/do2atn.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx431-o8Lj3XkjHm2k.jpg",
-    "accentColor": "#0daee4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 375538,
-    "type": "Movie",
-    "genres": [
-      "Adventure",
-      "Drama",
-      "Fantasy",
-      "Romance"
-    ]
-  },
-  {
-    "id": "mal-38826-op1",
-    "malId": 38826,
-    "franchiseKey": "tenki-no-ko",
-    "catalogCode": "AN-0952",
-    "title": "Tenki no Ko",
-    "titleEnglish": "Weathering With You",
-    "titleNative": "天気の子",
-    "year": 2019,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Ai ni Dekiru Koto wa Mada Aru Kai",
-    "artists": [
-      "RADWIMPS"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/nowzy2.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/h49hxzi9r77hlfb9.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx106286-5COcpd0J9VbL.png",
-    "accentColor": "#5dbbe4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 368321,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
-      "Slice of Life",
-      "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-164-op1",
-    "malId": 164,
-    "franchiseKey": "mononoke-hime",
-    "catalogCode": "AN-0953",
-    "title": "Mononoke-hime",
-    "titleEnglish": "Princess Mononoke",
-    "titleNative": "もののけ姫",
-    "year": 1997,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Mononoke-hime",
-    "artists": [
-      "Yoshikazu Mera"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/d4pijw.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/pbjtbd.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx164-ySuGzCWVw2cL.jpg",
-    "accentColor": null,
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 311786,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Drama",
-      "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-523-op1",
-    "malId": 523,
-    "franchiseKey": "tonari-no-totoro",
-    "catalogCode": "AN-0954",
-    "title": "Tonari no Totoro",
-    "titleEnglish": "My Neighbor Totoro",
-    "titleNative": "となりのトトロ",
-    "year": 1988,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Hey, Let's Go",
-    "artists": [
-      "Sonya Isaacs"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/jxznqs.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/sp49il.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx523-fErBvxOHP7IX.jpg",
-    "accentColor": "#f19335",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 289190,
-    "type": "Movie",
-    "genres": [
-      "Adventure",
-      "Fantasy",
-      "Slice of Life",
-      "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-38329-op1",
-    "malId": 38329,
-    "franchiseKey": "seishun-buta-yarou-wa-yumemiru-shoujo-no-yume-wo-minai",
-    "catalogCode": "AN-0955",
-    "title": "Seishun Buta Yarou wa Yumemiru Shoujo no Yume wo Minai",
-    "titleEnglish": "Rascal Does Not Dream of a Dreaming Girl",
-    "titleNative": "青春ブタ野郎はゆめみる少女の夢を見ない",
-    "year": 2019,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Fukashigi no Karte movie ver.",
-    "artists": [
-      "Inori Minase",
-      "Nao Toyama",
-      "Maaya Uchida",
-      "Asami Seto",
-      "Yurika Kubo",
-      "Atsumi Tanezaki"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/nrwyt0.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/begtqe.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx104157-rk99XI56PaIC.jpg",
-    "accentColor": "#8643f1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 270039,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Psychological",
-      "Romance",
-      "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-57555-op1",
-    "malId": 57555,
-    "franchiseKey": "chainsaw-man",
-    "catalogCode": "AN-0956",
-    "title": "Chainsaw Man: Reze-hen",
-    "titleEnglish": "Chainsaw Man – The Movie: Reze Arc",
-    "titleNative": "チェンソーマン レゼ篇",
-    "year": 2025,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "IRIS OUT",
-    "artists": [
-      "Kenshi Yonezu"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/vrk8pc.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/tjtqrk.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171627-ZN9D7P46yHnw.png",
-    "accentColor": "#e43550",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 264256,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Horror",
-      "Romance"
-    ]
-  },
-  {
-    "id": "mal-32-op1",
-    "malId": 32,
-    "franchiseKey": "shinseiki-evangelion",
-    "catalogCode": "AN-0957",
-    "title": "Shin Seiki Evangelion Movie: Air / Magokoro wo, Kimi ni",
-    "titleEnglish": "Neon Genesis Evangelion: The End of Evangelion",
-    "titleNative": "新世紀エヴァンゲリオン劇場版 Air/まごころを、君に",
-    "year": 1997,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "THANATOS -IF I CAN'T BE YOURS-",
-    "artists": [
-      "LOREN",
-      "MASH"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/5n9c1h.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/j8h9d0.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx32-5JYsv0wc122I.jpg",
-    "accentColor": "#e46b50",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 262505,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Mecha",
-      "Psychological"
-    ]
-  },
-  {
-    "id": "mal-1689-op1",
-    "malId": 1689,
-    "franchiseKey": "byousoku-5-centimeter",
-    "catalogCode": "AN-0958",
-    "title": "Byousoku 5 Centimeter",
-    "titleEnglish": "5 Centimeters per Second",
-    "titleNative": "秒速５センチメートル",
-    "year": 2007,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Kimi no Ichiban ni...",
-    "artists": [
-      "LINDBERG"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/mxnvqe.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/2ixa0i.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1689-rJKhjLEjQHSy.jpg",
-    "accentColor": "#d6a178",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 257382,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
-      "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-437-op1",
-    "malId": 437,
-    "franchiseKey": "perfect-blue",
-    "catalogCode": "AN-0959",
-    "title": "PERFECT BLUE",
-    "titleEnglish": "Perfect Blue",
-    "titleNative": "PERFECT BLUE",
-    "year": 1998,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Ai no Tenshi",
-    "artists": [
-      "MISA",
-      "Emiko Furukawa",
-      "Mie Shimizu"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/05032d.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/laa8kb.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx437-69NMlXKFeuse.jpg",
-    "accentColor": "#1a356b",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 254513,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Horror",
-      "Psychological",
-      "Thriller"
-    ]
-  },
-  {
-    "id": "mal-16782-op1",
-    "malId": 16782,
-    "franchiseKey": "kotonoha-no-niwa",
-    "catalogCode": "AN-0960",
-    "title": "Kotonoha no Niwa",
-    "titleEnglish": "The Garden of Words",
-    "titleNative": "言の葉の庭",
-    "year": 2013,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Rain",
-    "artists": [
-      "Motohiro Hata"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/4t15k8.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/m2qevq.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16782-qpFGk18UqaHn.jpg",
-    "accentColor": "#93e450",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 254221,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Psychological",
-      "Romance",
-      "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-38040-op1",
-    "malId": 38040,
-    "franchiseKey": "konosuba",
-    "catalogCode": "AN-0961",
-    "title": "Kono Subarashii Sekai ni Shukufuku wo! Kurenai Densetsu",
-    "titleEnglish": "KONOSUBA -God's blessing on this wonderful world!- Legend of Crimson",
-    "titleNative": "この素晴らしい世界に祝福を！紅伝説",
-    "year": 2019,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "1 Milli Symphony",
-    "artists": [
-      "Machico"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/dcmkk9.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/5s3z60.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx102976-2Yi5icRbjukO.png",
-    "accentColor": "#50bbe4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 250701,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Ecchi"
-    ]
-  },
-  {
-    "id": "mal-47-op1",
-    "malId": 47,
-    "franchiseKey": "akira",
-    "catalogCode": "AN-0962",
-    "title": "AKIRA",
-    "titleEnglish": "Akira",
-    "titleNative": "AKIRA",
-    "year": 1988,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Kaneda",
-    "artists": [
-      "Geinoh Yamashiro-gumi"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/ps4so0.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/0s9f8v.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx47-4CR68arv452h.jpg",
-    "accentColor": "#e45d50",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 239427,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Horror",
-      "Psychological"
-    ]
-  },
-  {
-    "id": "mal-33674-op1",
-    "malId": 33674,
-    "franchiseKey": "no-game-no-life-zero",
-    "catalogCode": "AN-0963",
-    "title": "No Game No Life Zero",
-    "titleEnglish": "No Game, No Life Zero",
-    "titleNative": "ノーゲーム・ノーライフ ゼロ",
-    "year": 2017,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "THERE IS A REASON",
-    "artists": [
-      "Konomi Suzuki"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/n8cq75.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/450jyl.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx21875-ybSgx75MgRMM.png",
-    "accentColor": "#50aee4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 235943,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Drama",
-      "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-36896-op1",
-    "malId": 36896,
-    "franchiseKey": "boku-no-hero",
-    "catalogCode": "AN-0964",
-    "title": "Boku no Hero Academia THE MOVIE: Futari no Hero",
-    "titleEnglish": "My Hero Academia: Two Heroes",
-    "titleNative": "僕のヒーローアカデミア THE MOVIE 〜2人の英雄〜",
-    "year": 2018,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Long Hope Philia",
-    "artists": [
-      "Masaki Suda"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/36a74l.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/58nphe.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100723-7f5e1BCTCDoB.jpg",
-    "accentColor": "#5dbbe4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 228045,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Comedy",
-      "Drama",
-      "Sci-Fi"
-    ]
-  },
-  {
-    "id": "mal-59192-op1",
-    "malId": 59192,
-    "franchiseKey": "kimetsu-no-yaiba",
-    "catalogCode": "AN-0965",
-    "title": "Kimetsu no Yaiba: Mugenjou-hen Movie 1 - Akaza Sairai",
-    "titleEnglish": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
-    "titleNative": "劇場版「鬼滅の刃」無限城編 第一章 猗窩座再来",
-    "year": 2025,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Taiyou ga Noboranai Sekai",
-    "artists": [
-      "Aimer"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/ukybxo.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/p8q2ui.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178788-zm3gtpB9TpRt.jpg",
-    "accentColor": "#35bbe4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 215896,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Drama",
-      "Fantasy"
-    ]
-  },
-  {
     "id": "mal-227-op1",
     "malId": 227,
     "franchiseKey": "flcl",
@@ -28310,268 +27676,6 @@
       "Comedy",
       "Mecha",
       "Sci-Fi"
-    ]
-  },
-  {
-    "id": "mal-50594-op1",
-    "malId": 50594,
-    "franchiseKey": "suzume-no-tojimari",
-    "catalogCode": "AN-0967",
-    "title": "Suzume no Tojimari",
-    "titleEnglish": "Suzume",
-    "titleNative": "すずめの戸締まり",
-    "year": 2022,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Rouge no Dengon",
-    "artists": [
-      "Yumi Arai"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/twsuv8.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/o0x6c8.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142770-dDaDIRnsv5jN.jpg",
-    "accentColor": "#43bbe4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 211247,
-    "type": "Movie",
-    "genres": [
-      "Adventure",
-      "Fantasy",
-      "Mystery",
-      "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-578-op1",
-    "malId": 578,
-    "franchiseKey": "hotaru-no-haka",
-    "catalogCode": "AN-0968",
-    "title": "Hotaru no Haka",
-    "titleEnglish": "Grave of the Fireflies",
-    "titleNative": "火垂るの墓",
-    "year": 1988,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Hanyuu no Yado",
-    "artists": [
-      "Amelita Galli-Curci"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/73sw70.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/7yda6w.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx578-vU6XcOlb1XFU.jpg",
-    "accentColor": "#e4bb5d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 210043,
-    "type": "Movie",
-    "genres": [
-      "Drama"
-    ]
-  },
-  {
-    "id": "mal-37987-op1",
-    "malId": 37987,
-    "franchiseKey": "violet-evergarden-movie",
-    "catalogCode": "AN-0969",
-    "title": "Violet Evergarden Movie",
-    "titleEnglish": "Violet Evergarden: the Movie",
-    "titleNative": "劇場版 ヴァイオレット・エヴァーガーデン",
-    "year": 2020,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Michishirube",
-    "artists": [
-      "Minori Chihara"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/wu4hzh.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/jga6p5.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx103047-odblDHHEdehK.jpg",
-    "accentColor": "#1a86d6",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 208008,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Fantasy",
-      "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-31765-op1",
-    "malId": 31765,
-    "franchiseKey": "sword-art-online",
-    "catalogCode": "AN-0970",
-    "title": "Sword Art Online: Ordinal Scale",
-    "titleEnglish": "Sword Art Online the Movie: Ordinal Scale",
-    "titleNative": "ソードアート・オンライン -オーディナル・スケール-",
-    "year": 2017,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Catch the Moment",
-    "artists": [
-      "LiSA"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/067tum.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/xgsnd3.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx21403-k8DZhZ3x1BCO.png",
-    "accentColor": null,
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 200757,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy",
-      "Romance"
-    ]
-  },
-  {
-    "id": "mal-10408-op1",
-    "malId": 10408,
-    "franchiseKey": "hotarubi-no-mori-e",
-    "catalogCode": "AN-0971",
-    "title": "Hotarubi no Mori e",
-    "titleEnglish": "Into the Forest of Fireflies' Light",
-    "titleNative": "蛍火の杜へ",
-    "year": 2011,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Natsu o Miteita",
-    "artists": [
-      "Shizuru Ohtaka"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/9xvl8r.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/ttg6md.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10408-PlKJ6DAyvMk2.png",
-    "accentColor": "#93d678",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 199393,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Fantasy",
-      "Romance",
-      "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-12355-op1",
-    "malId": 12355,
-    "franchiseKey": "ookami-kodomo-no-ame-to-yuki",
-    "catalogCode": "AN-0972",
-    "title": "Ookami Kodomo no Ame to Yuki",
-    "titleEnglish": "Wolf Children",
-    "titleNative": "おおかみこどもの雨と雪",
-    "year": 2012,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Okaa-san no Uta",
-    "artists": [
-      "Ann Sally"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/1x81tg.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/9b8q0l.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx12355-wNsvhEsXEgrH.png",
-    "accentColor": "#e45d6b",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 198642,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Fantasy",
-      "Romance",
-      "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-41168-op1",
-    "malId": 41168,
-    "franchiseKey": "nakitai-watashi-wa-neko-wo-kaburu",
-    "catalogCode": "AN-0973",
-    "title": "Nakitai Watashi wa Neko wo Kaburu",
-    "titleEnglish": "A Whisker Away",
-    "titleNative": "泣きたい私は猫をかぶる",
-    "year": 2020,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Hana ni Bourei",
-    "artists": [
-      "Yorushika"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/1scpsy.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/5tlf31.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114963-QWMbi5ttovSK.png",
-    "accentColor": "#bbe45d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 197677,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Fantasy",
-      "Romance"
-    ]
-  },
-  {
-    "id": "mal-40787-op1",
-    "malId": 40787,
-    "franchiseKey": "josee-to-tora-to-sakanatachi",
-    "catalogCode": "AN-0974",
-    "title": "Josee to Tora to Sakanatachi",
-    "titleEnglish": "Josee, the Tiger and the Fish",
-    "titleNative": "ジョゼと虎と魚たち",
-    "year": 2020,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Ao no Waltz",
-    "artists": [
-      "Eve"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/ikw2op.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/q0c5lo.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113596-LKA0bYJGjLnB.jpg",
-    "accentColor": "#a1e4ff",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 194522,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
-      "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-2890-op1",
-    "malId": 2890,
-    "franchiseKey": "gake-no-ue-no-ponyo",
-    "catalogCode": "AN-0975",
-    "title": "Gake no Ue no Ponyo",
-    "titleEnglish": "Ponyo",
-    "titleNative": "崖の上のポニョ",
-    "year": 2008,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Umi no Okaa-san",
-    "artists": [
-      "Masako Hayashi"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/cx7mqu.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/nfiny8.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2890-wcNtFr6aUYOR.jpg",
-    "accentColor": "#50bbe4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 194302,
-    "type": "Movie",
-    "genres": [
-      "Adventure",
-      "Fantasy"
     ]
   },
   {
@@ -28604,184 +27708,6 @@
     ]
   },
   {
-    "id": "mal-512-op1",
-    "malId": 512,
-    "franchiseKey": "majo-no-takkyuubin",
-    "catalogCode": "AN-0977",
-    "title": "Majo no Takkyuubin",
-    "titleEnglish": "Kiki's Delivery Service",
-    "titleNative": "魔女の宅急便",
-    "year": 1989,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Soaring",
-    "artists": [
-      "Sydney Forest"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/qwnd8o.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/8fq7a5.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx512-UwP8X4BR8YoM.png",
-    "accentColor": "#50a1c9",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 192486,
-    "type": "Movie",
-    "genres": [
-      "Adventure",
-      "Drama",
-      "Fantasy",
-      "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-43-op1",
-    "malId": 43,
-    "franchiseKey": "ghost-in-the-shell-koukaku-kidoutai",
-    "catalogCode": "AN-0978",
-    "title": "GHOST IN THE SHELL: Koukaku Kidoutai",
-    "titleEnglish": "Ghost in the Shell",
-    "titleNative": "GHOST IN THE SHELL / 攻殻機動隊",
-    "year": 1995,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Making of Cyborg",
-    "artists": [
-      "Kazumi Nishida",
-      "Taeko Shirai",
-      "Yoshiko Itoh"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/gcq3ti.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/lrymlo758z9gsv3b.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx43-Y6EjeEMM14dj.png",
-    "accentColor": null,
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 183462,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Psychological",
-      "Sci-Fi"
-    ]
-  },
-  {
-    "id": "mal-39565-op1",
-    "malId": 39565,
-    "franchiseKey": "boku-no-hero",
-    "catalogCode": "AN-0979",
-    "title": "Boku no Hero Academia THE MOVIE: Heroes:Rising",
-    "titleEnglish": "My Hero Academia: Heroes Rising",
-    "titleNative": "僕のヒーローアカデミア THE MOVIE ヒーローズ:ライジング",
-    "year": 2019,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Higher Ground",
-    "artists": [
-      "sumika"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/drsio5.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/t5oojq.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108553-yOLfFogpWnTF.jpg",
-    "accentColor": "#e4bb50",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 179707,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Sci-Fi"
-    ]
-  },
-  {
-    "id": "mal-2236-op1",
-    "malId": 2236,
-    "franchiseKey": "toki-wo-kakeru-shoujo",
-    "catalogCode": "AN-0980",
-    "title": "Toki wo Kakeru Shoujo",
-    "titleEnglish": "The Girl Who Leapt Through Time",
-    "titleNative": "時をかける少女",
-    "year": 2006,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Garnet",
-    "artists": [
-      "Hanako Oku"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/uoqpcb.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/pvswmo.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2236-tH5fWFkHyVGg.png",
-    "accentColor": "#93bbe4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 179295,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
-      "Sci-Fi"
-    ]
-  },
-  {
-    "id": "mal-36862-op1",
-    "malId": 36862,
-    "franchiseKey": "made-in-abyss",
-    "catalogCode": "AN-0981",
-    "title": "Made in Abyss: Fukaki Tamashii no Reimei",
-    "titleEnglish": "Made in Abyss: Dawn of the Deep Soul",
-    "titleNative": "メイドインアビス 深き魂の黎明",
-    "year": 2020,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "FOREVER LOST",
-    "artists": [
-      "MYTH & ROID"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/g4yhsf.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/vpr7qa.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100643-fPH9OgEKKvcI.jpg",
-    "accentColor": "#e49343",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 168425,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Drama",
-      "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-1943-op1",
-    "malId": 1943,
-    "franchiseKey": "paprika",
-    "catalogCode": "AN-0982",
-    "title": "Paprika",
-    "titleEnglish": "Paprika",
-    "titleNative": "パプリカ",
-    "year": 2006,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Baikai",
-    "artists": [
-      "Susumu Hirasawa"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/m3lzkg.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/e8qaem.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b1943-jMCEYL1Ixmgc.png",
-    "accentColor": "#e49328",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 162138,
-    "type": "Movie",
-    "genres": [
-      "Fantasy",
-      "Mystery",
-      "Psychological",
-      "Sci-Fi"
-    ]
-  },
-  {
     "id": "mal-25781-op1",
     "malId": 25781,
     "franchiseKey": "shingeki-no-kyojin",
@@ -28808,335 +27734,6 @@
       "Action",
       "Drama",
       "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-35851-op1",
-    "malId": 35851,
-    "franchiseKey": "sayonara-no-asa-ni-yakusoku-no-hana-wo-kazarou",
-    "catalogCode": "AN-0984",
-    "title": "Sayonara no Asa ni Yakusoku no Hana wo Kazarou",
-    "titleEnglish": "Maquia: When the Promised Flower Blooms",
-    "titleNative": "さよならの朝に約束の花をかざろう",
-    "year": 2018,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Viātor",
-    "artists": [
-      "rionos"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/ooo2fw.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/2vht5x.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99457-OD0xtM8NlHNQ.png",
-    "accentColor": null,
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 152210,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Fantasy",
-      "Psychological"
-    ]
-  },
-  {
-    "id": "mal-7311-op1",
-    "malId": 7311,
-    "franchiseKey": "suzumiya-haruhi-no-shoushitsu",
-    "catalogCode": "AN-0985",
-    "title": "Suzumiya Haruhi no Shoushitsu",
-    "titleEnglish": "The Disappearance of Haruhi Suzumiya",
-    "titleNative": "涼宮ハルヒの消失",
-    "year": 2010,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Yasashii Boukyaku",
-    "artists": [
-      "Minori Chihara"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/q2mrlg.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/77nkoj.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7311-9Mfc1YRHwCCW.jpg",
-    "accentColor": "#f1d6bb",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 152007,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Mystery",
-      "Sci-Fi",
-      "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-31758-op1",
-    "malId": 31758,
-    "franchiseKey": "monogatari",
-    "catalogCode": "AN-0986",
-    "title": "Kizumonogatari III: Reiketsu-hen",
-    "titleEnglish": "Kizumonogatari Part 3: Reiketsu",
-    "titleNative": "傷物語〈Ⅲ冷血篇〉",
-    "year": 2017,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "étoile et toi [édition le blanc]",
-    "artists": [
-      "Clémentine",
-      "Ainhoa"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/4wk9ej.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/ujlz28.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21400-38ykNo3j4xXo.png",
-    "accentColor": "#e4d628",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 151870,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Ecchi",
-      "Mystery"
-    ]
-  },
-  {
-    "id": "mal-39741-op1",
-    "malId": 39741,
-    "franchiseKey": "violet-evergarden-gaiden-eien-to-jidou-shuki-ningyou",
-    "catalogCode": "AN-0987",
-    "title": "Violet Evergarden Gaiden: Eien to Jidou Shuki Ningyou",
-    "titleEnglish": "Violet Evergarden: Eternity and the Auto Memory Doll",
-    "titleNative": "ヴァイオレット・エヴァーガーデン 外伝~永遠と自動手記人形~",
-    "year": 2019,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Amy",
-    "artists": [
-      "Minori Chihara"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/7cxfv6.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/99rcjh.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx109190-e8mv1qdmpjLW.jpg",
-    "accentColor": "#e4e4a1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 150195,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Fantasy",
-      "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-25537-op1",
-    "malId": 25537,
-    "franchiseKey": "fate",
-    "catalogCode": "AN-0988",
-    "title": "Fate/stay night [Heaven's Feel] I. presage flower",
-    "titleEnglish": "Fate/stay night [Heaven's Feel] I. presage flower",
-    "titleNative": "Fate/stay night[Heaven's Feel] Ⅰ.presage flower",
-    "year": 2017,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "the flower will bloom",
-    "artists": [
-      "Tokyo Konsei Gasshou-dan",
-      "Yuri Shinada"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/s90adh.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/eqo2vh.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20791-yPCX5GJuMH2k.png",
-    "accentColor": "#e44350",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 149625,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Fantasy",
-      "Psychological",
-      "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-2759-op1",
-    "malId": 2759,
-    "franchiseKey": "shinseiki-evangelion",
-    "catalogCode": "AN-0989",
-    "title": "Evangelion Shin Movie: Jo",
-    "titleEnglish": "Evangelion: 1.0 You Are (Not) Alone",
-    "titleNative": "ヱヴァンゲリヲン新劇場版:序",
-    "year": 2007,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Beautiful World",
-    "artists": [
-      "Hikaru Utada"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/7q5el2.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/6e81wt.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2759-S0ATamQtDwlW.jpg",
-    "accentColor": "#e4c9a1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 149114,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Mecha",
-      "Psychological"
-    ]
-  },
-  {
-    "id": "mal-16870-op1",
-    "malId": 16870,
-    "franchiseKey": "naruto",
-    "catalogCode": "AN-0990",
-    "title": "THE LAST: NARUTO THE MOVIE",
-    "titleEnglish": "The Last: Naruto the Movie",
-    "titleNative": "THE LAST -NARUTO THE MOVIE-",
-    "year": 2014,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Hoshi no Utsuwa",
-    "artists": [
-      "SUKIMASWITCH"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/adkd19.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/8l6fvj.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16870-BD4K9rzlhCP4.jpg",
-    "accentColor": "#e45d6b",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 147751,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Drama",
-      "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-31757-op1",
-    "malId": 31757,
-    "franchiseKey": "monogatari",
-    "catalogCode": "AN-0991",
-    "title": "Kizumonogatari II: Nekketsu-hen",
-    "titleEnglish": "Kizumonogatari Part 2: Nekketsu",
-    "titleNative": "傷物語〈Ⅱ熱血篇〉",
-    "year": 2016,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "étoile et toi",
-    "artists": [
-      "Clémentine"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/dnjxfp.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/nlpbny.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21399-VTAdAqc8u5AE.png",
-    "accentColor": "#28aee4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 147106,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Ecchi",
-      "Mystery"
-    ]
-  },
-  {
-    "id": "mal-11577-op1",
-    "malId": 11577,
-    "franchiseKey": "steins-gate",
-    "catalogCode": "AN-0992",
-    "title": "Steins;Gate: Fuka Ryouiki no Déjà vu",
-    "titleEnglish": "Steins;Gate The Movie – Load Region of Déjà Vu",
-    "titleNative": "劇場版 シュタインズゲート 負荷領域のデジャヴ",
-    "year": 2013,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Anata no Eranda Kono Toki o",
-    "artists": [
-      "Kanako Ito"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/le0nc6.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/pwekrb.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11577-rhqsxLOAge4f.png",
-    "accentColor": "#5daee4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 144107,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
-      "Sci-Fi",
-      "Thriller"
-    ]
-  },
-  {
-    "id": "mal-3784-op1",
-    "malId": 3784,
-    "franchiseKey": "shinseiki-evangelion",
-    "catalogCode": "AN-0993",
-    "title": "Evangelion Shin Movie: Ha",
-    "titleEnglish": "Evangelion: 2.0 You Can (Not) Advance",
-    "titleNative": "ヱヴァンゲリヲン新劇場版:破",
-    "year": 2009,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Beautiful World -PLANiTb Acoustica Mix-",
-    "artists": [
-      "Hikaru Utada"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/g90e8z.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/h3l81l.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx3784-TGCsqLryKJ2R.jpg",
-    "accentColor": "#c9e4f1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 138106,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Mecha",
-      "Psychological"
-    ]
-  },
-  {
-    "id": "mal-513-op1",
-    "malId": 513,
-    "franchiseKey": "tenkuu-no-shiro-laputa",
-    "catalogCode": "AN-0994",
-    "title": "Tenkuu no Shiro Laputa",
-    "titleEnglish": "Castle in the Sky",
-    "titleNative": "天空の城ラピュタ",
-    "year": 1986,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Kimi o Nosete",
-    "artists": [
-      "Azumi Inoue"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/iagyyj.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/brhp9h.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx513-yM7Dlt65N4Rl.jpg",
-    "accentColor": "#e4c95d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 136914,
-    "type": "Movie",
-    "genres": [
-      "Adventure",
-      "Fantasy",
-      "Sci-Fi"
     ]
   },
   {
@@ -29170,272 +27767,6 @@
     ]
   },
   {
-    "id": "mal-33049-op1",
-    "malId": 33049,
-    "franchiseKey": "fate",
-    "catalogCode": "AN-0996",
-    "title": "Fate/stay night [Heaven's Feel] II. lost butterfly",
-    "titleEnglish": "Fate/stay night [Heaven's Feel] II. lost butterfly",
-    "titleNative": "Fate/stay night[Heaven's Feel] ⅠⅠ.lost butterfly",
-    "year": 2019,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "I beg you",
-    "artists": [
-      "Aimer"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/psedav.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/txac2j.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21718-Hjj26Sapx1bd.jpg",
-    "accentColor": "#f15093",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 134139,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Fantasy",
-      "Psychological",
-      "Romance"
-    ]
-  },
-  {
-    "id": "mal-58125-op1",
-    "malId": 58125,
-    "franchiseKey": "look-back",
-    "catalogCode": "AN-0997",
-    "title": "Look Back",
-    "titleEnglish": "LOOK BACK",
-    "titleNative": "ルックバック",
-    "year": 2024,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Light song",
-    "artists": [
-      "urara"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/40qcpc.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/90zqhc.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx174788-9LsUnn0oEppv.jpg",
-    "accentColor": "#e4bb50",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 133385,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-36946-op1",
-    "malId": 36946,
-    "franchiseKey": "dragon-ball",
-    "catalogCode": "AN-0998",
-    "title": "Dragon Ball Super: Broly",
-    "titleEnglish": "Dragon Ball Super: Broly",
-    "titleNative": "ドラゴンボール超 ブロリー",
-    "year": 2018,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Blizzard",
-    "artists": [
-      "Daichi Miura"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/ckxx3k.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/dibbz1.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101302-7L0lcwYeFQQM.jpg",
-    "accentColor": "#e4e450",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 128621,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy",
-      "Sci-Fi"
-    ]
-  },
-  {
-    "id": "mal-3785-op1",
-    "malId": 3785,
-    "franchiseKey": "shinseiki-evangelion",
-    "catalogCode": "AN-0999",
-    "title": "Evangelion Shin Movie: Kyuu",
-    "titleEnglish": "Evangelion: 3.0 You Can (Not) Redo",
-    "titleNative": "ヱヴァンゲリヲン新劇場版:Q",
-    "year": 2012,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Sakura Nagashi",
-    "artists": [
-      "Hikaru Utada"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/9lyi13.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/t8a97n.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx3785-a28lDzqtlfjB.png",
-    "accentColor": "#1a286b",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 126877,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Mecha",
-      "Psychological"
-    ]
-  },
-  {
-    "id": "mal-11981-op1",
-    "malId": 11981,
-    "franchiseKey": "monogatari",
-    "catalogCode": "AN-1000",
-    "title": "Mahou Shoujo Madoka☆Magica: Hangyaku no Monogatari",
-    "titleEnglish": "Puella Magi Madoka Magica the Movie -Rebellion-",
-    "titleNative": "劇場版 魔法少女まどか☆マギカ 叛逆の物語",
-    "year": 2013,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Colorful",
-    "artists": [
-      "ClariS"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/gy15p6.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/qn2w0a.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b11981-koz1IoISs3eU.jpg",
-    "accentColor": null,
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 124266,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Fantasy",
-      "Mahou Shoujo",
-      "Mystery"
-    ]
-  },
-  {
-    "id": "mal-21647-op1",
-    "malId": 21647,
-    "franchiseKey": "tamako-love-story",
-    "catalogCode": "AN-1001",
-    "title": "Tamako Love Story",
-    "titleEnglish": "Tamako -love story-",
-    "titleNative": "たまこラブストーリー",
-    "year": 2014,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "KOI NO UTA",
-    "artists": [
-      "Keiji Fujiwara"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/7qg8g4.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/ndvxfe.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20519-YdNUizVJJIWI.png",
-    "accentColor": "#35ae5d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 123872,
-    "type": "Movie",
-    "genres": [
-      "Romance",
-      "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-48548-op1",
-    "malId": 48548,
-    "franchiseKey": "5-toubun",
-    "catalogCode": "AN-1002",
-    "title": "Go-toubun no Hanayome Movie",
-    "titleEnglish": "The Quintessential Quintuplets Movie",
-    "titleNative": "映画 五等分の花嫁",
-    "year": 2022,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Gotoubun no Hanayome ~Arigatou no Hana~",
-    "artists": [
-      "Nakano-ke no Itsutsugo"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/uu36xn.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/3jtwum.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131520-89Qfo8JnGHI3.png",
-    "accentColor": "#5dc9f1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 122816,
-    "type": "Movie",
-    "genres": [
-      "Comedy",
-      "Drama",
-      "Romance",
-      "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-33050-op1",
-    "malId": 33050,
-    "franchiseKey": "fate",
-    "catalogCode": "AN-1003",
-    "title": "Fate/stay night [Heaven's Feel] III. spring song",
-    "titleEnglish": "Fate/stay night [Heaven’s Feel] III. spring song",
-    "titleNative": "Fate/stay night[Heaven's Feel] ⅠⅠⅠ.spring song",
-    "year": 2020,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Haru wa Yuku",
-    "artists": [
-      "Aimer"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/05ibjn.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/e51r9z.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21719-MSdTlkno0Z0u.jpg",
-    "accentColor": "#e435c9",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 122729,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Fantasy",
-      "Psychological"
-    ]
-  },
-  {
-    "id": "mal-3786-op1",
-    "malId": 3786,
-    "franchiseKey": "shinseiki-evangelion",
-    "catalogCode": "AN-1004",
-    "title": "Shin Evangelion Movie:||",
-    "titleEnglish": "Evangelion: 3.0+1.0 Thrice Upon a Time",
-    "titleNative": "シン・エヴァンゲリオン劇場版:||",
-    "year": 2021,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Beautiful World (Da Capo Version)",
-    "artists": [
-      "Hikaru Utada"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/ln5pex.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/5a1c8u.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx3786-Tpt9iM72dxTv.jpg",
-    "accentColor": "#50bbe4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 121314,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Mecha",
-      "Psychological"
-    ]
-  },
-  {
     "id": "mal-10863-op1",
     "malId": 10863,
     "franchiseKey": "steins-gate",
@@ -29462,65 +27793,6 @@
       "Comedy",
       "Romance",
       "Sci-Fi"
-    ]
-  },
-  {
-    "id": "mal-50593-op1",
-    "malId": 50593,
-    "franchiseKey": "natsu-e-no-tunnel-sayonara-no-deguchi",
-    "catalogCode": "AN-1006",
-    "title": "Natsu e no Tunnel, Sayonara no Deguchi",
-    "titleEnglish": "The Tunnel to Summer, the Exit of Goodbyes",
-    "titleNative": "夏へのトンネル、さよならの出口",
-    "year": 2022,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Katappo - Acoustic Version",
-    "artists": [
-      "eill"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/wa5dzd.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/zuycpu.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142769-kNyyqpwC9gGV.jpg",
-    "accentColor": "#28c9e4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 118880,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
-      "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-5681-op1",
-    "malId": 5681,
-    "franchiseKey": "summer-wars",
-    "catalogCode": "AN-1007",
-    "title": "Summer Wars",
-    "titleEnglish": "Summer Wars",
-    "titleNative": "サマーウォーズ",
-    "year": 2009,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Bokura no Natsu no Yume",
-    "artists": [
-      "Tatsuro Yamashita"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/nun0rx.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/1t200o.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5681-3DmxUVn3grD0.jpg",
-    "accentColor": "#1a86d6",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 117793,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Comedy",
-      "Drama",
-      "Romance"
     ]
   },
   {
@@ -29580,65 +27852,6 @@
       "Drama",
       "Fantasy",
       "Psychological"
-    ]
-  },
-  {
-    "id": "mal-6675-op1",
-    "malId": 6675,
-    "franchiseKey": "redline",
-    "catalogCode": "AN-1010",
-    "title": "REDLINE",
-    "titleEnglish": "Redline",
-    "titleNative": "REDLINE",
-    "year": 2009,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "REDLINE DAY",
-    "artists": [
-      "James Shimoji",
-      "Rob Laufer"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/gkug45.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/iiv18p.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6675-NF4tFzAxSjkj.png",
-    "accentColor": "#f1d628",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 116625,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Romance",
-      "Sci-Fi",
-      "Sports"
-    ]
-  },
-  {
-    "id": "mal-16662-op1",
-    "malId": 16662,
-    "franchiseKey": "kaze-tachinu",
-    "catalogCode": "AN-1011",
-    "title": "Kaze Tachinu",
-    "titleEnglish": "The Wind Rises",
-    "titleNative": "風立ちぬ",
-    "year": 2013,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Hikoukigumo",
-    "artists": [
-      "Yumi Arai"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/3zq38b.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/23z7la.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16662-HUI8irtoTdOJ.jpg",
-    "accentColor": "#1aaed6",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 116541,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance"
     ]
   },
   {
@@ -30110,36 +28323,6 @@
     ]
   },
   {
-    "id": "mal-28805-op1",
-    "malId": 28805,
-    "franchiseKey": "bakemono-no-ko",
-    "catalogCode": "AN-1028",
-    "title": "Bakemono no Ko",
-    "titleEnglish": "The Boy and the Beast",
-    "titleNative": "バケモノの子",
-    "year": 2015,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Starting Over",
-    "artists": [
-      "Mr.Children"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/g8b2az.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/b0g2do.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20981-D6PAJAOC4jPc.jpg",
-    "accentColor": "#50c9e4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 113757,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Drama"
-    ]
-  },
-  {
     "id": "mal-52865-op1",
     "malId": 52865,
     "franchiseKey": "romantic-killer",
@@ -30225,66 +28408,6 @@
       "Comedy",
       "Mystery",
       "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-2593-op1",
-    "malId": 2593,
-    "franchiseKey": "kara-no-kyoukai-fukan-fuukei",
-    "catalogCode": "AN-1032",
-    "title": "Kara no Kyoukai: Fukan Fuukei",
-    "titleEnglish": "the Garden of sinners Chapter 1: Thanatos. (Overlooking View)",
-    "titleNative": "空の境界 俯瞰風景",
-    "year": 2007,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "oblivious",
-    "artists": [
-      "Kalafina"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/6ocmdl.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/k9uy9r.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2593-FsRHa8PIl2OJ.jpg",
-    "accentColor": "#e44343",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 113482,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Mystery",
-      "Supernatural",
-      "Thriller"
-    ]
-  },
-  {
-    "id": "mal-585-op1",
-    "malId": 585,
-    "franchiseKey": "mimi-wo-sumaseba",
-    "catalogCode": "AN-1033",
-    "title": "Mimi wo Sumaseba",
-    "titleEnglish": "Whisper of the Heart",
-    "titleNative": "耳をすませば",
-    "year": 1995,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Country Road",
-    "artists": [
-      "Olivia Newton-John"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/kipqj6.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/618bxv.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx585-5uq7j2xNNVmN.jpg",
-    "accentColor": "#f15d35",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 112837,
-    "type": "Movie",
-    "genres": [
-      "Adventure",
-      "Drama",
-      "Romance",
-      "Slice of Life"
     ]
   },
   {
@@ -30579,35 +28702,6 @@
     ]
   },
   {
-    "id": "mal-35848-op1",
-    "malId": 35848,
-    "franchiseKey": "promare",
-    "catalogCode": "AN-1044",
-    "title": "Promare",
-    "titleEnglish": "Promare",
-    "titleNative": "プロメア",
-    "year": 2019,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Inferno",
-    "artists": [
-      "Benjamin & mpi"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/esbdg1.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/767sah.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99425-CQ500X23zp4i.png",
-    "accentColor": "#d6bb1a",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 111948,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Mecha",
-      "Sci-Fi"
-    ]
-  },
-  {
     "id": "mal-58426-op1",
     "malId": 58426,
     "franchiseKey": "shikanoko-nokonoko-koshitantan",
@@ -30694,35 +28788,6 @@
       "Comedy",
       "Romance",
       "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-7711-op1",
-    "malId": 7711,
-    "franchiseKey": "karigurashi-no-arrietty",
-    "catalogCode": "AN-1048",
-    "title": "Karigurashi no Arrietty",
-    "titleEnglish": "The Secret World of Arrietty",
-    "titleNative": "借りぐらしのアリエッティ",
-    "year": 2010,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Areta Niwa",
-    "artists": [
-      "Cécile Corbel"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/xbew1j.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/d19ymi.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7711-IDDzqp6d3tQz.jpg",
-    "accentColor": "#e43550",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 111463,
-    "type": "Movie",
-    "genres": [
-      "Adventure",
-      "Drama",
-      "Fantasy"
     ]
   },
   {
@@ -30842,36 +28907,6 @@
     ]
   },
   {
-    "id": "mal-49877-op1",
-    "malId": 49877,
-    "franchiseKey": "tensura",
-    "catalogCode": "AN-1053",
-    "title": "Tensei Shitara Slime Datta Ken: Guren no Kizuna-hen",
-    "titleEnglish": "That Time I Got Reincarnated as a Slime the Movie: Scarlet Bond",
-    "titleNative": "劇場版 転生したらスライムだった件 紅蓮の絆編",
-    "year": 2022,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "SPARKLES",
-    "artists": [
-      "STEREO DIVE FOUNDATION"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/8uwju5.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/woozz9.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx139498-DdVASeAj7ag4.jpg",
-    "accentColor": "#4393f1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 110388,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Fantasy"
-    ]
-  },
-  {
     "id": "mal-49709-op1",
     "malId": 49709,
     "franchiseKey": "fumetsu-no-anata-e-season-2",
@@ -30928,36 +28963,6 @@
       "Adventure",
       "Fantasy",
       "Romance"
-    ]
-  },
-  {
-    "id": "mal-53888-op1",
-    "malId": 53888,
-    "franchiseKey": "spy-x-family",
-    "catalogCode": "AN-1056",
-    "title": "SPY×FAMILY CODE: White",
-    "titleEnglish": "SPY x FAMILY CODE: White",
-    "titleNative": "SPY×FAMILY CODE: White",
-    "year": 2023,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Hikari no Ato",
-    "artists": [
-      "Gen Hoshino"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/9brt8t.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/z3c2w2.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx158928-xqE0euKlQMnY.jpg",
-    "accentColor": "#5078e4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 109550,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Slice of Life"
     ]
   },
   {
@@ -31341,34 +29346,6 @@
     ]
   },
   {
-    "id": "mal-37055-op1",
-    "malId": 37055,
-    "franchiseKey": "youjo-senki-movie",
-    "catalogCode": "AN-1070",
-    "title": "Youjo Senki Movie",
-    "titleEnglish": "Saga of Tanya the Evil - the Movie -",
-    "titleNative": "劇場版 幼女戦記",
-    "year": 2019,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Remembrance",
-    "artists": [
-      "MYTH & ROID"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/tpamxw.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/jqa22f.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100878-npKVJvggmK6a.jpg",
-    "accentColor": "#f1e4c9",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 107798,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Fantasy"
-    ]
-  },
-  {
     "id": "mal-53439-op1",
     "malId": 53439,
     "franchiseKey": "boushoku-no-berserk",
@@ -31458,35 +29435,6 @@
     ]
   },
   {
-    "id": "mal-44200-op1",
-    "malId": 44200,
-    "franchiseKey": "boku-no-hero",
-    "catalogCode": "AN-1074",
-    "title": "Boku no Hero Academia THE MOVIE: World Heroes' Mission",
-    "titleEnglish": "My Hero Academia: World Heroes' Mission",
-    "titleNative": "僕のヒーローアカデミア THE MOVIE ワールド ヒーローズ ミッション",
-    "year": 2021,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Empathy",
-    "artists": [
-      "ASIAN KUNG-FU GENERATION"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/48dyfv.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/wa7cup.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx126659-i6c1PsXHGyke.jpg",
-    "accentColor": "#f19350",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 106819,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Sci-Fi"
-    ]
-  },
-  {
     "id": "mal-31737-op1",
     "malId": 31737,
     "franchiseKey": "gakusen-toshi-asterisk-2",
@@ -31514,35 +29462,6 @@
       "Comedy",
       "Ecchi",
       "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-38594-op1",
-    "malId": 38594,
-    "franchiseKey": "kimi-to-nami-ni-noretara",
-    "catalogCode": "AN-1076",
-    "title": "Kimi to, Nami ni Noretara",
-    "titleEnglish": "Ride Your Wave",
-    "titleNative": "きみと、波にのれたら",
-    "year": 2019,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Brand New Story",
-    "artists": [
-      "GENERATIONS from EXILE TRIBE"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/jd2apd.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/iga6c2.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105018-XM7rFyryltjb.jpg",
-    "accentColor": "#5dbbe4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 106691,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Fantasy",
-      "Romance"
     ]
   },
   {
@@ -32046,35 +29965,6 @@
     ]
   },
   {
-    "id": "mal-48585-op1",
-    "malId": 48585,
-    "franchiseKey": "black-clover",
-    "catalogCode": "AN-1094",
-    "title": "Black Clover: Mahou Tei no Ken",
-    "titleEnglish": "Black Clover: Sword of the Wizard King",
-    "titleNative": "ブラッククローバー 魔法帝の剣",
-    "year": 2023,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Here I Stand",
-    "artists": [
-      "TREASURE"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/kj60sn.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/gkd8e4.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131680-gjs8mMQPmkOQ.png",
-    "accentColor": "#50aee4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 105561,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy"
-    ]
-  },
-  {
     "id": "mal-10161-op1",
     "malId": 10161,
     "franchiseKey": "no-6",
@@ -32306,34 +30196,6 @@
       "Action",
       "Adventure",
       "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-39175-op1",
-    "malId": 39175,
-    "franchiseKey": "cider-no-you-ni-kotoba-ga-wakiagaru",
-    "catalogCode": "AN-1103",
-    "title": "Cider no You ni Kotoba ga Wakiagaru",
-    "titleEnglish": "Words Bubble Up Like Soda Pop",
-    "titleNative": "サイダーのように言葉が湧き上がる",
-    "year": 2021,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Cider no You ni Kotoba ga Wakiagaru",
-    "artists": [
-      "never young beach"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/hl4mqu.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/engcnf.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx107625-2UIAI4TRwXz0.jpg",
-    "accentColor": "#5dbbf1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 105002,
-    "type": "Movie",
-    "genres": [
-      "Romance",
-      "Slice of Life"
     ]
   },
   {
@@ -32756,35 +30618,6 @@
     ]
   },
   {
-    "id": "mal-52742-op1",
-    "malId": 52742,
-    "franchiseKey": "haikyuu",
-    "catalogCode": "AN-1118",
-    "title": "Haikyuu!!: Gomi Suteba no Kessen",
-    "titleEnglish": "HAIKYU!! The Dumpster Battle",
-    "titleNative": "ハイキュー!! ゴミ捨て場の決戦",
-    "year": 2024,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Orange",
-    "artists": [
-      "SPYAIR"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/68dqfh.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/dndisi.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx153658-KVnjW77cQw3y.jpg",
-    "accentColor": "#e4a15d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 103950,
-    "type": "Movie",
-    "genres": [
-      "Comedy",
-      "Drama",
-      "Sports"
-    ]
-  },
-  {
     "id": "mal-10162-op1",
     "malId": 10162,
     "franchiseKey": "usagi-drop",
@@ -32867,36 +30700,6 @@
     "genres": [
       "Action",
       "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-42916-op1",
-    "malId": 42916,
-    "franchiseKey": "sword-art-online",
-    "catalogCode": "AN-1122",
-    "title": "Sword Art Online: Progressive - Hoshinaki Yoru no Aria",
-    "titleEnglish": "Sword Art Online the Movie -Progressive- Aria of a Starless Night",
-    "titleNative": "劇場版 ソードアート・オンライン プログレッシブ 星なき夜のアリア",
-    "year": 2021,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Yuke",
-    "artists": [
-      "LiSA"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/sm6yw8.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/qrq9zd.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx124140-HNL0CpH6ig6y.png",
-    "accentColor": "#e4c993",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 103712,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy",
-      "Romance"
     ]
   },
   {
@@ -33103,35 +30906,6 @@
       "Comedy",
       "Romance",
       "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-39576-op1",
-    "malId": 39576,
-    "franchiseKey": "goblin-slayer-goblin-s-crown",
-    "catalogCode": "AN-1130",
-    "title": "Goblin Slayer: GOBLIN'S CROWN",
-    "titleEnglish": "GOBLIN SLAYER -GOBLIN’S CROWN-",
-    "titleNative": "ゴブリンスレイヤー -GOBLIN'S CROWN-",
-    "year": 2020,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Static",
-    "artists": [
-      "Mili"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/p6vh7f.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/bbmfue.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108623-pREPeutedpc2.jpg",
-    "accentColor": "#e4c95d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 102933,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy"
     ]
   },
   {
@@ -33549,35 +31323,6 @@
     ]
   },
   {
-    "id": "mal-28755-op1",
-    "malId": 28755,
-    "franchiseKey": "naruto",
-    "catalogCode": "AN-1145",
-    "title": "BORUTO: NARUTO THE MOVIE",
-    "titleEnglish": "Boruto: Naruto the Movie",
-    "titleNative": "BORUTO -NARUTO THE MOVIE-",
-    "year": 2015,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Diver",
-    "artists": [
-      "KANA-BOON"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/of2xnw.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/khwago.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21220-3cWAUtR1Ih5h.jpg",
-    "accentColor": "#e46b50",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 100844,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy"
-    ]
-  },
-  {
     "id": "mal-21603-op1",
     "malId": 21603,
     "franchiseKey": "mekakucity-actors",
@@ -33665,36 +31410,6 @@
       "Romance",
       "Sci-Fi",
       "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-28725-op1",
-    "malId": 28725,
-    "franchiseKey": "kokoro-ga-sakebitagatterun-da",
-    "catalogCode": "AN-1149",
-    "title": "Kokoro ga Sakebitagatterun da.",
-    "titleEnglish": "The Anthem of the Heart",
-    "titleNative": "心が叫びたがってるんだ。",
-    "year": 2015,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Ima, Hanashitai Dare ka ga Iru",
-    "artists": [
-      "Nogizaka46"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/bjqaac.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/x50wqg.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20968-0zFVsoFUYjeh.jpg",
-    "accentColor": null,
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 100538,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Music",
-      "Psychological",
-      "Romance"
     ]
   },
   {
@@ -33840,66 +31555,6 @@
     "genres": [
       "Drama",
       "Sports"
-    ]
-  },
-  {
-    "id": "mal-34437-op1",
-    "malId": 34437,
-    "franchiseKey": "code-geass",
-    "catalogCode": "AN-1155",
-    "title": "Code Geass: Fukkatsu no Lelouch",
-    "titleEnglish": "Code Geass: Lelouch of the Re;surrection",
-    "titleNative": "コードギアス 復活のルルーシュ",
-    "year": 2019,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Kono Sekai de",
-    "artists": [
-      "Leo Ieiri"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/r4lxqu.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/dr2d8b.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97880-sZWHViJfrvXm.jpg",
-    "accentColor": "#4386e4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 100139,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Mecha",
-      "Sci-Fi"
-    ]
-  },
-  {
-    "id": "mal-38816-op1",
-    "malId": 38816,
-    "franchiseKey": "hello-world",
-    "catalogCode": "AN-1156",
-    "title": "HELLO WORLD",
-    "titleEnglish": null,
-    "titleNative": "HELLO WORLD",
-    "year": 2019,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Shinsekai",
-    "artists": [
-      "OKAMOTO'S"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/rbdg6c.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/ab4b44.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx106240-XeWQ4YhKzv7h.png",
-    "accentColor": "#f1c9a1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 100064,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Psychological",
-      "Romance",
-      "Sci-Fi"
     ]
   },
   {
@@ -34735,35 +32390,6 @@
     ]
   },
   {
-    "id": "mal-40421-op1",
-    "malId": 40421,
-    "franchiseKey": "given-movie",
-    "catalogCode": "AN-1185",
-    "title": "Given Movie",
-    "titleEnglish": "Given The Movie",
-    "titleNative": "映画 ギヴン",
-    "year": 2020,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Bokura dake no Shudaika",
-    "artists": [
-      "Centimillimental"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/kzn2sk.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/oe1b5l.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx111734-82sWJBotlzE8.png",
-    "accentColor": "#28a1f1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 97318,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Music",
-      "Romance"
-    ]
-  },
-  {
     "id": "mal-20057-op1",
     "malId": 20057,
     "franchiseKey": "space-dandy",
@@ -35208,35 +32834,6 @@
       "Action",
       "Comedy",
       "Romance",
-      "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-53129-op1",
-    "malId": 53129,
-    "franchiseKey": "seishun-buta-yarou-wa-odekake-sister-no-yume-wo-minai",
-    "catalogCode": "AN-1201",
-    "title": "Seishun Buta Yarou wa Odekake Sister no Yume wo Minai",
-    "titleEnglish": "Rascal Does Not Dream of a Sister Venturing Out",
-    "titleNative": "青春ブタ野郎はおでかけシスターの夢を見ない",
-    "year": 2023,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Fukashigi no Karte",
-    "artists": [
-      "Yurika Kubo"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/nzlv45.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/od7129.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154967-W9cIm0qlz6fj.jpg",
-    "accentColor": "#e4d6ae",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 95069,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Psychological",
       "Supernatural"
     ]
   },
@@ -35742,35 +33339,6 @@
     ]
   },
   {
-    "id": "mal-759-op1",
-    "malId": 759,
-    "franchiseKey": "tokyo-godfathers",
-    "catalogCode": "AN-1219",
-    "title": "Tokyo Godfathers",
-    "titleEnglish": "Tokyo Godfathers",
-    "titleNative": "東京ゴッドファーザーズ",
-    "year": 2003,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Kiyoshi Kono Yoru",
-    "artists": [
-      "Tokyo Godfathers Gasshou-dan"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/qvh9at.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/lu7bh4.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx759-XSKBju6xutdR.jpg",
-    "accentColor": "#e49350",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 93310,
-    "type": "Movie",
-    "genres": [
-      "Adventure",
-      "Comedy",
-      "Drama"
-    ]
-  },
-  {
     "id": "mal-12413-op1",
     "malId": 12413,
     "franchiseKey": "jormungand",
@@ -36159,35 +33727,6 @@
     ]
   },
   {
-    "id": "mal-9617-op1",
-    "malId": 9617,
-    "franchiseKey": "k-on-movie",
-    "catalogCode": "AN-1233",
-    "title": "K-ON! Movie",
-    "titleEnglish": "K-ON!: The Movie",
-    "titleNative": "映画けいおん！",
-    "year": 2011,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Curry Nochi Rice",
-    "artists": [
-      "Ho-Kago Tea Time"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/8bq15y.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/ilmqtd.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9617-Z2RA1TIkcNEg.png",
-    "accentColor": "#a18628",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 92248,
-    "type": "Movie",
-    "genres": [
-      "Comedy",
-      "Music",
-      "Slice of Life"
-    ]
-  },
-  {
     "id": "mal-1889-op1",
     "malId": 1889,
     "franchiseKey": "higurashi-no-naku-koro-ni-kai",
@@ -36214,41 +33753,6 @@
       "Horror",
       "Mystery",
       "Psychological",
-      "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-54870-op1",
-    "malId": 54870,
-    "franchiseKey": "seishun-buta-yarou-wa-randoseru-girl-no-yume-wo-minai",
-    "catalogCode": "AN-1235",
-    "title": "Seishun Buta Yarou wa Randoseru Girl no Yume wo Minai",
-    "titleEnglish": "Rascal Does Not Dream of a Knapsack Kid",
-    "titleNative": "青春ブタ野郎はランドセルガールの夢を見ない",
-    "year": 2023,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Fukashigi no Karte",
-    "artists": [
-      "Inori Minase",
-      "Nao Toyama",
-      "Maaya Uchida",
-      "Asami Seto",
-      "Yurika Kubo",
-      "Atsumi Tanezaki"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/pwppey.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/qwz1oc.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx161474-ZDfmmlJQQngN.jpg",
-    "accentColor": "#e4c9ae",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 92206,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Psychological",
-      "Romance",
       "Supernatural"
     ]
   },
@@ -36313,34 +33817,6 @@
     ]
   },
   {
-    "id": "mal-31658-op1",
-    "malId": 31658,
-    "franchiseKey": "kuroko-no-basket",
-    "catalogCode": "AN-1238",
-    "title": "Kuroko no Basket: Last Game",
-    "titleEnglish": "Kuroko's Basketball: Last Game",
-    "titleNative": "劇場版 黒子のバスケ Last Game",
-    "year": 2017,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Glorious days",
-    "artists": [
-      "GRANRODEO"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/qus5ye.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/lj4666.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21377-oRcPPiQ1btPZ.jpg",
-    "accentColor": "#d6c96b",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 92024,
-    "type": "Movie",
-    "genres": [
-      "Comedy",
-      "Sports"
-    ]
-  },
-  {
     "id": "mal-6114-op1",
     "malId": 6114,
     "franchiseKey": "rainbow-nisha-rokubou-no-shichinin",
@@ -36396,35 +33872,6 @@
       "Action",
       "Adventure",
       "Comedy",
-      "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-35946-op1",
-    "malId": 35946,
-    "franchiseKey": "nanatsu-no-taizai",
-    "catalogCode": "AN-1241",
-    "title": "Nanatsu no Taizai Movie: Tenkuu no Torawarebito",
-    "titleEnglish": "The Seven Deadly Sins the Movie: Prisoners of the Sky",
-    "titleNative": "劇場版 七つの大罪 天空の囚われ人",
-    "year": 2018,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Sora Tobira",
-    "artists": [
-      "Nogizaka46"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/dj5ylc.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/cngqub.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx99540-QnY48c1oifvY.jpg",
-    "accentColor": "#5daef1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 91975,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
       "Fantasy"
     ]
   },
@@ -36541,36 +33988,6 @@
     "type": "TV",
     "genres": [
       "Romance"
-    ]
-  },
-  {
-    "id": "mal-34944-op1",
-    "malId": 34944,
-    "franchiseKey": "bungou-stray-dogs",
-    "catalogCode": "AN-1246",
-    "title": "Bungou Stray Dogs: DEAD APPLE",
-    "titleEnglish": "Bungo Stray Dogs: DEAD APPLE",
-    "titleNative": "文豪ストレイドッグス DEAD APPLE",
-    "year": 2018,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Deadly Drive",
-    "artists": [
-      "GRANRODEO"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/ucxnmy.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/8m7aic.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98384-nXEnNzwiJ9BV.jpg",
-    "accentColor": "#28a1e4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 91323,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Comedy",
-      "Mystery",
-      "Supernatural"
     ]
   },
   {
@@ -37104,35 +34521,6 @@
     ]
   },
   {
-    "id": "mal-21557-op1",
-    "malId": 21557,
-    "franchiseKey": "omoide-no-marnie",
-    "catalogCode": "AN-1265",
-    "title": "Omoide no Marnie",
-    "titleEnglish": "When Marnie Was There",
-    "titleNative": "思い出のマーニー",
-    "year": 2014,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Fine on the Outside",
-    "artists": [
-      "Priscilla Ahn"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/iuobvr.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/2hm7cm.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20555-QGbWQC3Kfpok.jpg",
-    "accentColor": "#5daee4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 90126,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Mystery",
-      "Psychological"
-    ]
-  },
-  {
     "id": "mal-30016-op1",
     "malId": 30016,
     "franchiseKey": "nanbaka",
@@ -37658,36 +35046,6 @@
       "Adventure",
       "Comedy",
       "Ecchi"
-    ]
-  },
-  {
-    "id": "mal-35608-op1",
-    "malId": 35608,
-    "franchiseKey": "chuunibyou-demo-koi-ga-shitai-take-on-me",
-    "catalogCode": "AN-1284",
-    "title": "Chuunibyou demo Koi ga Shitai!: Take On Me",
-    "titleEnglish": "Love, Chunibyo & Other Delusions: Take on Me",
-    "titleNative": "映画 中二病でも恋がしたい！ -Take On Me-",
-    "year": 2018,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Sparkling Daydream",
-    "artists": [
-      "ZAQ"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/4vbs40.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/y4hy7k.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98762-ofC7Eqsm2KcD.jpg",
-    "accentColor": "#43aee4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 89117,
-    "type": "Movie",
-    "genres": [
-      "Comedy",
-      "Drama",
-      "Romance",
-      "Slice of Life"
     ]
   },
   {
@@ -38575,37 +35933,6 @@
     ]
   },
   {
-    "id": "mal-5-op1",
-    "malId": 5,
-    "franchiseKey": "cowboy-bebop-tengoku-no-tobira",
-    "catalogCode": "AN-1315",
-    "title": "Cowboy Bebop: Tengoku no Tobira",
-    "titleEnglish": "Cowboy Bebop: The Movie - Knockin' on Heaven's Door",
-    "titleNative": "カウボーイビバップ天国の扉",
-    "year": 2001,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Ask DNA",
-    "artists": [
-      "Seatbelts",
-      "Raj Ramayya"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/gm0f7d.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/1ke5m1.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5-NozHwXWdNLCz.jpg",
-    "accentColor": "#f13500",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 86722,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Mystery",
-      "Sci-Fi"
-    ]
-  },
-  {
     "id": "mal-36726-op1",
     "malId": 36726,
     "franchiseKey": "yuragi-sou-no-yuuna-san",
@@ -38841,36 +36168,6 @@
       "Comedy",
       "Drama",
       "Sci-Fi"
-    ]
-  },
-  {
-    "id": "mal-30346-op1",
-    "malId": 30346,
-    "franchiseKey": "doukyuusei",
-    "catalogCode": "AN-1324",
-    "title": "Doukyuusei",
-    "titleEnglish": "Doukyuusei -Classmates-",
-    "titleNative": "同級生",
-    "year": 2016,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Doukyuusei",
-    "artists": [
-      "Yuuki Ozaki"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/24pyvw.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/zx8pin.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx21096-1wIOxpjtXb7J.jpg",
-    "accentColor": "#e4bb5d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 86177,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Music",
-      "Romance",
-      "Slice of Life"
     ]
   },
   {
@@ -39430,35 +36727,6 @@
     ]
   },
   {
-    "id": "mal-12477-op1",
-    "malId": 12477,
-    "franchiseKey": "sakasama-no-patema",
-    "catalogCode": "AN-1344",
-    "title": "Sakasama no Patema",
-    "titleEnglish": "Patema Inverted",
-    "titleNative": "サカサマのパテマ",
-    "year": 2013,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Patema Inverse",
-    "artists": [
-      "Estelle Micheau"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/os0yc2.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/4a8utu.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx12477-KtZm8BuvrPYo.jpg",
-    "accentColor": "#3586bb",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 84476,
-    "type": "Movie",
-    "genres": [
-      "Adventure",
-      "Romance",
-      "Sci-Fi"
-    ]
-  },
-  {
     "id": "mal-57616-op1",
     "malId": 57616,
     "franchiseKey": "kimi-no-koto-ga-dai-dai-dai-dai-daisuki-na-100-nin-no-kanojo-2nd-season",
@@ -39656,35 +36924,6 @@
       "Drama",
       "Fantasy",
       "Mystery"
-    ]
-  },
-  {
-    "id": "mal-40615-op1",
-    "malId": 40615,
-    "franchiseKey": "umibe-no-tranger",
-    "catalogCode": "AN-1352",
-    "title": "Umibe no Étranger",
-    "titleEnglish": "The Stranger by the Shore",
-    "titleNative": "海辺のエトランゼ",
-    "year": 2020,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Zokkon",
-    "artists": [
-      "MONO NO AWARE"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/ofhke5.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/avf4my.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112788-yzq8eEwO6wan.jpg",
-    "accentColor": "#43aef1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 83536,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
-      "Slice of Life"
     ]
   },
   {
@@ -41958,36 +39197,6 @@
     ]
   },
   {
-    "id": "mal-597-op1",
-    "malId": 597,
-    "franchiseKey": "neko-no-ongaeshi",
-    "catalogCode": "AN-1429",
-    "title": "Neko no Ongaeshi",
-    "titleEnglish": "The Cat Returns",
-    "titleNative": "猫の恩返し",
-    "year": 2002,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Kaze ni Naru",
-    "artists": [
-      "Ayano Tsuji"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/vquif6.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/64phnu.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx597-Prw5pUyYwcFO.png",
-    "accentColor": "#5da1e4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 81906,
-    "type": "Movie",
-    "genres": [
-      "Adventure",
-      "Comedy",
-      "Drama",
-      "Fantasy"
-    ]
-  },
-  {
     "id": "mal-54852-op1",
     "malId": 54852,
     "franchiseKey": "kikansha-no-mahou-wa-tokubetsu-desu",
@@ -42128,36 +39337,6 @@
     "genres": [
       "Comedy",
       "Romance"
-    ]
-  },
-  {
-    "id": "mal-50410-op1",
-    "malId": 50410,
-    "franchiseKey": "one-piece",
-    "catalogCode": "AN-1435",
-    "title": "ONE PIECE FILM: RED",
-    "titleEnglish": "One Piece Film: Red",
-    "titleNative": "ONE PIECE FILM RED",
-    "year": 2022,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Shinjidai",
-    "artists": [
-      "Ado"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/u7m43n.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/uwbwsc.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141902-fTyoTk8F8qOl.jpg",
-    "accentColor": "#f1c950",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 81508,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Drama"
     ]
   },
   {
@@ -42723,36 +39902,6 @@
     ]
   },
   {
-    "id": "mal-416-op1",
-    "malId": 416,
-    "franchiseKey": "kurenai-no-buta",
-    "catalogCode": "AN-1455",
-    "title": "Kurenai no Buta",
-    "titleEnglish": "Porco Rosso",
-    "titleNative": "紅の豚",
-    "year": 1992,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Toki ni wa Mukashi no Hanashi o",
-    "artists": [
-      "Tokiko Kato"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/wv74gl.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/fhvzwy.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx416-oO8Tts2dQtuv.jpg",
-    "accentColor": "#f1ae5d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 79849,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Drama"
-    ]
-  },
-  {
     "id": "mal-41946-op1",
     "malId": 41946,
     "franchiseKey": "shuumatsu-no-harem",
@@ -43281,36 +40430,6 @@
       "Comedy",
       "Ecchi",
       "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-14837-op1",
-    "malId": 14837,
-    "franchiseKey": "dragon-ball",
-    "catalogCode": "AN-1474",
-    "title": "Dragon Ball Z: Kami to Kami",
-    "titleEnglish": "Dragon Ball Z: Battle of Gods",
-    "titleNative": "ドラゴンボールZ: 神と神",
-    "year": 2013,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "CHA-LA HEAD-CHA-LA",
-    "artists": [
-      "FLOW"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/w4eh31.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/ak3326.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/14837.jpg",
-    "accentColor": "#d6931a",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 77875,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Sci-Fi"
     ]
   },
   {
@@ -44082,36 +41201,6 @@
     ]
   },
   {
-    "id": "mal-15039-op1",
-    "malId": 15039,
-    "franchiseKey": "ano-hi-mita-hana-no-namae-wo-bokutachi-wa-mada-shiranai-movie",
-    "catalogCode": "AN-1501",
-    "title": "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai. Movie",
-    "titleEnglish": "Anohana the Movie: The Flower We Saw That Day",
-    "titleNative": "劇場版 あの日見た花の名前を僕達はまだ知らない。",
-    "year": 2013,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Circle Game",
-    "artists": [
-      "Galileo Galilei"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/iw7w2e.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/qh0ug8.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15039-FDT7nClRVzEf.jpg",
-    "accentColor": "#1a78e4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 76458,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
-      "Slice of Life",
-      "Supernatural"
-    ]
-  },
-  {
     "id": "mal-21327-op1",
     "malId": 21327,
     "franchiseKey": "isshuukan-friends",
@@ -44225,36 +41314,6 @@
     "type": "TV",
     "genres": [
       "Slice of Life",
-      "Supernatural"
-    ]
-  },
-  {
-    "id": "mal-34498-op1",
-    "malId": 34498,
-    "franchiseKey": "uchiage-hanabi-shita-kara-miru-ka-yoko-kara-miru-ka",
-    "catalogCode": "AN-1506",
-    "title": "Uchiage Hanabi, Shita kara Miru ka? Yoko kara Miru ka?",
-    "titleEnglish": "Fireworks",
-    "titleNative": "打ち上げ花火、下から見るか？横から見るか？",
-    "year": 2017,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Uchiage Hanabi",
-    "artists": [
-      "DAOKO",
-      "Kenshi Yonezu"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/md5apa.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/v692ez.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97908-CbfTf71GjJjg.jpg",
-    "accentColor": "#4378f1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 76071,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
       "Supernatural"
     ]
   },
@@ -44579,34 +41638,6 @@
     ]
   },
   {
-    "id": "mal-13667-op1",
-    "malId": 13667,
-    "franchiseKey": "naruto",
-    "catalogCode": "AN-1518",
-    "title": "ROAD TO NINJA: NARUTO THE MOVIE",
-    "titleEnglish": "Road to Ninja: Naruto the Movie",
-    "titleNative": "ROAD TO NINJA -NARUTO THE MOVIE-",
-    "year": 2012,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Sore de wa, Mata Ashita",
-    "artists": [
-      "ASIAN KUNG-FU GENERATION"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/afg3ih.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/3nwbkt.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx13667-gAKuIXI2avRq.jpg",
-    "accentColor": "#e48650",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 75507,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure"
-    ]
-  },
-  {
     "id": "mal-34914-op1",
     "malId": 34914,
     "franchiseKey": "new-game",
@@ -44723,35 +41754,6 @@
     ]
   },
   {
-    "id": "mal-16664-op1",
-    "malId": 16664,
-    "franchiseKey": "monogatari",
-    "catalogCode": "AN-1523",
-    "title": "Kaguya-hime no Monogatari",
-    "titleEnglish": "The Tale of The Princess Kaguya",
-    "titleNative": "かぐや姫の物語",
-    "year": 2013,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Inochi no Kioku",
-    "artists": [
-      "Kazumi Nikaido"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/1l7oss.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/6jfm1a.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/16664-Wakrc8rbBkor.jpg",
-    "accentColor": "#f1d6bb",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 75230,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Fantasy",
-      "Romance"
-    ]
-  },
-  {
     "id": "mal-39491-op1",
     "malId": 39491,
     "franchiseKey": "psycho-pass",
@@ -44808,35 +41810,6 @@
       "Action",
       "Adventure",
       "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-35677-op1",
-    "malId": 35677,
-    "franchiseKey": "liz-to-aoi-tori",
-    "catalogCode": "AN-1526",
-    "title": "Liz to Aoi Tori",
-    "titleEnglish": "Liz and the Blue Bird",
-    "titleNative": "リズと青い鳥",
-    "year": 2018,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Songbirds",
-    "artists": [
-      "Homecomings"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/yp0pxv.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/53ge7c.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100178-MVATisQLOhkp.png",
-    "accentColor": "#1aaee4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 74644,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Music",
-      "Slice of Life"
     ]
   },
   {
@@ -45604,65 +42577,6 @@
     ]
   },
   {
-    "id": "mal-31245-op1",
-    "malId": 31245,
-    "franchiseKey": "zutto-mae-kara-suki-deshita-kokuhaku-jikkou-iinkai",
-    "catalogCode": "AN-1553",
-    "title": "Zutto Mae kara Suki deshita.: Kokuhaku Jikkou Iinkai",
-    "titleEnglish": "I've Always Liked You",
-    "titleNative": "ずっと前から好きでした。～告白実行委員会～",
-    "year": 2016,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Koi-iro ni Sake",
-    "artists": [
-      "CHiCO with HoneyWorks"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/5015bp.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/7qbiz3.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21296-WtdIXdg64GCK.jpg",
-    "accentColor": "#e4bb28",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 72844,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
-      "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-37348-op1",
-    "malId": 37348,
-    "franchiseKey": "danmachi",
-    "catalogCode": "AN-1554",
-    "title": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka: Orion no Ya",
-    "titleEnglish": "Is It Wrong to Try to Pick Up Girls in a Dungeon?: Arrow of the Orion",
-    "titleNative": "ダンジョンに出会いを求めるのは間違っているだろうか ─ オリオンの矢 ─",
-    "year": 2019,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Onaji Sora no Shita de",
-    "artists": [
-      "Yuka Iguchi"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/fnehl2.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/rdzawc.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101166-aF8tzfuui6Bp.jpg",
-    "accentColor": "#6b5de4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 72741,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Fantasy"
-    ]
-  },
-  {
     "id": "mal-38481-op1",
     "malId": 38481,
     "franchiseKey": "toaru-kagaku-no-railgun-t",
@@ -45921,37 +42835,6 @@
       "Ecchi",
       "Romance",
       "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-44807-op1",
-    "malId": 44807,
-    "franchiseKey": "ryuu-to-sobakasu-no-hime",
-    "catalogCode": "AN-1564",
-    "title": "Ryuu to Sobakasu no Hime",
-    "titleEnglish": "BELLE",
-    "titleNative": "竜とそばかすの姫",
-    "year": 2021,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "U",
-    "artists": [
-      "millennium parade",
-      "Kaho Nakamura"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/6l75kc.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/vfq40y.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127271-juJIu4WFTM8q.png",
-    "accentColor": "#e45086",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 72487,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Music",
-      "Mystery",
-      "Sci-Fi"
     ]
   },
   {
@@ -46656,35 +43539,6 @@
     ]
   },
   {
-    "id": "mal-48896-op1",
-    "malId": 48896,
-    "franchiseKey": "overlord",
-    "catalogCode": "AN-1589",
-    "title": "Overlord: Sei Oukoku-hen",
-    "titleEnglish": "OVERLORD: The Sacred Kingdom",
-    "titleNative": "オーバーロード 聖王国編",
-    "year": 2024,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "WHEELER-DEALER",
-    "artists": [
-      "OxT"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/p6spce.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/ycaxgk.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx133845-InD67nSzCAUr.png",
-    "accentColor": "#e46b43",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 70903,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy"
-    ]
-  },
-  {
     "id": "mal-21273-op1",
     "malId": 21273,
     "franchiseKey": "gochuumon-wa-usagi-desu-ka",
@@ -46740,36 +43594,6 @@
       "Drama",
       "Fantasy",
       "Psychological"
-    ]
-  },
-  {
-    "id": "mal-28675-op1",
-    "malId": 28675,
-    "franchiseKey": "kyoukai-no-kanata-i-ll-be-here-mirai-hen",
-    "catalogCode": "AN-1592",
-    "title": "Kyoukai no Kanata: I'LL BE HERE - Mirai-hen",
-    "titleEnglish": "Beyond the Boundary -I'LL BE HERE-: Future",
-    "titleNative": "劇場版 境界の彼方 I'LL BE HERE 未来篇",
-    "year": 2015,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Aitakatta Sora",
-    "artists": [
-      "Minori Chihara"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/1nq3bj.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/xl7ez9.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx20963-xWZjgqAdFOfn.png",
-    "accentColor": "#28bbf1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 70450,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Fantasy",
-      "Romance"
     ]
   },
   {
@@ -47007,36 +43831,6 @@
       "Drama",
       "Horror",
       "Mystery"
-    ]
-  },
-  {
-    "id": "mal-36699-op1",
-    "malId": 36699,
-    "franchiseKey": "kimitachi-wa-dou-ikiru-ka",
-    "catalogCode": "AN-1601",
-    "title": "Kimitachi wa Dou Ikiru ka",
-    "titleEnglish": "The Boy and the Heron",
-    "titleNative": "君たちはどう生きるか",
-    "year": 2023,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Chikyuugi",
-    "artists": [
-      "Kenshi Yonezu"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/pg7vyi.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/3xc3ac.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx109979-BRHXpBkCw4oc.jpg",
-    "accentColor": "#e4c95d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 69854,
-    "type": "Movie",
-    "genres": [
-      "Adventure",
-      "Drama",
-      "Fantasy",
-      "Supernatural"
     ]
   },
   {
@@ -47738,34 +44532,6 @@
     ]
   },
   {
-    "id": "mal-21339-op1",
-    "malId": 21339,
-    "franchiseKey": "psycho-pass",
-    "catalogCode": "AN-1626",
-    "title": "PSYCHO-PASS Movie",
-    "titleEnglish": "PSYCHO-PASS: The Movie",
-    "titleNative": "劇場版 PSYCHO-PASS サイコパス",
-    "year": 2015,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Namae no Nai Kaibutsu",
-    "artists": [
-      "EGOIST"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/eep87v.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/tbrtsa.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20514-WhWrHdWWonsC.jpg",
-    "accentColor": null,
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 68328,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Sci-Fi"
-    ]
-  },
-  {
     "id": "mal-10790-op1",
     "malId": 10790,
     "franchiseKey": "kore-wa-zombie-desu-ka-of-the-dead",
@@ -48464,35 +45230,6 @@
     ]
   },
   {
-    "id": "mal-1033-op1",
-    "malId": 1033,
-    "franchiseKey": "sennen-joyuu",
-    "catalogCode": "AN-1651",
-    "title": "Sennen Joyuu",
-    "titleEnglish": "Millennium Actress",
-    "titleNative": "千年女優",
-    "year": 2002,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Chiyoko no Theme Mode-1",
-    "artists": [
-      "Susumu Hirasawa"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/nnsjd8.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/nhxvst.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1033-d5p1pbd5qa4L.png",
-    "accentColor": "#e4d61a",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 66686,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Fantasy",
-      "Romance"
-    ]
-  },
-  {
     "id": "mal-8516-op1",
     "malId": 8516,
     "franchiseKey": "baka-to-test-to-shoukanjuu-ni",
@@ -48580,65 +45317,6 @@
     ]
   },
   {
-    "id": "mal-13271-op1",
-    "malId": 13271,
-    "franchiseKey": "hunter-x-hunter",
-    "catalogCode": "AN-1655",
-    "title": "HUNTER×HUNTER: Phantom Rouge",
-    "titleEnglish": "Hunter x Hunter: Phantom Rouge",
-    "titleNative": "劇場版 HUNTER×HUNTER 緋色の幻影（ファントム・ルージュ）",
-    "year": 2013,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "REASON",
-    "artists": [
-      "Yuzu"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/aco76u.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/3j20al.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx13271-jBxQFqHCpb2K.png",
-    "accentColor": "#5d93f1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 66452,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-12859-op1",
-    "malId": 12859,
-    "franchiseKey": "one-piece",
-    "catalogCode": "AN-1656",
-    "title": "ONE PIECE FILM: Z",
-    "titleEnglish": "One Piece Film: Z",
-    "titleNative": "ONE PIECE FILM Z",
-    "year": 2012,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "How You Remind Me",
-    "artists": [
-      "AVRIL LAVIGNE"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/8wfr5g.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/2z02bp.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx12859-uQFENDPzMWz6.jpg",
-    "accentColor": "#f1ae5d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 66377,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Drama"
-    ]
-  },
-  {
     "id": "mal-19111-op1",
     "malId": 19111,
     "franchiseKey": "love-live-school-idol-project-2nd-season",
@@ -48664,36 +45342,6 @@
     "genres": [
       "Music",
       "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-3782-op1",
-    "malId": 3782,
-    "franchiseKey": "kara-no-kyoukai-satsujin-kousatsu-zen",
-    "catalogCode": "AN-1658",
-    "title": "Kara no Kyoukai: Satsujin Kousatsu (Zen)",
-    "titleEnglish": "the Garden of sinners Chapter 2: …and nothing heart. (Murder Speculation Part A)",
-    "titleNative": "空の境界 殺人考察(前)",
-    "year": 2007,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Kimi ga Hikari ni Kaete Iku",
-    "artists": [
-      "Kalafina"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/k6x2lj.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/blquvi.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx3782-b8NzFcoYs9vc.jpg",
-    "accentColor": "#fe9350",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 66337,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Mystery",
-      "Romance",
-      "Supernatural"
     ]
   },
   {
@@ -48930,35 +45578,6 @@
     ]
   },
   {
-    "id": "mal-37396-op1",
-    "malId": 37396,
-    "franchiseKey": "shikioriori",
-    "catalogCode": "AN-1667",
-    "title": "Shikioriori",
-    "titleEnglish": "Flavors of Youth",
-    "titleNative": "詩季織々",
-    "year": 2018,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "WALK",
-    "artists": [
-      "VK Blanka"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/rbjy9n.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/dirxem.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101231-8X1CanhPk9iw.jpg",
-    "accentColor": "#e4935d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 65874,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
-      "Slice of Life"
-    ]
-  },
-  {
     "id": "mal-31163-op1",
     "malId": 31163,
     "franchiseKey": "dimension-w",
@@ -48984,34 +45603,6 @@
     "genres": [
       "Action",
       "Sci-Fi"
-    ]
-  },
-  {
-    "id": "mal-15227-op1",
-    "malId": 15227,
-    "franchiseKey": "kono-sekai-no-katasumi-ni",
-    "catalogCode": "AN-1669",
-    "title": "Kono Sekai no Katasumi ni",
-    "titleEnglish": "In This Corner of the World",
-    "titleNative": "この世界の片隅に",
-    "year": 2016,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Kanashikute Yarikirenai",
-    "artists": [
-      "kotringo"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/2hldk3.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/k9muz2.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15227-1tG3lhprG0A9.jpg",
-    "accentColor": "#e4e428",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 65598,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Slice of Life"
     ]
   },
   {
@@ -49482,35 +46073,6 @@
     ]
   },
   {
-    "id": "mal-10029-op1",
-    "malId": 10029,
-    "franchiseKey": "coquelicot-zaka-kara",
-    "catalogCode": "AN-1686",
-    "title": "Coquelicot-zaka kara",
-    "titleEnglish": "From Up on Poppy Hill",
-    "titleNative": "コクリコ坂から",
-    "year": 2011,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Sayonara no Natsu ~Coquelicot-zaka kara~",
-    "artists": [
-      "Aoi Teshima"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/959oo1.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/w0t9yb.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10029-R7iZdjWuzeYq.png",
-    "accentColor": "#006b93",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 64637,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Romance",
-      "Slice of Life"
-    ]
-  },
-  {
     "id": "mal-40730-op1",
     "malId": 40730,
     "franchiseKey": "tian-guan-ci-fu",
@@ -49829,36 +46391,6 @@
     "genres": [
       "Adventure",
       "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-38234-op1",
-    "malId": 38234,
-    "franchiseKey": "one-piece",
-    "catalogCode": "AN-1698",
-    "title": "ONE PIECE STAMPEDE",
-    "titleEnglish": "One Piece: Stampede",
-    "titleNative": "ONE PIECE STAMPEDE",
-    "year": 2019,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "We Go! We Are! ~STAMPEDE Ver.~",
-    "artists": [
-      "Hiroshi Kitadani"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/fyu2xp.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/judlb1.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105143-5uBDmhvMr6At.png",
-    "accentColor": "#e4e450",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 63899,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Drama"
     ]
   },
   {
@@ -50270,66 +46802,6 @@
     ]
   },
   {
-    "id": "mal-528-op1",
-    "malId": 528,
-    "franchiseKey": "pocket-monsters-mewtwo-no-gyakushuu",
-    "catalogCode": "AN-1713",
-    "title": "Pocket Monsters: Mewtwo no Gyakushuu",
-    "titleEnglish": "Pokémon: The First Movie",
-    "titleNative": "ポケットモンスター ミュウツーの逆襲",
-    "year": 1998,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Mezase Pokemon Master '98",
-    "artists": [
-      "Rica Matsumoto"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/qgtf9h.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/f8g147.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx528-HIz7955MvEnN.jpg",
-    "accentColor": "#e4ae0d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 63574,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Drama",
-      "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-31-op1",
-    "malId": 31,
-    "franchiseKey": "shinseiki-evangelion",
-    "catalogCode": "AN-1714",
-    "title": "Shin Seiki Evangelion Movie: Shi to Shinsei",
-    "titleEnglish": "Neon Genesis Evangelion: Death & Rebirth",
-    "titleNative": "新世紀エヴァンゲリオン劇場版 シト新生",
-    "year": 1997,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Tamashii no Refrain",
-    "artists": [
-      "Yoko Takahashi"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/dg0prr.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/6zljwk.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx31-3zRThtzQH62E.png",
-    "accentColor": "#e4785d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 63556,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Mecha",
-      "Psychological",
-      "Sci-Fi"
-    ]
-  },
-  {
     "id": "mal-56701-op1",
     "malId": 56701,
     "franchiseKey": "watashi-no-shiawase-na-kekkon-2nd-season",
@@ -50503,36 +46975,6 @@
       "Action",
       "Adventure",
       "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-50275-op1",
-    "malId": 50275,
-    "franchiseKey": "sword-art-online",
-    "catalogCode": "AN-1721",
-    "title": "Sword Art Online: Progressive - Kuraki Yuuyami no Scherzo",
-    "titleEnglish": "Sword Art Online the Movie -Progressive- Scherzo of Deep Night",
-    "titleNative": "劇場版 ソードアート・オンライン プログレッシブ 冥き夕闇のスケルツォ",
-    "year": 2022,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Shinzou",
-    "artists": [
-      "Eir Aoi"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/fzakgv.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/6zgu95.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140999-8nRYAPkywhbl.jpg",
-    "accentColor": "#e43550",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 63306,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy",
-      "Romance"
     ]
   },
   {
@@ -50917,36 +47359,6 @@
     ]
   },
   {
-    "id": "mal-3783-op1",
-    "malId": 3783,
-    "franchiseKey": "kara-no-kyoukai-tsuukaku-zanryuu",
-    "catalogCode": "AN-1735",
-    "title": "Kara no Kyoukai: Tsuukaku Zanryuu",
-    "titleEnglish": "the Garden of sinners Chapter 3: ever cry, never life. (Remaining Sense of Pain)",
-    "titleNative": "空の境界 痛覚残留",
-    "year": 2008,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Kizuato",
-    "artists": [
-      "Kalafina"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/y1eptl.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/moyt11.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx3783-NziqsWetU1LK.jpg",
-    "accentColor": "#0daee4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 62581,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Mystery",
-      "Supernatural"
-    ]
-  },
-  {
     "id": "mal-48239-op1",
     "malId": 48239,
     "franchiseKey": "leadale-no-daichi-nite",
@@ -50972,36 +47384,6 @@
     "genres": [
       "Adventure",
       "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-25389-op1",
-    "malId": 25389,
-    "franchiseKey": "dragon-ball",
-    "catalogCode": "AN-1737",
-    "title": "Dragon Ball Z: Fukkatsu no \"F\"",
-    "titleEnglish": "Dragon Ball Z: Resurrection 'F'",
-    "titleNative": "ドラゴンボールZ 復活の「F」",
-    "year": 2015,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "'Z' no Chikai",
-    "artists": [
-      "Momoiro Clover Z"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/mdlu04.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/i50cdu.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20778-HYEes09iv8fJ.jpg",
-    "accentColor": "#e4a128",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 62507,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Sci-Fi"
     ]
   },
   {
@@ -51089,36 +47471,6 @@
     "genres": [
       "Adventure",
       "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-4282-op1",
-    "malId": 4282,
-    "franchiseKey": "kara-no-kyoukai-mujun-rasen",
-    "catalogCode": "AN-1741",
-    "title": "Kara no Kyoukai: Mujun Rasen",
-    "titleEnglish": "the Garden of sinners Chapter 5: Paradox Paradigm",
-    "titleNative": "空の境界 矛盾螺旋",
-    "year": 2008,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "sprinter",
-    "artists": [
-      "Kalafina"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/tryne0.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/gyf95s.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4282-R19YmET0glSZ.jpg",
-    "accentColor": null,
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 62355,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Mystery",
-      "Romance"
     ]
   },
   {
@@ -52095,63 +48447,6 @@
     ]
   },
   {
-    "id": "mal-49834-op1",
-    "malId": 49834,
-    "franchiseKey": "boku-ga-aishita-subete-no-kimi-e",
-    "catalogCode": "AN-1775",
-    "title": "Boku ga Aishita Subete no Kimi e",
-    "titleEnglish": "To Every You I’ve Loved Before",
-    "titleNative": "僕が愛したすべての君へ",
-    "year": 2022,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Kumo o Kou",
-    "artists": [
-      "Keina Suda"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/70ad55.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/lgcoml.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx139310-OM1RKpk5YH7g.jpg",
-    "accentColor": "#86bbe4",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 60636,
-    "type": "Movie",
-    "genres": [
-      "Romance",
-      "Sci-Fi"
-    ]
-  },
-  {
-    "id": "mal-36885-op1",
-    "malId": 36885,
-    "franchiseKey": "saenai-heroine-no-sodatekata-fine",
-    "catalogCode": "AN-1776",
-    "title": "Saenai Heroine no Sodatekata Fine",
-    "titleEnglish": "Saekano the Movie: Finale",
-    "titleNative": "冴えない彼女の育てかた Fine",
-    "year": 2019,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "glory days",
-    "artists": [
-      "Luna Haruna"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/6ob0fj.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/rwpbrd.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100675-Ut2Qyi9gYOKT.png",
-    "accentColor": "#e4436b",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 60604,
-    "type": "Movie",
-    "genres": [
-      "Comedy",
-      "Romance",
-      "Slice of Life"
-    ]
-  },
-  {
     "id": "mal-10012-op1",
     "malId": 10012,
     "franchiseKey": "carnival-phantasm",
@@ -52511,36 +48806,6 @@
     ]
   },
   {
-    "id": "mal-2472-op1",
-    "malId": 2472,
-    "franchiseKey": "naruto",
-    "catalogCode": "AN-1789",
-    "title": "NARUTO: Shippuuden Movie",
-    "titleEnglish": "Naruto Shippuden the Movie",
-    "titleNative": "劇場版 NARUTO -ナルト- 疾風伝",
-    "year": 2007,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Lie-Lie-Lie",
-    "artists": [
-      "DJ OZMA"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/6e2gpx.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/3oe4r4.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2472-mYApVxceStn5.png",
-    "accentColor": "#f1e450",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 60395,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Fantasy"
-    ]
-  },
-  {
     "id": "mal-53879-op1",
     "malId": 53879,
     "franchiseKey": "kamonohashi-ron-no-kindan-suiri",
@@ -52838,36 +49103,6 @@
     ]
   },
   {
-    "id": "mal-31490-op1",
-    "malId": 31490,
-    "franchiseKey": "one-piece",
-    "catalogCode": "AN-1800",
-    "title": "ONE PIECE FILM: GOLD",
-    "titleEnglish": "One Piece Film: Gold",
-    "titleNative": "ONE PIECE FILM GOLD",
-    "year": 2016,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Ikari o Kure yo",
-    "artists": [
-      "GLIM SPANKY"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/da2gmz.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/k1cojr.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx21335-XsXdE0AeOkkZ.jpg",
-    "accentColor": "#f1bb35",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 59882,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Drama"
-    ]
-  },
-  {
     "id": "mal-61323-op1",
     "malId": 61323,
     "franchiseKey": "ao-no-hako-season-2",
@@ -53108,35 +49343,6 @@
     ]
   },
   {
-    "id": "mal-10589-op1",
-    "malId": 10589,
-    "franchiseKey": "naruto",
-    "catalogCode": "AN-1809",
-    "title": "NARUTO: Blood Prison",
-    "titleEnglish": "Naruto Shippuden the Movie: Blood Prison",
-    "titleNative": "劇場版 NARUTO -ナルト- ブラッド・プリズン",
-    "year": 2011,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Otakebi",
-    "artists": [
-      "Yusuke"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/n1ui00.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/qn8obp.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10589-VhXWWMm24Dso.jpg",
-    "accentColor": "#e45d6b",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 59693,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Mystery"
-    ]
-  },
-  {
     "id": "mal-40729-op1",
     "malId": 40729,
     "franchiseKey": "nomad-megalo-box-2",
@@ -53311,36 +49517,6 @@
       "Ecchi",
       "Psychological",
       "Sci-Fi"
-    ]
-  },
-  {
-    "id": "mal-570-op1",
-    "malId": 570,
-    "franchiseKey": "jin-roh",
-    "catalogCode": "AN-1816",
-    "title": "JIN-ROH",
-    "titleEnglish": "Jin-Roh: The Wolf Brigade",
-    "titleNative": "人狼 JIN-ROH",
-    "year": 2000,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "grace~Jinroh -Main Theme- ~ omega",
-    "artists": [
-      "Yoko Kanno"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/y10vds.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/79zlup.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx570-xyP4IO7i3ua2.jpg",
-    "accentColor": "#e4c993",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 59323,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Psychological",
-      "Romance"
     ]
   },
   {
@@ -53545,36 +49721,6 @@
       "Comedy",
       "Fantasy",
       "Sci-Fi"
-    ]
-  },
-  {
-    "id": "mal-4280-op1",
-    "malId": 4280,
-    "franchiseKey": "kara-no-kyoukai-garan-no-dou",
-    "catalogCode": "AN-1824",
-    "title": "Kara no Kyoukai: Garan no Dou",
-    "titleEnglish": "the Garden of sinners Chapter 4: garan-no-dou. (The Hollow Shrine)",
-    "titleNative": "空の境界 伽藍の洞",
-    "year": 2008,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "ARIA",
-    "artists": [
-      "Kalafina"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/7db5o4.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/er8aki.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4280-GKUNVjzu5sUO.png",
-    "accentColor": "#e4355d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 58790,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Mystery",
-      "Supernatural",
-      "Thriller"
     ]
   },
   {
@@ -53813,36 +49959,6 @@
       "Drama",
       "Fantasy",
       "Mystery"
-    ]
-  },
-  {
-    "id": "mal-543-op1",
-    "malId": 543,
-    "franchiseKey": "vampire-hunter-d",
-    "catalogCode": "AN-1833",
-    "title": "Vampire Hunter D (2000)",
-    "titleEnglish": "Vampire Hunter D: Bloodlust",
-    "titleNative": "バンパイアハンターD",
-    "year": 2000,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Tooku made",
-    "artists": [
-      "Do As Infinity"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/os83fo.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/ni849v.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx543-MAeWIDl4TwuG.png",
-    "accentColor": null,
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 58283,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Drama",
-      "Fantasy"
     ]
   },
   {
@@ -54282,36 +50398,6 @@
     ]
   },
   {
-    "id": "mal-39486-op1",
-    "malId": 39486,
-    "franchiseKey": "gintama",
-    "catalogCode": "AN-1849",
-    "title": "Gintama: THE FINAL",
-    "titleEnglish": "Gintama: THE VERY FINAL",
-    "titleNative": "銀魂 THE FINAL",
-    "year": 2021,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Wadachi",
-    "artists": [
-      "SPYAIR"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/6h40f3.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/ggww6g.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114129-RLgSuh6YbeYx.jpg",
-    "accentColor": "#e48643",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 57696,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Comedy",
-      "Drama",
-      "Sci-Fi"
-    ]
-  },
-  {
     "id": "mal-25283-op1",
     "malId": 25283,
     "franchiseKey": "kuusen-madoushi-kouhosei-no-kyoukan",
@@ -54337,35 +50423,6 @@
     "genres": [
       "Action",
       "Ecchi",
-      "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-430-op1",
-    "malId": 430,
-    "franchiseKey": "fullmetal-alchemist",
-    "catalogCode": "AN-1851",
-    "title": "Hagane no Renkinjutsushi: Shamballa wo Yuku Mono",
-    "titleEnglish": "Fullmetal Alchemist: The Movie - Conqueror of Shamballa",
-    "titleNative": "鋼の錬金術師 シャンバラを征く者",
-    "year": 2005,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Link",
-    "artists": [
-      "L'Arc~en~Ciel"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/ju4lhf.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/o3dxw3.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx430-Fx7lVxpcwArH.jpg",
-    "accentColor": "#e4bb5d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 57627,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
       "Fantasy"
     ]
   },
@@ -54516,34 +50573,6 @@
     ]
   },
   {
-    "id": "mal-49835-op1",
-    "malId": 49835,
-    "franchiseKey": "kimi-wo-aishita-hitori-no-boku-e",
-    "catalogCode": "AN-1857",
-    "title": "Kimi wo Aishita Hitori no Boku e",
-    "titleEnglish": "To Me, The One Who Loved You",
-    "titleNative": "君を愛したひとりの僕へ",
-    "year": 2022,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Shion",
-    "artists": [
-      "Saucy Dog"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/5twe6x.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/eyta0x.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx139311-5iHY459iwQ46.jpg",
-    "accentColor": "#ff93c9",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 57404,
-    "type": "Movie",
-    "genres": [
-      "Romance",
-      "Sci-Fi"
-    ]
-  },
-  {
     "id": "mal-49980-op1",
     "malId": 49980,
     "franchiseKey": "sugar-apple-fairy-tale",
@@ -54631,36 +50660,6 @@
     ]
   },
   {
-    "id": "mal-24655-op1",
-    "malId": 24655,
-    "franchiseKey": "date-a-live-movie-mayuri-judgement",
-    "catalogCode": "AN-1861",
-    "title": "Date A Live Movie: Mayuri Judgement",
-    "titleEnglish": "Date A Live Mayuri Judgement",
-    "titleNative": "劇場版デート・ア・ライブ 万由里ジャッジメント",
-    "year": 2015,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Date A Live",
-    "artists": [
-      "sweet ARMS"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/ki8h1q.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/kwfnvu.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20741-WdThAhseSo1y.jpg",
-    "accentColor": "#f1f1c9",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 57252,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Comedy",
-      "Ecchi",
-      "Fantasy"
-    ]
-  },
-  {
     "id": "mal-42603-op1",
     "malId": 42603,
     "franchiseKey": "boku-no-hero",
@@ -54716,94 +50715,6 @@
       "Adventure",
       "Comedy",
       "Fantasy"
-    ]
-  },
-  {
-    "id": "mal-4155-op1",
-    "malId": 4155,
-    "franchiseKey": "one-piece",
-    "catalogCode": "AN-1864",
-    "title": "ONE PIECE FILM: STRONG WORLD",
-    "titleEnglish": "One Piece Film: Strong World",
-    "titleNative": "ONE PIECE FILM STRONG WORLD",
-    "year": 2009,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "fanfare",
-    "artists": [
-      "Mr.Children"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/48g6hh.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/k7sopi.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4155-P5TDf6t6qFwX.png",
-    "accentColor": "#e4ae50",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 57132,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Drama"
-    ]
-  },
-  {
-    "id": "mal-8246-op1",
-    "malId": 8246,
-    "franchiseKey": "naruto",
-    "catalogCode": "AN-1865",
-    "title": "NARUTO: Shippuuden - The Lost Tower",
-    "titleEnglish": "Naruto Shippuden the Movie: The Lost Tower",
-    "titleNative": "劇場版 NARUTO -ナルト- 疾風伝 ザ・ロストタワー",
-    "year": 2010,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "if",
-    "artists": [
-      "Kana Nishino"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/yhqgm1.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/grnaf3.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx8246-KAi3bLLdJ4OI.jpg",
-    "accentColor": "#d6936b",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 57129,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Comedy"
-    ]
-  },
-  {
-    "id": "mal-9760-op1",
-    "malId": 9760,
-    "franchiseKey": "hoshi-wo-ou-kodomo",
-    "catalogCode": "AN-1866",
-    "title": "Hoshi wo Ou Kodomo",
-    "titleEnglish": "Children who Chase Lost Voices",
-    "titleNative": "星を追う子ども",
-    "year": 2011,
-    "season": "Primavera",
-    "themeSlug": "OP1",
-    "songTitle": "Hello Goodbye & Hello",
-    "artists": [
-      "Anri Kumaki"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/duy92u.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/8n67wo.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9760-Ur2uU0HuF1Iz.jpg",
-    "accentColor": "#e4a15d",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 57011,
-    "type": "Movie",
-    "genres": [
-      "Adventure",
-      "Drama",
-      "Fantasy",
-      "Romance"
     ]
   },
   {
@@ -54863,35 +50774,6 @@
     "genres": [
       "Fantasy",
       "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-15335-op1",
-    "malId": 15335,
-    "franchiseKey": "gintama",
-    "catalogCode": "AN-1869",
-    "title": "Gintama: Kanketsu-hen - Yorozuya yo Eien Nare",
-    "titleEnglish": "Gintama: The Final Chapter - Be Forever Yorozuya",
-    "titleNative": "劇場版 銀魂 完結篇 万事屋よ永遠なれ",
-    "year": 2013,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Pray",
-    "artists": [
-      "Tommy heavenly⁶"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/2vrwmj.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/i6u58c.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15335-QjijwChGTBs0.png",
-    "accentColor": "#bbd6f1",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 56905,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Comedy",
-      "Sci-Fi"
     ]
   },
   {
@@ -55221,36 +51103,6 @@
     ]
   },
   {
-    "id": "mal-6922-op1",
-    "malId": 6922,
-    "franchiseKey": "fate",
-    "catalogCode": "AN-1881",
-    "title": "Fate/stay night Movie: UNLIMITED BLADE WORKS",
-    "titleEnglish": "Fate/stay night: Unlimited Blade Works (Movie)",
-    "titleNative": "劇場版 Fate/stay night UNLIMITED BLADE WORKS",
-    "year": 2010,
-    "season": "Inverno",
-    "themeSlug": "OP1",
-    "songTitle": "Voice ~Tadoritsuku Basho~",
-    "artists": [
-      "Sachi Tainaka"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/8l3ktn.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/5hliw8.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6922-g3hsIYOWGXL8.jpg",
-    "accentColor": "#e47835",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 56535,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Fantasy",
-      "Supernatural"
-    ]
-  },
-  {
     "id": "mal-20847-op1",
     "malId": 20847,
     "franchiseKey": "seitokai-yakuindomo",
@@ -55309,36 +51161,6 @@
     ]
   },
   {
-    "id": "mal-49303-op1",
-    "malId": 49303,
-    "franchiseKey": "alice-to-therese-no-maboroshi-koujou",
-    "catalogCode": "AN-1884",
-    "title": "Alice to Therese no Maboroshi Koujou",
-    "titleEnglish": "maboroshi",
-    "titleNative": "アリスとテレスのまぼろし工場",
-    "year": 2023,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Kamisama ga Orite Kuru Yoru",
-    "artists": [
-      "Kaori Kawamura"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/2nz39b.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/m3purs.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx136149-jUxwgmQ5Rite.png",
-    "accentColor": "#aea135",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 56454,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Fantasy",
-      "Romance",
-      "Supernatural"
-    ]
-  },
-  {
     "id": "mal-23623-op1",
     "malId": 23623,
     "franchiseKey": "non-non-biyori-repeat",
@@ -55394,35 +51216,6 @@
       "Drama",
       "Romance",
       "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-8142-op1",
-    "malId": 8142,
-    "franchiseKey": "colorful",
-    "catalogCode": "AN-1887",
-    "title": "Colorful",
-    "titleEnglish": "Colorful ~ The Motion Picture",
-    "titleNative": "カラフル",
-    "year": 2010,
-    "season": "Verão",
-    "themeSlug": "OP1",
-    "songTitle": "Aozora",
-    "artists": [
-      "miwa"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/oo2ib5.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/5l2eu8.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx8142-C8NvVbzJz7hN.jpg",
-    "accentColor": "#50f1fe",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 56259,
-    "type": "Movie",
-    "genres": [
-      "Drama",
-      "Slice of Life",
-      "Supernatural"
     ]
   },
   {
@@ -55626,64 +51419,6 @@
       "Music",
       "Romance",
       "Slice of Life"
-    ]
-  },
-  {
-    "id": "mal-11977-op1",
-    "malId": 11977,
-    "franchiseKey": "monogatari",
-    "catalogCode": "AN-1895",
-    "title": "Mahou Shoujo Madoka☆Magica: Hajimari no Monogatari",
-    "titleEnglish": "Puella Magi Madoka Magica the Movie Part 1: Beginnings",
-    "titleNative": "劇場版 魔法少女まどか☆マギカ 始まりの物語",
-    "year": 2012,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Luminous",
-    "artists": [
-      "ClariS"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/8fpkiq.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/4lckko.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11977-HxMeU4kjzSnE.png",
-    "accentColor": "#e4ae43",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 55851,
-    "type": "Movie",
-    "genres": [
-      "Action",
-      "Drama",
-      "Fantasy",
-      "Mahou Shoujo"
-    ]
-  },
-  {
-    "id": "mal-19489-op1",
-    "malId": 19489,
-    "franchiseKey": "little-witch-academia-mahou-jikake-no-parade",
-    "catalogCode": "AN-1896",
-    "title": "Little Witch Academia: Mahou-jikake no Parade",
-    "titleEnglish": "Little Witch Academia: The Enchanted Parade",
-    "titleNative": "リトルウィッチアカデミア 魔法仕掛けのパレード",
-    "year": 2015,
-    "season": "Outono",
-    "themeSlug": "OP1",
-    "songTitle": "Lotte's Song Of The Spirits",
-    "artists": [
-      "Fumiko Orikasa"
-    ],
-    "audioUrl": "https://naedist.animemusicquiz.com/ju003n.mp3",
-    "videoUrl": "https://naedist.animemusicquiz.com/zbijy0.webm",
-    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx19489-jOPAElIhmwmB.jpg",
-    "accentColor": "#c9f1d6",
-    "myStatus": "Popular",
-    "myScore": 0,
-    "popularity": 55802,
-    "type": "Movie",
-    "genres": [
-      "Comedy",
-      "Fantasy"
     ]
   },
   {

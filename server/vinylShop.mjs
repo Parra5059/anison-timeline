@@ -5,19 +5,19 @@ export const VINYL_SHOP_ITEMS = {
     id: 'vinyl-sakura',
     name: 'Pétala de Konoha (Sakura)',
     rarity: 'common',
-    price: 750,
+    price: 1200,
   },
   'vinyl-sasuke': {
     id: 'vinyl-sasuke',
     name: 'Eclipse Uchiha (Sasuke)',
     rarity: 'uncommon',
-    price: 3500,
+    price: 5000,
   },
   'vinyl-naruto': {
     id: 'vinyl-naruto',
     name: 'Selo das Nove Caudas (Naruto)',
     rarity: 'rare',
-    price: 7000,
+    price: 10000,
   },
 };
 

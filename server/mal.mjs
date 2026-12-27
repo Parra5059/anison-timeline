@@ -14,7 +14,7 @@ const SEASON_EN_TO_PT = {
   autumn: 'Outono',
 };
 
-const SKIP_MEDIA_TYPES = new Set(['music', 'pv', 'cm']);
+const SKIP_MEDIA_TYPES = new Set(['movie', 'music', 'pv', 'cm']);
 
 const VALID_MAL_STATUSES = new Set([1, 2, 3, 4, 6]);
 export const DEFAULT_MAL_STATUSES = [1, 2, 3, 4];
