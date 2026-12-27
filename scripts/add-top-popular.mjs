@@ -192,11 +192,14 @@ const existingMalIds = new Set(existingCatalog.map((c) => c.malId));
 const existingCardIds = new Set(existingCatalog.map((c) => c.id));
 console.log(`Loaded existing catalog: ${existingCatalog.length} OPs across ${existingMalIds.size} anime.`);
 
-// Step 1: Fetch AniList popularity for all existing malIds
-const existingMalList = [...existingMalIds];
+// Step 1: Fetch AniList popularity only for existing malIds missing popularity
+const missingPopMalList = [...existingMalIds].filter((malId) => {
+  const card = existingCatalog.find((c) => c.malId === malId);
+  return !card || !card.popularity;
+});
 const popularityByMalId = new Map();
-for (let i = 0; i < existingMalList.length; i += 50) {
-  const batch = existingMalList.slice(i, i + 50);
+for (let i = 0; i < missingPopMalList.length; i += 50) {
+  const batch = missingPopMalList.slice(i, i + 50);
   const data = await aniListQuery(
     `query ($ids: [Int]) {
       Page(page: 1, perPage: 50) {
@@ -217,14 +220,14 @@ for (let i = 0; i < existingMalList.length; i += 50) {
 for (const card of existingCatalog) {
   card.popularity = popularityByMalId.get(card.malId) || card.popularity || 0;
 }
-console.log(`Updated popularity for ${popularityByMalId.size} existing anime.`);
+console.log(`Updated missing popularity for ${popularityByMalId.size} existing anime.`);
 
-// Step 2: Fetch top popular TV / ONA anime NOT already in catalog (target: 200 new series!)
-const TARGET_NEW_SERIES = 200;
+// Step 2: Fetch top popular TV / ONA anime NOT already in catalog (target: 220 new series so catalog > 580 anime!)
+const TARGET_NEW_SERIES = 220;
 const newMediaList = [];
 const seenNewMal = new Set();
 
-for (let page = 1; page <= 12 && newMediaList.length < TARGET_NEW_SERIES; page++) {
+for (let page = 1; page <= 24 && newMediaList.length < TARGET_NEW_SERIES; page++) {
   const data = await aniListQuery(
     `query ($page: Int) {
       Page(page: $page, perPage: 50) {
@@ -365,17 +368,17 @@ for (const c of merged) {
 const rankedMalIds = [...seriesPop.entries()]
   .sort((a, b) => b[1] - a[1])
   .map(([id]) => id);
-const top100 = new Set(rankedMalIds.slice(0, 100));
-const top300 = new Set(rankedMalIds.slice(0, 300));
+const top150 = new Set(rankedMalIds.slice(0, 150));
+const top500 = new Set(rankedMalIds.slice(0, 500));
 
-const easyCount = merged.filter((c) => top100.has(c.malId) && c.themeSlug === 'OP1').length;
-const mediumCount = merged.filter((c) => top300.has(c.malId)).length;
+const easyCount = merged.filter((c) => top150.has(c.malId) && c.themeSlug === 'OP1').length;
+const mediumCount = merged.filter((c) => top500.has(c.malId)).length;
 const hardCount = merged.length;
 
 console.log('=====================================');
 console.log(`Added ${addedCards.length} new OPs from ${seriesWithOps} popular anime!`);
 console.log(`TOTAL CATALOG: ${merged.length} OPs across ${seriesPop.size} unique anime.`);
-console.log(`Fácil  (Top 100 · só OP1): ${easyCount} OPs`);
-console.log(`Médio  (Top 300 · todas OPs): ${mediumCount} OPs`);
+console.log(`Fácil  (Top 150 · só OP1): ${easyCount} OPs`);
+console.log(`Médio  (Top 500 · todas OPs): ${mediumCount} OPs`);
 console.log(`Difícil (Catálogo inteiro): ${hardCount} OPs`);
 console.log('=====================================');

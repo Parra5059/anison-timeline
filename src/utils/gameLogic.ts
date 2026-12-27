@@ -19,8 +19,8 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyId, DifficultyConfig> = {
   easy: {
     id: 'easy',
     label: 'Fácil',
-    shortDesc: 'Top 100 · só OP1',
-    detail: '100 animes mais populares (só OP1) · Música inteira · 2 moedas',
+    shortDesc: 'Top 150 · só OP1',
+    detail: '150 animes mais populares (só OP1) · Música inteira · 2 moedas',
     startingCoins: 2,
     trackLimitSec: null,
     requireExactYear: false,
@@ -30,8 +30,8 @@ export const DIFFICULTY_CONFIGS: Record<DifficultyId, DifficultyConfig> = {
   medium: {
     id: 'medium',
     label: 'Médio',
-    shortDesc: 'Top 300 · todas OPs',
-    detail: '300 animes mais populares (todas as OPs) · Música inteira · 2 moedas',
+    shortDesc: 'Top 500 · todas OPs',
+    detail: '500 animes mais populares (todas as OPs) · Música inteira · 2 moedas',
     startingCoins: 2,
     trackLimitSec: null,
     requireExactYear: false,
@@ -59,8 +59,8 @@ export const DIFFICULTY_LIST: DifficultyConfig[] = [
 
 /**
  * Filters the catalog according to difficulty:
- * - easy: Top 100 most popular anime, OP1 only
- * - medium: Top 300 most popular anime, all openings
+ * - easy: Top 150 most popular anime, OP1 only
+ * - medium: Top 500 most popular anime, all openings
  * - hard: Full catalog (all anime, all openings)
  */
 export function filterCatalogByDifficulty(
@@ -81,12 +81,12 @@ export function filterCatalogByDifficulty(
     .map(([malId]) => malId);
 
   if (difficulty === 'easy') {
-    const top100 = new Set(ranked.slice(0, 100));
-    return catalog.filter((c) => top100.has(c.malId) && c.themeSlug === 'OP1');
+    const top150 = new Set(ranked.slice(0, 150));
+    return catalog.filter((c) => top150.has(c.malId) && c.themeSlug === 'OP1');
   }
 
-  const top300 = new Set(ranked.slice(0, 300));
-  return catalog.filter((c) => top300.has(c.malId));
+  const top500 = new Set(ranked.slice(0, 500));
+  return catalog.filter((c) => top500.has(c.malId));
 }
 
 export function findSlotIndexForYear(timeline: AnimeCard[], year: number): number {

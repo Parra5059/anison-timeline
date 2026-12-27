@@ -47,11 +47,11 @@ function buildDifficultyCatalogs(catalog) {
   const rankedMalIds = [...popByMal.entries()]
     .sort((a, b) => b[1] - a[1])
     .map(([malId]) => malId);
-  const top100 = new Set(rankedMalIds.slice(0, 100));
-  const top300 = new Set(rankedMalIds.slice(0, 300));
+  const top150 = new Set(rankedMalIds.slice(0, 150));
+  const top500 = new Set(rankedMalIds.slice(0, 500));
   return {
-    easy: catalog.filter((c) => top100.has(c.malId) && c.themeSlug === 'OP1'),
-    medium: catalog.filter((c) => top300.has(c.malId)),
+    easy: catalog.filter((c) => top150.has(c.malId) && c.themeSlug === 'OP1'),
+    medium: catalog.filter((c) => top500.has(c.malId)),
     hard: catalog,
   };
 }
