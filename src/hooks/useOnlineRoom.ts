@@ -205,6 +205,7 @@ export function useOnlineRoom() {
       playerName: string;
       color: string;
       winTarget: number;
+      difficulty?: 'easy' | 'medium' | 'hard';
       includeDropped: boolean;
       authToken?: string;
     }) => {
@@ -215,6 +216,7 @@ export function useOnlineRoom() {
           playerName: opts.playerName,
           color: opts.color,
           winTarget: opts.winTarget,
+          difficulty: opts.difficulty || 'medium',
           includeDropped: opts.includeDropped,
           authToken: opts.authToken || getStoredAuthToken(),
           sessionToken,

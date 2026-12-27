@@ -1,7 +1,98 @@
-import type { AnimeCard, ChallengeBet, GameState, Player, TurnResolution } from '../types/game';
+import type { AnimeCard, ChallengeBet, DifficultyId, GameState, Player, TurnResolution } from '../types/game';
 
 const STORAGE_KEY = 'anison_timeline_match_v1';
 const LOCAL_SHOE_KEY = 'anison_local_shoe_v1';
+
+export interface DifficultyConfig {
+  id: DifficultyId;
+  label: string;
+  shortDesc: string;
+  detail: string;
+  startingCoins: number;
+  trackLimitSec: number | null;
+  requireExactYear: boolean;
+  yenMultiplier: number;
+  accentHex: string;
+}
+
+export const DIFFICULTY_CONFIGS: Record<DifficultyId, DifficultyConfig> = {
+  easy: {
+    id: 'easy',
+    label: 'Fácil',
+    shortDesc: 'Top 100 · só OP1',
+    detail: '100 animes mais populares (só OP1) · Música inteira · 2 moedas',
+    startingCoins: 2,
+    trackLimitSec: null,
+    requireExactYear: false,
+    yenMultiplier: 1,
+    accentHex: '#41B383',
+  },
+  medium: {
+    id: 'medium',
+    label: 'Médio',
+    shortDesc: 'Top 300 · todas OPs',
+    detail: '300 animes mais populares (todas as OPs) · Música inteira · 2 moedas',
+    startingCoins: 2,
+    trackLimitSec: null,
+    requireExactYear: false,
+    yenMultiplier: 1,
+    accentHex: '#E5A93B',
+  },
+  hard: {
+    id: 'hard',
+    label: 'Difícil',
+    shortDesc: 'Tudo · 20s · Ano exato',
+    detail: 'Catálogo inteiro · 20s por música · 1 moeda · Ano exato · +50% ¥',
+    startingCoins: 1,
+    trackLimitSec: 20,
+    requireExactYear: true,
+    yenMultiplier: 1.5,
+    accentHex: '#E04F2E',
+  },
+};
+
+export const DIFFICULTY_LIST: DifficultyConfig[] = [
+  DIFFICULTY_CONFIGS.easy,
+  DIFFICULTY_CONFIGS.medium,
+  DIFFICULTY_CONFIGS.hard,
+];
+
+/**
+ * Filters the catalog according to difficulty:
+ * - easy: Top 100 most popular anime, OP1 only
+ * - medium: Top 300 most popular anime, all openings
+ * - hard: Full catalog (all anime, all openings)
+ */
+export function filterCatalogByDifficulty(
+  catalog: AnimeCard[],
+  difficulty: DifficultyId = 'medium'
+): AnimeCard[] {
+  if (difficulty === 'hard') return catalog;
+
+  const popByMal = new Map<number, number>();
+  for (const c of catalog) {
+    const p = Number(c.popularity || 0);
+    if (p > (popByMal.get(c.malId) || 0)) {
+      popByMal.set(c.malId, p);
+    }
+  }
+  const ranked = [...popByMal.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([malId]) => malId);
+
+  if (difficulty === 'easy') {
+    const top100 = new Set(ranked.slice(0, 100));
+    return catalog.filter((c) => top100.has(c.malId) && c.themeSlug === 'OP1');
+  }
+
+  const top300 = new Set(ranked.slice(0, 300));
+  return catalog.filter((c) => top300.has(c.malId));
+}
+
+export function findSlotIndexForYear(timeline: AnimeCard[], year: number): number {
+  const idx = timeline.findIndex((c) => c.year > year);
+  return idx === -1 ? timeline.length : idx;
+}
 
 /**
  * 100% uniform cryptographic Fisher-Yates shuffle (every card has identical probability).
@@ -132,11 +223,16 @@ export function resolveCardFlip(
   selectedSlotIndex: number,
   card: AnimeCard,
   challenges: ChallengeBet[],
-  isBoughtCard: boolean
+  isBoughtCard: boolean,
+  opts?: { requireExactYear?: boolean; exactYearGuess?: number | null }
 ): { updatedPlayers: Player[]; resolution: TurnResolution; cardDiscarded: boolean } {
   const activePlayer = players[activePlayerIndex];
   const validSlotIndices = getAllValidSlotIndices(activePlayer.timeline, card.year);
-  const activeWasRight = validSlotIndices.includes(selectedSlotIndex);
+  const requireExactYear = Boolean(opts?.requireExactYear && !isBoughtCard);
+  const exactYearGuess = opts?.exactYearGuess ?? null;
+  const activeWasRight = requireExactYear
+    ? exactYearGuess === card.year
+    : validSlotIndices.includes(selectedSlotIndex);
 
   const updatedPlayers = players.map((p) => ({ ...p, timeline: [...p.timeline] }));
 
@@ -185,11 +281,9 @@ export function resolveCardFlip(
 
   // Case 1: Active player nailed it!
   if (activeWasRight) {
-    updatedPlayers[activePlayerIndex].timeline = insertCardAtSlot(
-      activePlayer.timeline,
-      selectedSlotIndex,
-      card
-    );
+    updatedPlayers[activePlayerIndex].timeline = requireExactYear
+      ? insertCardChronologically(activePlayer.timeline, card)
+      : insertCardAtSlot(activePlayer.timeline, selectedSlotIndex, card);
     if (totalStaked > 0) {
       updatedPlayers[activePlayerIndex].coins += totalStaked;
     }
@@ -205,7 +299,9 @@ export function resolveCardFlip(
         coinsAwardedToId: totalStaked > 0 ? activePlayer.id : null,
         coinsAwardedAmount: totalStaked,
         coinsBurned: 0,
-        summary: `${activePlayer.name} CRAVOU ${card.year}!`,
+        summary: requireExactYear
+          ? `${activePlayer.name} CRAVOU O ANO EXATO (${card.year})!`
+          : `${activePlayer.name} CRAVOU ${card.year}!`,
         detail:
           totalStaked > 0
             ? `Defendeu o desafio e levou a carta + ${totalStaked} ${totalStaked === 1 ? 'moeda' : 'moedas'} dos desafiantes.`
@@ -247,6 +343,10 @@ export function resolveCardFlip(
   }
 
   // Case 3: Active player missed AND all challengers missed (or nobody challenged)
+  const missDetail = requireExactYear && exactYearGuess
+    ? `${activePlayer.name} chutou ${exactYearGuess}, mas ${card.title} estreou em ${card.year}.`
+    : `${card.title} estreou em ${card.year}.`;
+
   return {
     updatedPlayers,
     cardDiscarded: true,
@@ -258,11 +358,16 @@ export function resolveCardFlip(
       coinsAwardedToId: null,
       coinsAwardedAmount: 0,
       coinsBurned: totalStaked,
-      summary: totalStaked > 0 ? 'NINGUÉM ACERTOU — TUDO DESCARTADO!' : `${activePlayer.name} ERROU O ANO!`,
+      summary:
+        totalStaked > 0
+          ? 'NINGUÉM ACERTOU — TUDO DESCARTADO!'
+          : requireExactYear
+          ? `${activePlayer.name} ERROU O ANO EXATO!`
+          : `${activePlayer.name} ERROU O ANO!`,
       detail:
         totalStaked > 0
-          ? `${card.title} estreou em ${card.year}. A carta foi descartada e ${totalStaked === 1 ? 'a moeda apostada sumiu' : `as ${totalStaked} moedas apostadas sumiram`}.`
-          : `${card.title} estreou em ${card.year}. A carta foi descartada.`,
+          ? `${missDetail} A carta foi descartada e ${totalStaked === 1 ? 'a moeda apostada sumiu' : `as ${totalStaked} moedas apostadas sumiram`}.`
+          : `${missDetail} A carta foi descartada.`,
     },
   };
 }

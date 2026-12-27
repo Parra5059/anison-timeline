@@ -32,13 +32,34 @@ const SHOE_STATE_PATH = path.join(__dirname, '.shoe-state.json');
 const PORT = Number(process.env.PORT || 8787);
 const CHALLENGE_DURATION_MS = 10_000;
 const BOUGHT_CARD_DURATION_MS = 20_000;
+const HARD_TRACK_DURATION_MS = 20_000;
+const VALID_DIFFICULTIES = new Set(['easy', 'medium', 'hard']);
 
 const CATALOG = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
 const CATALOG_BY_ID = new Map(CATALOG.map((c) => [c.id, c]));
 
+function buildDifficultyCatalogs(catalog) {
+  const popByMal = new Map();
+  for (const c of catalog) {
+    const p = Number(c.popularity || 0);
+    if (p > (popByMal.get(c.malId) || 0)) popByMal.set(c.malId, p);
+  }
+  const rankedMalIds = [...popByMal.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([malId]) => malId);
+  const top100 = new Set(rankedMalIds.slice(0, 100));
+  const top300 = new Set(rankedMalIds.slice(0, 300));
+  return {
+    easy: catalog.filter((c) => top100.has(c.malId) && c.themeSlug === 'OP1'),
+    medium: catalog.filter((c) => top300.has(c.malId)),
+    hard: catalog,
+  };
+}
+
+const CATALOG_BY_DIFFICULTY = buildDifficultyCatalogs(CATALOG);
 const PLAYER_COLORS = ['#E04F2E', '#E5A93B', '#3BA3B8', '#41B383', '#E06C88', '#6E7BF2'];
 
-// --- Pure 100% Uniform Cryptographic Shuffle (every one of the 391 OPs has exact equal chance) ---
+// --- Pure 100% Uniform Cryptographic Shuffle (every OP in the active difficulty has exact equal chance) ---
 function shuffleDeck(items) {
   const arr = [...items];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -48,56 +69,67 @@ function shuffleDeck(items) {
   return arr;
 }
 
-// Persistent global shoe: cards are drawn without replacement across back-to-back matches/rooms
-// until ALL 391 openings have been played!
-let unplayedShoeIds = [];
+// Persistent per-difficulty shoes so songs don't repeat across back-to-back games
+let unplayedShoeByDifficulty = {
+  easy: [],
+  medium: [],
+  hard: [],
+};
 
 function loadShoeState() {
+  const pools = CATALOG_BY_DIFFICULTY;
   try {
     if (fs.existsSync(SHOE_STATE_PATH)) {
       const parsed = JSON.parse(fs.readFileSync(SHOE_STATE_PATH, 'utf8'));
-      if (Array.isArray(parsed)) {
-        const valid = parsed.filter((id) => CATALOG_BY_ID.has(id));
-        if (valid.length > 0) {
-          unplayedShoeIds = valid;
-          return;
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        for (const diff of ['easy', 'medium', 'hard']) {
+          const validIds = new Set(pools[diff].map((c) => c.id));
+          const list = Array.isArray(parsed[diff])
+            ? parsed[diff].filter((id) => validIds.has(id))
+            : [];
+          unplayedShoeByDifficulty[diff] =
+            list.length > 0 ? list : shuffleDeck(pools[diff].map((c) => c.id));
         }
+        saveShoeState();
+        return;
       }
     }
   } catch {
     // Ignore corrupt state
   }
-  unplayedShoeIds = shuffleDeck(CATALOG.map((c) => c.id));
+  for (const diff of ['easy', 'medium', 'hard']) {
+    unplayedShoeByDifficulty[diff] = shuffleDeck(pools[diff].map((c) => c.id));
+  }
   saveShoeState();
 }
 
 function saveShoeState() {
   try {
-    fs.writeFileSync(SHOE_STATE_PATH, JSON.stringify(unplayedShoeIds), 'utf8');
+    fs.writeFileSync(SHOE_STATE_PATH, JSON.stringify(unplayedShoeByDifficulty), 'utf8');
   } catch {
     // Ignore disk write errors
   }
 }
 
 /**
- * Draws `count` uniformly random cards from the persistent global shoe without repeating
- * any card from recent matches until all 391 openings are exhausted.
+ * Draws `count` uniformly random cards for `difficulty` without repeating
+ * any card from recent matches until all openings in that tier are exhausted.
  */
-function drawFromGlobalShoe(count, excludeIds = new Set()) {
+function drawFromGlobalShoe(count, excludeIds = new Set(), difficulty = 'medium') {
+  const diff = VALID_DIFFICULTIES.has(difficulty) ? difficulty : 'medium';
+  const pool = CATALOG_BY_DIFFICULTY[diff] || CATALOG;
+  let shoe = unplayedShoeByDifficulty[diff] || [];
   const drawn = [];
   let safety = 0;
 
   while (drawn.length < count && safety < 2) {
-    if (unplayedShoeIds.length === 0) {
-      // All 391 openings have been played — reshuffle a fresh 100% uniform shoe!
-      unplayedShoeIds = shuffleDeck(
-        CATALOG.map((c) => c.id).filter((id) => !excludeIds.has(id))
-      );
+    if (shoe.length === 0) {
+      shoe = shuffleDeck(pool.map((c) => c.id).filter((id) => !excludeIds.has(id)));
       safety += 1;
-      if (unplayedShoeIds.length === 0) break;
+      if (shoe.length === 0) break;
     }
 
-    const nextId = unplayedShoeIds.shift();
+    const nextId = shoe.shift();
     if (excludeIds.has(nextId)) continue;
     const card = CATALOG_BY_ID.get(nextId);
     if (card) {
@@ -106,11 +138,17 @@ function drawFromGlobalShoe(count, excludeIds = new Set()) {
     }
   }
 
+  unplayedShoeByDifficulty[diff] = shoe;
   saveShoeState();
   return drawn;
 }
 
 loadShoeState();
+
+function findSlotIndexForYear(timeline, year) {
+  const idx = timeline.findIndex((c) => c.year > year);
+  return idx === -1 ? timeline.length : idx;
+}
 
 function isValidSlot(timeline, slotIndex, cardYear) {
   const left = slotIndex > 0 ? timeline[slotIndex - 1] : null;
@@ -159,10 +197,22 @@ function generateRoomCode(existingRooms) {
   return `R${Date.now().toString(36).slice(-3).toUpperCase()}`;
 }
 
-function resolveCardFlip(players, activePlayerIndex, selectedSlotIndex, card, challenges, isBoughtCard) {
+function resolveCardFlip(
+  players,
+  activePlayerIndex,
+  selectedSlotIndex,
+  card,
+  challenges,
+  isBoughtCard,
+  opts = {}
+) {
   const activePlayer = players[activePlayerIndex];
   const validSlotIndices = getAllValidSlotIndices(activePlayer.timeline, card.year);
-  const activeWasRight = validSlotIndices.includes(selectedSlotIndex);
+  const requireExactYear = Boolean(opts.requireExactYear && !isBoughtCard);
+  const exactYearGuess = opts.exactYearGuess ?? null;
+  const activeWasRight = requireExactYear
+    ? exactYearGuess === card.year
+    : validSlotIndices.includes(selectedSlotIndex);
 
   if (isBoughtCard) {
     if (activeWasRight) {
@@ -203,7 +253,9 @@ function resolveCardFlip(players, activePlayerIndex, selectedSlotIndex, card, ch
 
   // Case 1: Active player right
   if (activeWasRight) {
-    activePlayer.timeline = insertCardAtSlot(activePlayer.timeline, selectedSlotIndex, card);
+    activePlayer.timeline = requireExactYear
+      ? insertCardChronologically(activePlayer.timeline, card)
+      : insertCardAtSlot(activePlayer.timeline, selectedSlotIndex, card);
     if (totalStaked > 0) {
       activePlayer.coins += totalStaked;
     }
@@ -218,7 +270,9 @@ function resolveCardFlip(players, activePlayerIndex, selectedSlotIndex, card, ch
         coinsAwardedToId: totalStaked > 0 ? activePlayer.id : null,
         coinsAwardedAmount: totalStaked,
         coinsBurned: 0,
-        summary: `${activePlayer.name} CRAVOU ${card.year}!`,
+        summary: requireExactYear
+          ? `${activePlayer.name} CRAVOU O ANO EXATO (${card.year})!`
+          : `${activePlayer.name} CRAVOU ${card.year}!`,
         detail:
           totalStaked > 0
             ? `Defendeu o desafio e levou a carta + ${totalStaked} ${
@@ -261,6 +315,11 @@ function resolveCardFlip(players, activePlayerIndex, selectedSlotIndex, card, ch
   }
 
   // Case 3: Everyone wrong -> card & coins burned
+  const missDetail =
+    requireExactYear && exactYearGuess
+      ? `${activePlayer.name} chutou ${exactYearGuess}, mas ${card.title} estreou em ${card.year}.`
+      : `${card.title} estreou em ${card.year}.`;
+
   return {
     cardDiscarded: true,
     resolution: {
@@ -272,13 +331,17 @@ function resolveCardFlip(players, activePlayerIndex, selectedSlotIndex, card, ch
       coinsAwardedAmount: 0,
       coinsBurned: totalStaked,
       summary:
-        totalStaked > 0 ? 'NINGUÉM ACERTOU — TUDO DESCARTADO!' : `${activePlayer.name} ERROU O ANO!`,
+        totalStaked > 0
+          ? 'NINGUÉM ACERTOU — TUDO DESCARTADO!'
+          : requireExactYear
+          ? `${activePlayer.name} ERROU O ANO EXATO!`
+          : `${activePlayer.name} ERROU O ANO!`,
       detail:
         totalStaked > 0
-          ? `${card.title} estreou em ${card.year}. A carta foi descartada e ${
+          ? `${missDetail} A carta foi descartada e ${
               totalStaked === 1 ? 'a moeda apostada sumiu' : `as ${totalStaked} moedas apostadas sumiram`
             }.`
-          : `${card.title} estreou em ${card.year}. A carta foi descartada.`,
+          : `${missDetail} A carta foi descartada.`,
     },
   };
 }
@@ -295,6 +358,25 @@ function clearRoomTimers(room) {
     clearTimeout(room.boughtTimer);
     room.boughtTimer = null;
   }
+  if (room.trackTimer) {
+    clearTimeout(room.trackTimer);
+    room.trackTimer = null;
+  }
+}
+
+function scheduleHardTrackTimer(room) {
+  if (room.trackTimer) {
+    clearTimeout(room.trackTimer);
+    room.trackTimer = null;
+  }
+  if (room.settings.difficulty === 'hard' && !room.isBoughtCard) {
+    room.trackEndsAt = Date.now() + HARD_TRACK_DURATION_MS;
+    room.trackTimer = setTimeout(() => {
+      triggerTimeout(room);
+    }, HARD_TRACK_DURATION_MS);
+  } else {
+    room.trackEndsAt = null;
+  }
 }
 
 function getActiveRoomCardIds(room) {
@@ -308,16 +390,17 @@ function getActiveRoomCardIds(room) {
 }
 
 function drawNextCard(room) {
+  const diff = room.settings?.difficulty || 'medium';
   const exclude = getActiveRoomCardIds(room);
-  const [card] = drawFromGlobalShoe(1, exclude);
+  const [card] = drawFromGlobalShoe(1, exclude, diff);
   if (card) return card;
 
-  // Fallback only if literally all 391 cards were used in a single marathon match
+  // Fallback only if literally all cards in this difficulty were used in a single marathon match
   if (room.discardPile.length > 0) {
     const reshuffled = shuffleDeck(room.discardPile);
     room.discardPile = [];
     const next = reshuffled.shift();
-    unplayedShoeIds = reshuffled.map((c) => c.id);
+    unplayedShoeByDifficulty[diff] = reshuffled.map((c) => c.id);
     saveShoeState();
     return next || null;
   }
@@ -391,7 +474,7 @@ function serializeRoom(room) {
     })),
     activePlayerIndex: room.activePlayerIndex,
     roundNumber: room.roundNumber,
-    deckCount: unplayedShoeIds.length,
+    deckCount: (unplayedShoeByDifficulty[room.settings?.difficulty || 'medium'] || []).length,
     phase: room.phase,
     currentCard: projectCurrentCard(room),
     isBoughtCard: room.isBoughtCard,
@@ -399,11 +482,13 @@ function serializeRoom(room) {
     animeGuessResult: room.animeGuessResult,
     guessedAnimeLabel: room.guessedAnimeLabel,
     selectedSlotIndex: room.selectedSlotIndex,
+    exactYearGuess: room.exactYearGuess ?? null,
     challenges: room.challenges,
     passedChallengePlayerIds: room.passedChallengePlayerIds,
     challengeEndsAt: room.challengeEndsAt,
     boughtEndsAt: room.boughtEndsAt,
     trackStartedAt: room.trackStartedAt,
+    trackEndsAt: room.trackEndsAt || null,
     resolution: room.resolution,
     winnerId: room.winnerId,
     victoryLootboxAwarded: Boolean(room.victoryLootboxAwarded),
@@ -445,7 +530,11 @@ function triggerReveal(room) {
     room.selectedSlotIndex,
     room.currentCard,
     room.challenges,
-    room.isBoughtCard
+    room.isBoughtCard,
+    {
+      requireExactYear: room.settings?.difficulty === 'hard',
+      exactYearGuess: room.exactYearGuess,
+    }
   );
 
   if (cardDiscarded) {
@@ -457,6 +546,7 @@ function triggerReveal(room) {
   room.winnerId = winner ? winner.id : null;
   room.challengeEndsAt = null;
   room.boughtEndsAt = null;
+  room.trackEndsAt = null;
   room.lastPlacedMasteryUpdate = null;
   room.phase = 'reveal';
 
@@ -467,7 +557,8 @@ function triggerReveal(room) {
   if (cardWinner && cardWinner.accountId && room.currentCard) {
     const placedCardId = room.currentCard.id;
     const isChallengeSteal = resolution.outcome === 'challenger_won';
-    recordCardPlacement(cardWinner.accountId, placedCardId, { isChallengeSteal })
+    const yenMultiplier = room.settings?.difficulty === 'hard' ? 1.5 : 1;
+    recordCardPlacement(cardWinner.accountId, placedCardId, { isChallengeSteal, yenMultiplier })
       .then((upd) => {
         if (upd) {
           if (!cardWinner.mastery) cardWinner.mastery = {};
@@ -517,6 +608,7 @@ function triggerTimeout(room) {
   room.discardPile.push(room.currentCard);
   room.boughtEndsAt = null;
   room.challengeEndsAt = null;
+  room.trackEndsAt = null;
   room.resolution = {
     outcome: 'timeout',
     cardWinnerId: null,
@@ -560,12 +652,14 @@ function checkEarlyChallengeFinish(room) {
 
 function startMatchInRoom(room) {
   clearRoomTimers(room);
+  const diff = room.settings?.difficulty || 'medium';
+  const startingCoins = diff === 'hard' ? 1 : 2;
   const usedInThisStart = new Set();
-  const starters = drawFromGlobalShoe(room.players.length, usedInThisStart);
+  const starters = drawFromGlobalShoe(room.players.length, usedInThisStart, diff);
 
   room.players.forEach((p, idx) => {
     const starter = starters[idx];
-    p.coins = 2;
+    p.coins = startingCoins;
     p.timeline = starter ? [starter] : [];
   });
 
@@ -582,11 +676,13 @@ function startMatchInRoom(room) {
   room.animeGuessResult = 'pending';
   room.guessedAnimeLabel = null;
   room.selectedSlotIndex = null;
+  room.exactYearGuess = null;
   room.challenges = [];
   room.passedChallengePlayerIds = [];
   room.challengeEndsAt = null;
   room.boughtEndsAt = null;
   room.trackStartedAt = null;
+  room.trackEndsAt = null;
   room.resolution = null;
   room.winnerId = null;
   room.victoryRecorded = false;
@@ -644,6 +740,7 @@ async function handleMessage(ws, raw) {
       hostId: playerId,
       settings: {
         winTarget: [10, 15, 20].includes(msg.winTarget) ? msg.winTarget : 10,
+        difficulty: VALID_DIFFICULTIES.has(msg.difficulty) ? msg.difficulty : 'medium',
         includeDropped: msg.includeDropped !== false,
         sfxEnabled: true,
       },
@@ -660,18 +757,23 @@ async function handleMessage(ws, raw) {
       animeGuessResult: 'pending',
       guessedAnimeLabel: null,
       selectedSlotIndex: null,
+      exactYearGuess: null,
       challenges: [],
       passedChallengePlayerIds: [],
       challengeEndsAt: null,
       boughtEndsAt: null,
       trackStartedAt: null,
+      trackEndsAt: null,
       resolution: null,
       winnerId: null,
       victoryRecorded: false,
       victoryLootboxAwarded: false,
+      victoryWinnerBoxes: 0,
+      victoryLoserBoxes: 0,
       lastPlacedMasteryUpdate: null,
       challengeTimer: null,
       boughtTimer: null,
+      trackTimer: null,
       lastActivity: Date.now(),
     };
 
@@ -821,6 +923,7 @@ async function handleMessage(ws, raw) {
 
   if (type === 'UPDATE_SETTINGS' && room.screen === 'waiting' && isHost) {
     if ([10, 15, 20].includes(msg.winTarget)) room.settings.winTarget = msg.winTarget;
+    if (VALID_DIFFICULTIES.has(msg.difficulty)) room.settings.difficulty = msg.difficulty;
     if (typeof msg.includeDropped === 'boolean') room.settings.includeDropped = msg.includeDropped;
     broadcastRoom(room);
     return;
@@ -848,11 +951,13 @@ async function handleMessage(ws, raw) {
       room.animeGuessResult = 'pending';
       room.guessedAnimeLabel = null;
       room.selectedSlotIndex = null;
+      room.exactYearGuess = null;
       room.challenges = [];
       room.passedChallengePlayerIds = [];
       room.resolution = null;
       room.trackStartedAt = Date.now();
       room.phase = 'guess_anime';
+      scheduleHardTrackTimer(room);
       broadcastRoom(room, { kind: 'TRACK_DRAWN', playerName: player.name });
       return;
     }
@@ -869,10 +974,12 @@ async function handleMessage(ws, raw) {
       room.animeGuessResult = 'skipped';
       room.guessedAnimeLabel = null;
       room.selectedSlotIndex = null;
+      room.exactYearGuess = null;
       room.challenges = [];
       room.passedChallengePlayerIds = [];
       room.resolution = null;
       room.trackStartedAt = null;
+      room.trackEndsAt = null;
       room.phase = 'position_card';
       room.boughtEndsAt = Date.now() + BOUGHT_CARD_DURATION_MS;
       clearRoomTimers(room);
@@ -899,8 +1006,10 @@ async function handleMessage(ws, raw) {
       room.animeGuessResult = 'pending';
       room.guessedAnimeLabel = null;
       room.selectedSlotIndex = null;
+      room.exactYearGuess = null;
       room.trackStartedAt = Date.now();
       room.phase = 'guess_anime';
+      scheduleHardTrackTimer(room);
       broadcastRoom(room, { kind: 'SONG_SWAPPED', playerName: player.name });
       return;
     }
@@ -919,8 +1028,10 @@ async function handleMessage(ws, raw) {
       room.animeGuessResult = 'pending';
       room.guessedAnimeLabel = null;
       room.selectedSlotIndex = null;
+      room.exactYearGuess = null;
       room.trackStartedAt = Date.now();
       room.phase = 'guess_anime';
+      scheduleHardTrackTimer(room);
       broadcastRoom(room);
       return;
     }
@@ -968,14 +1079,32 @@ async function handleMessage(ws, raw) {
       return;
     }
 
+    if (type === 'SET_EXACT_YEAR' && isActive && room.phase === 'position_card') {
+      const yr = Number(msg.year);
+      if (Number.isInteger(yr) && yr >= 1960 && yr <= 2030) {
+        room.exactYearGuess = yr;
+        room.selectedSlotIndex = findSlotIndexForYear(player.timeline, yr);
+        broadcastRoom(room);
+      } else if (msg.year === null) {
+        room.exactYearGuess = null;
+        broadcastRoom(room);
+      }
+      return;
+    }
+
     if (
       type === 'CONFIRM_POSITION' &&
       isActive &&
       room.phase === 'position_card' &&
       room.selectedSlotIndex !== null
     ) {
+      if (room.settings?.difficulty === 'hard' && !room.isBoughtCard && !room.exactYearGuess) {
+        sendJson(ws, { type: 'ERROR', message: 'No modo Difícil, digite o ano exato (ex: 2016)!' });
+        return;
+      }
       clearRoomTimers(room);
       room.boughtEndsAt = null;
+      room.trackEndsAt = null;
 
       // Bought card or solo game -> resolve right away
       if (room.isBoughtCard || room.players.length <= 1) {
@@ -1092,11 +1221,13 @@ async function handleMessage(ws, raw) {
       room.animeGuessResult = 'pending';
       room.guessedAnimeLabel = null;
       room.selectedSlotIndex = null;
+      room.exactYearGuess = null;
       room.challenges = [];
       room.passedChallengePlayerIds = [];
       room.challengeEndsAt = null;
       room.boughtEndsAt = null;
       room.trackStartedAt = null;
+      room.trackEndsAt = null;
       room.resolution = null;
 
       broadcastRoom(room);

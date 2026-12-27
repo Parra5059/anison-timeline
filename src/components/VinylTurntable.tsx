@@ -28,6 +28,8 @@ interface VinylTurntableProps {
   onSongEnded: () => void;
   onFreeSwapBrokenTrack: () => void;
   boughtCountdownSec?: number;
+  hardTimeLimitSec?: number | null;
+  hardCountdownSec?: number | null;
 }
 
 function formatTime(seconds: number): string {
@@ -50,6 +52,8 @@ export const VinylTurntable: React.FC<VinylTurntableProps> = ({
   onSongEnded,
   onFreeSwapBrokenTrack,
   boughtCountdownSec = 20,
+  hardTimeLimitSec = null,
+  hardCountdownSec = null,
 }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -171,10 +175,21 @@ export const VinylTurntable: React.FC<VinylTurntableProps> = ({
       .catch(() => {});
   };
 
-  const remaining = duration > 0 ? Math.max(0, duration - currentTime) : 0;
-  const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+  const isHardLimited = Boolean(hardTimeLimitSec && hardTimeLimitSec > 0 && !isBoughtCard);
+  const remaining = isHardLimited
+    ? Math.max(0, hardCountdownSec ?? hardTimeLimitSec!)
+    : duration > 0
+    ? Math.max(0, duration - currentTime)
+    : 0;
+  const progress = isHardLimited
+    ? Math.min(100, Math.max(0, ((hardTimeLimitSec! - remaining) / hardTimeLimitSec!) * 100))
+    : duration > 0
+    ? Math.min(100, (currentTime / duration) * 100)
+    : 0;
   const isUrgent =
-    (!isBoughtCard && shouldPlayAudio && duration > 0 && remaining <= 15) ||
+    (!isBoughtCard &&
+      shouldPlayAudio &&
+      (isHardLimited ? remaining <= 5 : duration > 0 && remaining <= 15)) ||
     (isBoughtCard && phase === 'position_card' && boughtCountdownSec <= 5);
 
   // Decorative VU bars (16 channels)
@@ -339,7 +354,11 @@ export const VinylTurntable: React.FC<VinylTurntableProps> = ({
                 <div className="flex items-end justify-between gap-3">
                   <div className="min-w-0">
                     <span className="font-mono-tech text-[10px] tracking-[0.18em] uppercase text-[#8F8579]">
-                      {isRevealed ? 'FAIXA REVELADA' : 'TEMPO RESTANTE DA OPENING'}
+                      {isRevealed
+                        ? 'FAIXA REVELADA'
+                        : isHardLimited
+                        ? 'MODO DIFÍCIL · LIMITE DE 20S'
+                        : 'TEMPO RESTANTE DA OPENING'}
                     </span>
                     <div
                       className={`font-mono-tech font-bold leading-none mt-1 tabular-nums ${
@@ -350,6 +369,8 @@ export const VinylTurntable: React.FC<VinylTurntableProps> = ({
                     >
                       {isRevealed
                         ? `${card.year} · ${card.title}`
+                        : isHardLimited
+                        ? formatTime(remaining)
                         : duration > 0
                         ? formatTime(remaining)
                         : '--:--'}
@@ -389,6 +410,8 @@ export const VinylTurntable: React.FC<VinylTurntableProps> = ({
                     <span>
                       {isRevealed
                         ? card.songTitle
+                        : isHardLimited
+                        ? `LIMITE ${formatTime(hardTimeLimitSec!)}`
                         : duration > 0
                         ? formatTime(duration)
                         : 'CARREGANDO ÁUDIO...'}

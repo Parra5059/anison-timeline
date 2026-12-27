@@ -1,3 +1,5 @@
+export type DifficultyId = 'easy' | 'medium' | 'hard';
+
 export interface AnimeCard {
   id: string;
   malId: number;
@@ -17,6 +19,7 @@ export interface AnimeCard {
   accentColor: string | null;
   myStatus: string;
   myScore: number;
+  popularity?: number;
   type: string;
   genres: string[];
 }
@@ -94,6 +97,7 @@ export interface TurnResolution {
 
 export interface GameSettings {
   winTarget: number;
+  difficulty: DifficultyId;
   includeDropped: boolean;
   sfxEnabled: boolean;
 }
@@ -113,6 +117,7 @@ export interface GameState {
   animeGuessResult: 'pending' | 'correct' | 'wrong' | 'skipped';
   guessedAnimeLabel: string | null;
   selectedSlotIndex: number | null;
+  exactYearGuess: number | null;
   challenges: ChallengeBet[];
   resolution: TurnResolution | null;
   winnerId: string | null;
@@ -159,11 +164,13 @@ export interface OnlineRoomState {
   animeGuessResult: 'pending' | 'correct' | 'wrong' | 'skipped';
   guessedAnimeLabel: string | null;
   selectedSlotIndex: number | null;
+  exactYearGuess?: number | null;
   challenges: ChallengeBet[];
   passedChallengePlayerIds: string[];
   challengeEndsAt: number | null;
   boughtEndsAt: number | null;
   trackStartedAt: number | null;
+  trackEndsAt?: number | null;
   resolution: TurnResolution | null;
   winnerId: string | null;
   victoryLootboxAwarded?: boolean;

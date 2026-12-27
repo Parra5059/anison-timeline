@@ -11,9 +11,10 @@ import {
   Wifi,
   Sparkles,
 } from 'lucide-react';
-import type { OnlineRoomState } from '../types/game';
+import type { DifficultyId, OnlineRoomState } from '../types/game';
 import { PLAYER_COLORS } from '../utils/decadeTheme';
 import { getEffectivePlayerColor, getVinylSkinById } from '../utils/vinylSkins';
+import { DIFFICULTY_CONFIGS, DIFFICULTY_LIST } from '../utils/gameLogic';
 import { VinylDiscVisual } from './VinylDiscVisual';
 import { sfx } from '../utils/sfx';
 
@@ -25,7 +26,7 @@ interface OnlineWaitingRoomProps {
   equippedVinylId?: string | null;
   onEquipVinyl?: (vinylId: string | null) => void;
   onUpdateProfile: (data: { name?: string; color?: string }) => void;
-  onUpdateSettings: (data: { winTarget?: number }) => void;
+  onUpdateSettings: (data: { winTarget?: number; difficulty?: DifficultyId }) => void;
   onStartGame: () => void;
   onLeaveRoom: () => void;
 }
@@ -297,14 +298,54 @@ export const OnlineWaitingRoom: React.FC<OnlineWaitingRoomProps> = ({
         </div>
 
         {/* Settings Row (Editable by Host, visible to everyone) */}
-        <div className="pt-2 border-t border-[#F5EFE4]/10">
+        <div className="pt-2 border-t border-[#F5EFE4]/10 grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5">
             <div className="flex items-center justify-between gap-2 mb-2">
               <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084]">
-                META PARA VENCER {isHost ? '' : '(DEFINIDA PELO HOST)'}
+                DIFICULDADE {isHost ? '' : '(HOST)'}
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {DIFFICULTY_LIST.map((d) => {
+                const active = (room.settings.difficulty || 'medium') === d.id;
+                return (
+                  <button
+                    key={d.id}
+                    type="button"
+                    disabled={!isHost}
+                    onClick={() => {
+                      sfx.click();
+                      onUpdateSettings({ difficulty: d.id });
+                    }}
+                    className={`py-2 px-2 rounded-lg text-center transition border ${
+                      active
+                        ? 'bg-[#26201B] text-[#FFF8EE]'
+                        : 'bg-[#1D1916] border-transparent text-[#B7AD9F]'
+                    } ${isHost ? 'cursor-pointer hover:text-[#FFF8EE]' : 'opacity-85 cursor-default'}`}
+                    style={active ? { borderColor: d.accentHex } : undefined}
+                  >
+                    <span
+                      className="font-mono-tech text-xs font-extrabold block"
+                      style={{ color: active ? d.accentHex : undefined }}
+                    >
+                      {d.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="font-mono-tech text-[10px] text-[#B7AD9F] mt-2 leading-snug">
+              {DIFFICULTY_CONFIGS[room.settings.difficulty || 'medium'].detail}
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3.5">
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084]">
+                META PARA VENCER {isHost ? '' : '(HOST)'}
               </span>
               <span className="font-mono-tech text-[10px] text-[#B7AD9F]">
-                {totalCatalogCount} OPs no baralho
+                {totalCatalogCount} OPs no catálogo
               </span>
             </div>
             <div className="grid grid-cols-3 gap-2">

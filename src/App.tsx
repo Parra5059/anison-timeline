@@ -30,6 +30,9 @@ import type {
 import {
   buildUniformNonRepeatingDeck,
   clearGameState,
+  DIFFICULTY_CONFIGS,
+  filterCatalogByDifficulty,
+  findSlotIndexForYear,
   loadGameState,
   resolveCardFlip,
   saveGameState,
@@ -59,6 +62,7 @@ const CATALOG = rawCatalog as AnimeCard[];
 
 const CHALLENGE_SECONDS = 10;
 const BOUGHT_CARD_SECONDS = 20;
+const HARD_TRACK_SECONDS = 20;
 
 function formatTitleWithYear(title: string, year: number): string {
   return title.includes(`(${year})`) ? title : `${title} (${year})`;
@@ -81,7 +85,7 @@ export function App() {
   const [savedGame, setSavedGame] = useState<GameState | null>(() => loadGameState());
   const [localGame, setLocalGame] = useState<GameState>(() => ({
     screen: 'lobby',
-    settings: { winTarget: 10, includeDropped: true, sfxEnabled: true },
+    settings: { winTarget: 10, difficulty: 'medium', includeDropped: true, sfxEnabled: true },
     players: [],
     activePlayerIndex: 0,
     roundNumber: 1,
@@ -94,6 +98,7 @@ export function App() {
     animeGuessResult: 'pending',
     guessedAnimeLabel: null,
     selectedSlotIndex: null,
+    exactYearGuess: null,
     challenges: [],
     resolution: null,
     winnerId: null,
@@ -104,8 +109,11 @@ export function App() {
   const [selectedChallengerId, setSelectedChallengerId] = useState<string | null>(null);
   const [localChallengeTimer, setLocalChallengeTimer] = useState<number>(CHALLENGE_SECONDS);
   const [localBoughtTimer, setLocalBoughtTimer] = useState<number>(BOUGHT_CARD_SECONDS);
+  const [localHardTimer, setLocalHardTimer] = useState<number>(HARD_TRACK_SECONDS);
   const [onlineChallengeMsLeft, setOnlineChallengeMsLeft] = useState<number>(0);
   const [onlineBoughtSecLeft, setOnlineBoughtSecLeft] = useState<number>(BOUGHT_CARD_SECONDS);
+  const [onlineHardSecLeft, setOnlineHardSecLeft] = useState<number>(HARD_TRACK_SECONDS);
+  const [exactYearInput, setExactYearInput] = useState<string>('');
   const [copiedRoomLink, setCopiedRoomLink] = useState<boolean>(false);
 
   const [inspectCard, setInspectCard] = useState<{
@@ -279,7 +287,30 @@ export function App() {
 
     const challengeEndsAt = online.room.challengeEndsAt;
     const boughtEndsAt = online.room.boughtEndsAt;
+    const trackEndsAt = online.room.trackEndsAt;
     const phase = online.room.phase;
+
+    if (
+      (phase === 'guess_anime' || phase === 'position_card') &&
+      !online.room.isBoughtCard &&
+      trackEndsAt
+    ) {
+      lastTickSecRef.current = -1;
+      const update = () => {
+        const leftSec = Math.max(
+          0,
+          Math.ceil((trackEndsAt - (Date.now() + online.clockOffsetMs)) / 1000)
+        );
+        setOnlineHardSecLeft(leftSec);
+        if (leftSec > 0 && leftSec <= 5 && leftSec !== lastTickSecRef.current) {
+          lastTickSecRef.current = leftSec;
+          sfx.tick();
+        }
+      };
+      update();
+      const id = window.setInterval(update, 150);
+      return () => window.clearInterval(id);
+    }
 
     if (phase === 'challenge_window' && challengeEndsAt) {
       lastTickSecRef.current = -1;
@@ -320,9 +351,16 @@ export function App() {
     online.room?.phase,
     online.room?.challengeEndsAt,
     online.room?.boughtEndsAt,
+    online.room?.trackEndsAt,
     online.room?.isBoughtCard,
     online.clockOffsetMs,
   ]);
+
+  // Reset exact-year input whenever the active card changes
+  const currentCardIdUnified = isOnline ? online.room?.currentCard?.id : localGame.currentCard?.id;
+  useEffect(() => {
+    setExactYearInput('');
+  }, [currentCardIdUnified]);
 
   // --- LOCAL MODE HELPERS ---
   const drawNextCardLocal = (
@@ -347,7 +385,10 @@ export function App() {
     drafts: { name: string; color: string }[],
     settings: GameSettings
   ) => {
-    const shuffled = buildUniformNonRepeatingDeck(CATALOG);
+    const diff = settings.difficulty || 'medium';
+    const filteredPool = filterCatalogByDifficulty(CATALOG, diff);
+    const shuffled = buildUniformNonRepeatingDeck(filteredPool);
+    const startingCoins = DIFFICULTY_CONFIGS[diff].startingCoins;
 
     const players: Player[] = drafts.map((d, idx) => {
       const starterCard = shuffled[idx];
@@ -363,7 +404,7 @@ export function App() {
         equippedVinylId: isLoggedUser ? auth.account!.equippedVinylId : null,
         name: d.name,
         color: d.color,
-        coins: 2,
+        coins: startingCoins,
         timeline: starterCard ? [starterCard] : [],
       };
     });
@@ -378,7 +419,7 @@ export function App() {
     setViewingPlayerIndex(0);
     setLocalGame({
       screen: 'playing',
-      settings,
+      settings: { ...settings, difficulty: diff },
       players,
       activePlayerIndex: 0,
       roundNumber: 1,
@@ -391,6 +432,7 @@ export function App() {
       animeGuessResult: 'pending',
       guessedAnimeLabel: null,
       selectedSlotIndex: null,
+      exactYearGuess: null,
       challenges: [],
       resolution: null,
       winnerId: null,
@@ -407,7 +449,11 @@ export function App() {
         prev.selectedSlotIndex,
         prev.currentCard,
         prev.challenges,
-        prev.isBoughtCard
+        prev.isBoughtCard,
+        {
+          requireExactYear: prev.settings.difficulty === 'hard',
+          exactYearGuess: prev.exactYearGuess,
+        }
       );
       const winner = updatedPlayers.find((p) => p.timeline.length >= prev.settings.winTarget);
 
@@ -520,6 +566,37 @@ export function App() {
     return () => window.clearTimeout(id);
   }, [isOnline, localGame.screen, localGame.isBoughtCard, localGame.phase, localBoughtTimer, handleLocalTimeout]);
 
+  // Local 20s Hard-Mode track countdown
+  useEffect(() => {
+    if (
+      isOnline ||
+      localGame.screen !== 'playing' ||
+      localGame.settings.difficulty !== 'hard' ||
+      localGame.isBoughtCard ||
+      (localGame.phase !== 'guess_anime' && localGame.phase !== 'position_card')
+    ) {
+      return;
+    }
+    if (localHardTimer <= 0) {
+      handleLocalTimeout();
+      return;
+    }
+    const id = window.setTimeout(() => {
+      const next = localHardTimer - 1;
+      if (next > 0 && next <= 5) sfx.tick();
+      setLocalHardTimer(next);
+    }, 1000);
+    return () => window.clearTimeout(id);
+  }, [
+    isOnline,
+    localGame.screen,
+    localGame.settings.difficulty,
+    localGame.isBoughtCard,
+    localGame.phase,
+    localHardTimer,
+    handleLocalTimeout,
+  ]);
+
   // --- UNIFIED ACTION DISPATCHERS (Online sends WS, Local mutates state) ---
   const handleDrawMysteryCard = () => {
     sfx.needleDrop();
@@ -528,6 +605,8 @@ export function App() {
       return;
     }
     setSelectedChallengerId(null);
+    setLocalHardTimer(HARD_TRACK_SECONDS);
+    setExactYearInput('');
     setLocalGame((prev) => {
       const { card, nextDeck, nextDiscard } = drawNextCardLocal(prev.deck, prev.discardPile);
       if (!card) return prev;
@@ -541,6 +620,7 @@ export function App() {
         animeGuessResult: 'pending',
         guessedAnimeLabel: null,
         selectedSlotIndex: null,
+        exactYearGuess: null,
         challenges: [],
         resolution: null,
         phase: 'guess_anime',
@@ -590,6 +670,8 @@ export function App() {
     }
     const active = localGame.players[localGame.activePlayerIndex];
     if (!active || active.coins < 1 || localGame.swappedThisTurn || localGame.isBoughtCard) return;
+    setLocalHardTimer(HARD_TRACK_SECONDS);
+    setExactYearInput('');
     setLocalGame((prev) => {
       const baseDiscard = prev.currentCard
         ? [...prev.discardPile, prev.currentCard]
@@ -609,6 +691,7 @@ export function App() {
         animeGuessResult: 'pending',
         guessedAnimeLabel: null,
         selectedSlotIndex: null,
+        exactYearGuess: null,
         phase: 'guess_anime',
       };
     });
@@ -620,6 +703,8 @@ export function App() {
       online.sendAction({ type: 'FREE_SWAP_BROKEN_TRACK' });
       return;
     }
+    setLocalHardTimer(HARD_TRACK_SECONDS);
+    setExactYearInput('');
     setLocalGame((prev) => {
       const baseDiscard = prev.currentCard
         ? [...prev.discardPile, prev.currentCard]
@@ -632,6 +717,7 @@ export function App() {
         discardPile: nextDiscard,
         currentCard: card,
         selectedSlotIndex: null,
+        exactYearGuess: null,
         animeGuessResult: 'pending',
         guessedAnimeLabel: null,
         phase: 'guess_anime',
@@ -705,6 +791,28 @@ export function App() {
       return;
     }
     setLocalGame((prev) => ({ ...prev, selectedSlotIndex: slotIndex }));
+  };
+
+  const handleExactYearInputChange = (rawVal: string) => {
+    const cleaned = rawVal.replace(/\D/g, '').slice(0, 4);
+    setExactYearInput(cleaned);
+    const parsed = cleaned.length === 4 ? Number(cleaned) : null;
+    const validYear = parsed !== null && parsed >= 1960 && parsed <= 2030 ? parsed : null;
+    if (isOnline) {
+      online.sendAction({ type: 'SET_EXACT_YEAR', year: validYear });
+      return;
+    }
+    setLocalGame((prev) => {
+      const active = prev.players[prev.activePlayerIndex];
+      return {
+        ...prev,
+        exactYearGuess: validYear,
+        selectedSlotIndex:
+          validYear !== null && active
+            ? findSlotIndexForYear(active.timeline, validYear)
+            : prev.selectedSlotIndex,
+      };
+    });
   };
 
   const handleConfirmPosition = () => {
@@ -1135,6 +1243,9 @@ export function App() {
   const animeGuessResult = isOnline ? online.room!.animeGuessResult : localGame.animeGuessResult;
   const guessedAnimeLabel = isOnline ? online.room!.guessedAnimeLabel : localGame.guessedAnimeLabel;
   const selectedSlotIndex = isOnline ? online.room!.selectedSlotIndex : localGame.selectedSlotIndex;
+  const exactYearGuess = isOnline ? (online.room!.exactYearGuess ?? null) : localGame.exactYearGuess;
+  const isHardMode = (settings.difficulty || 'medium') === 'hard';
+  const activeDiffInfo = DIFFICULTY_CONFIGS[settings.difficulty || 'medium'];
   const challenges = isOnline ? online.room!.challenges : localGame.challenges;
   const passedChallengePlayerIds = isOnline ? online.room!.passedChallengePlayerIds : [];
   const resolution = isOnline ? online.room!.resolution : localGame.resolution;
@@ -1215,6 +1326,17 @@ export function App() {
             </span>
             <span className="font-mono-tech text-[11px] text-[#A89E92]">
               RODADA {roundNumber}
+            </span>
+            <span
+              className="font-mono-tech text-[10px] font-extrabold uppercase px-2 py-0.5 rounded border"
+              style={{
+                borderColor: `${activeDiffInfo.accentHex}66`,
+                color: activeDiffInfo.accentHex,
+                backgroundColor: `${activeDiffInfo.accentHex}16`,
+              }}
+            >
+              {activeDiffInfo.label}
+              {isHardMode ? ' · 20S' : ''}
             </span>
           </div>
 
@@ -1325,6 +1447,8 @@ export function App() {
             onSongEnded={handleSongEnded}
             onFreeSwapBrokenTrack={handleFreeSwapBrokenTrack}
             boughtCountdownSec={isOnline ? onlineBoughtSecLeft : localBoughtTimer}
+            hardTimeLimitSec={isHardMode ? HARD_TRACK_SECONDS : null}
+            hardCountdownSec={isHardMode ? (isOnline ? onlineHardSecLeft : localHardTimer) : null}
           />
         </div>
 
@@ -1536,11 +1660,15 @@ export function App() {
                     <h3 className="font-display font-bold text-lg text-[#FFF8EE] mt-0.5">
                       {isBoughtCard
                         ? `Encaixe ${currentCard.title} (${currentCard.year})`
+                        : isHardMode
+                        ? 'Digite o ano exato de estreia!'
                         : 'Agora escolha o espaço na estante abaixo'}
                     </h3>
                     <p className="text-xs text-[#B7AD9F] mt-1">
                       {isBoughtCard
                         ? 'Você tem 20 segundos para escolher a posição certa na estante.'
+                        : isHardMode
+                        ? 'Modo Difícil: digite o ano exato (ex: 2016) antes dos 20s acabarem — a posição na estante encaixa automaticamente!'
                         : 'Clique no "+" entre os discos na estante abaixo e trave antes da opening acabar! Empate conta como acerto.'}
                     </p>
                   </div>
@@ -1573,17 +1701,54 @@ export function App() {
 
               {isMyTurn && (
                 <div className="space-y-2.5">
+                  {isHardMode && !isBoughtCard && (
+                    <div className="rounded-xl bg-[#13110F] border-2 border-[#E04F2E]/60 p-3 flex items-center justify-between gap-3">
+                      <label
+                        htmlFor="hard-exact-year"
+                        className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#FF9B85]"
+                      >
+                        ANO EXATO:
+                      </label>
+                      <input
+                        id="hard-exact-year"
+                        type="text"
+                        inputMode="numeric"
+                        autoFocus
+                        maxLength={4}
+                        value={exactYearInput}
+                        onChange={(e) => handleExactYearInputChange(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' && exactYearGuess && selectedSlotIndex !== null) {
+                            e.preventDefault();
+                            handleConfirmPosition();
+                          }
+                        }}
+                        placeholder="2016"
+                        className="w-36 text-center rounded-lg bg-[#1F1A17] border border-[#E04F2E]/50 px-3 py-2 font-mono-tech text-lg font-extrabold tracking-[0.18em] text-[#FFF8EE] placeholder-[#6B6157] focus:outline-none focus:border-[#FFD56B]"
+                      />
+                    </div>
+                  )}
+
                   <button
                     type="button"
-                    disabled={selectedSlotIndex === null}
+                    disabled={
+                      selectedSlotIndex === null ||
+                      (isHardMode && !isBoughtCard && !exactYearGuess)
+                    }
                     onClick={handleConfirmPosition}
                     className="te-btn w-full py-3.5 px-4 rounded-xl bg-[#E04F2E] hover:bg-[#EE5D3B] text-[#FFF8EE] font-display font-extrabold text-sm uppercase tracking-wide flex items-center justify-center gap-2 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
                   >
                     <Lock className="w-4 h-4" />
-                    {selectedSlotIndex === null
+                    {isHardMode && !isBoughtCard && !exactYearGuess
+                      ? 'Digite o ano exato (4 dígitos)'
+                      : selectedSlotIndex === null
                       ? 'Selecione um espaço na estante'
                       : isBoughtCard || players.length <= 1
-                      ? 'Confirmar e Encaixar'
+                      ? isHardMode && exactYearGuess
+                        ? `Confirmar Ano ${exactYearGuess}`
+                        : 'Confirmar e Encaixar'
+                      : isHardMode && exactYearGuess
+                      ? `Travar ${exactYearGuess} (Abre 10s p/ Duvidar)`
                       : 'Travar Posição (Abre 10s p/ Duvidar)'}
                   </button>
 

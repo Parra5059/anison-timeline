@@ -22,10 +22,11 @@ import {
   Crown,
   Store,
 } from 'lucide-react';
-import type { AccountProfile, AnimeCard, GameSettings, GameState } from '../types/game';
+import type { AccountProfile, AnimeCard, DifficultyId, GameSettings, GameState } from '../types/game';
 import { PLAYER_COLORS } from '../utils/decadeTheme';
 import { FRANCHISE_ARTS, RARITY_TIERS } from '../utils/cardArts';
 import { getEffectivePlayerColor, VINYL_SKINS } from '../utils/vinylSkins';
+import { DIFFICULTY_CONFIGS, DIFFICULTY_LIST, filterCatalogByDifficulty } from '../utils/gameLogic';
 import { CoinIcon } from './CoinBadge';
 import { VinylSleeveCard } from './VinylSleeveCard';
 import { VinylDiscVisual } from './VinylDiscVisual';
@@ -56,6 +57,7 @@ interface LobbyScreenProps {
     playerName: string;
     color: string;
     winTarget: number;
+    difficulty: DifficultyId;
     includeDropped: boolean;
   }) => void;
   onJoinOnlineRoom: (opts: { roomCode: string; playerName: string; color: string }) => void;
@@ -110,9 +112,20 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
 
   // Shared game settings
   const [winTarget, setWinTarget] = useState<number>(10);
+  const [difficulty, setDifficulty] = useState<DifficultyId>('medium');
   const [showRules, setShowRules] = useState<boolean>(false);
   const [previewComboWins, setPreviewComboWins] = useState<0 | 50 | 100>(0);
   const [enteringIchiraku, setEnteringIchiraku] = useState<boolean>(false);
+
+  const difficultyCounts = useMemo(
+    () => ({
+      easy: filterCatalogByDifficulty(catalog, 'easy').length,
+      medium: filterCatalogByDifficulty(catalog, 'medium').length,
+      hard: catalog.length,
+    }),
+    [catalog]
+  );
+  const activeDiffCfg = DIFFICULTY_CONFIGS[difficulty];
 
   const handleEnterIchirakuStorefront = () => {
     if (enteringIchiraku) return;
@@ -172,6 +185,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
     }));
     onStartLocalGame(sanitized, {
       winTarget,
+      difficulty,
       includeDropped: true,
       sfxEnabled: true,
     });
@@ -183,6 +197,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
       playerName: myName.trim() || 'Host',
       color: myColor,
       winTarget,
+      difficulty,
       includeDropped: true,
     });
   };
@@ -355,7 +370,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                   MOEDAS INICIAIS
                 </p>
                 <p className="font-mono-tech font-bold text-xl text-[#F7D78C] mt-0.5 flex items-center gap-1">
-                  <CoinIcon size="xs" /> 2
+                  <CoinIcon size="xs" /> {activeDiffCfg.startingCoins}
                 </p>
                 <p className="font-mono-tech text-[10px] text-[#B7AD9F]">sem limite</p>
               </div>
@@ -563,29 +578,76 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                 <span className="flex-1 h-[1px] bg-[#F5EFE4]/10" />
               </div>
 
-              {/* Match Options for Create Room */}
-              <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3">
-                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084] block mb-2">
-                  META PARA VENCER
-                </span>
-                <div className="grid grid-cols-3 gap-2">
-                  {[10, 15, 20].map((target) => (
-                    <button
-                      key={target}
-                      type="button"
-                      onClick={() => {
-                        sfx.click();
-                        setWinTarget(target);
-                      }}
-                      className={`py-2 px-2 rounded-lg font-mono-tech text-xs font-bold whitespace-nowrap transition cursor-pointer ${
-                        winTarget === target
-                          ? 'bg-[#F5EFE4] text-[#141210]'
-                          : 'bg-[#1D1916] text-[#B7AD9F] hover:text-[#FFF8EE]'
-                      }`}
-                    >
-                      {target} fichas
-                    </button>
-                  ))}
+              {/* Match Options for Create Room: Difficulty + Win Target */}
+              <div className="space-y-3">
+                <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084]">
+                      DIFICULDADE
+                    </span>
+                    <span className="font-mono-tech text-[10px] text-[#E5A93B]">
+                      {difficultyCounts[difficulty]} OPs no baralho
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {DIFFICULTY_LIST.map((d) => {
+                      const active = difficulty === d.id;
+                      return (
+                        <button
+                          key={d.id}
+                          type="button"
+                          onClick={() => {
+                            sfx.click();
+                            setDifficulty(d.id);
+                          }}
+                          className={`py-2 px-2 rounded-lg text-center transition cursor-pointer border ${
+                            active
+                              ? 'bg-[#26201B] text-[#FFF8EE] shadow'
+                              : 'bg-[#1D1916] border-transparent text-[#B7AD9F] hover:text-[#FFF8EE]'
+                          }`}
+                          style={active ? { borderColor: d.accentHex } : undefined}
+                        >
+                          <span
+                            className="font-mono-tech text-xs font-extrabold block"
+                            style={{ color: active ? d.accentHex : undefined }}
+                          >
+                            {d.label}
+                          </span>
+                          <span className="font-mono-tech text-[9px] opacity-80 block mt-0.5 truncate">
+                            {d.shortDesc}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="font-mono-tech text-[10px] text-[#B7AD9F] mt-2 leading-snug">
+                    {activeDiffCfg.detail}
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084] block mb-2">
+                    META PARA VENCER
+                  </span>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[10, 15, 20].map((target) => (
+                      <button
+                        key={target}
+                        type="button"
+                        onClick={() => {
+                          sfx.click();
+                          setWinTarget(target);
+                        }}
+                        className={`py-2 px-2 rounded-lg font-mono-tech text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                          winTarget === target
+                            ? 'bg-[#F5EFE4] text-[#141210]'
+                            : 'bg-[#1D1916] text-[#B7AD9F] hover:text-[#FFF8EE]'
+                        }`}
+                      >
+                        {target} fichas
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -706,29 +768,76 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
                 ))}
               </div>
 
-              {/* Match Options */}
-              <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3 mb-6">
-                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084] block mb-2">
-                  META PARA VENCER
-                </span>
-                <div className="grid grid-cols-3 gap-2">
-                  {[10, 15, 20].map((target) => (
-                    <button
-                      key={target}
-                      type="button"
-                      onClick={() => {
-                        sfx.click();
-                        setWinTarget(target);
-                      }}
-                      className={`py-2 px-2 rounded-lg font-mono-tech text-xs font-bold whitespace-nowrap transition cursor-pointer ${
-                        winTarget === target
-                          ? 'bg-[#F5EFE4] text-[#141210]'
-                          : 'bg-[#1D1916] text-[#B7AD9F] hover:text-[#FFF8EE]'
-                      }`}
-                    >
-                      {target} fichas
-                    </button>
-                  ))}
+              {/* Match Options: Difficulty + Win Target */}
+              <div className="space-y-3 mb-6">
+                <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084]">
+                      DIFICULDADE
+                    </span>
+                    <span className="font-mono-tech text-[10px] text-[#E5A93B]">
+                      {difficultyCounts[difficulty]} OPs no baralho
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {DIFFICULTY_LIST.map((d) => {
+                      const active = difficulty === d.id;
+                      return (
+                        <button
+                          key={d.id}
+                          type="button"
+                          onClick={() => {
+                            sfx.click();
+                            setDifficulty(d.id);
+                          }}
+                          className={`py-2 px-2 rounded-lg text-center transition cursor-pointer border ${
+                            active
+                              ? 'bg-[#26201B] text-[#FFF8EE] shadow'
+                              : 'bg-[#1D1916] border-transparent text-[#B7AD9F] hover:text-[#FFF8EE]'
+                          }`}
+                          style={active ? { borderColor: d.accentHex } : undefined}
+                        >
+                          <span
+                            className="font-mono-tech text-xs font-extrabold block"
+                            style={{ color: active ? d.accentHex : undefined }}
+                          >
+                            {d.label}
+                          </span>
+                          <span className="font-mono-tech text-[9px] opacity-80 block mt-0.5 truncate">
+                            {d.shortDesc}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="font-mono-tech text-[10px] text-[#B7AD9F] mt-2 leading-snug">
+                    {activeDiffCfg.detail}
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-[#13110F] border border-[#F5EFE4]/12 p-3">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#9A9084] block mb-2">
+                    META PARA VENCER
+                  </span>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[10, 15, 20].map((target) => (
+                      <button
+                        key={target}
+                        type="button"
+                        onClick={() => {
+                          sfx.click();
+                          setWinTarget(target);
+                        }}
+                        className={`py-2 px-2 rounded-lg font-mono-tech text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                          winTarget === target
+                            ? 'bg-[#F5EFE4] text-[#141210]'
+                            : 'bg-[#1D1916] text-[#B7AD9F] hover:text-[#FFF8EE]'
+                        }`}
+                      >
+                        {target} fichas
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -746,7 +855,8 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
 
           <p className="mt-3.5 text-center font-mono-tech text-[10px] text-[#8F8579] flex items-center justify-center gap-1.5">
             <Sparkles className="w-3 h-3 text-[#E5A93B]" />
-            Cada jogador começa com 1 ficha virada na estante + 2 moedas
+            Cada jogador começa com 1 ficha virada na estante + {activeDiffCfg.startingCoins}{' '}
+            {activeDiffCfg.startingCoins === 1 ? 'moeda' : 'moedas'}
           </p>
         </motion.div>
       </main>

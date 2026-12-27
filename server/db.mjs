@@ -372,6 +372,7 @@ export async function addAccountYen(accountId, delta) {
 export async function recordCardPlacement(accountId, cardId, opts = {}) {
   if (!accountId || !cardId) return null;
   const isChallengeSteal = Boolean(opts.isChallengeSteal);
+  const yenMultiplier = Number(opts.yenMultiplier || 1);
   const now = new Date().toISOString();
 
   let previousWins = 0;
@@ -405,6 +406,7 @@ export async function recordCardPlacement(accountId, cardId, opts = {}) {
   if (previousWins === 0) yenEarned += MATCH_YEN_REWARDS.newDiscovery;
   if (isChallengeSteal) yenEarned += MATCH_YEN_REWARDS.challengeSteal;
   yenEarned += getMasteryMilestoneBonus(previousWins, newWins);
+  yenEarned = Math.round(yenEarned * yenMultiplier);
 
   await addAccountYen(accountId, yenEarned);
   return { cardId, previousWins, newWins, yenEarned };
