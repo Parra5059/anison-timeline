@@ -39,3 +39,9 @@ create table if not exists public.track_mastery (
 
 create index if not exists idx_track_mastery_account on public.track_mastery(account_id);
 create index if not exists idx_sessions_account on public.sessions(account_id);
+
+-- Permissões obrigatórias para a chave service_role acessar via REST API
+grant usage on schema public to service_role;
+grant all on table public.accounts to service_role;
+grant all on table public.sessions to service_role;
+grant all on table public.track_mastery to service_role;
