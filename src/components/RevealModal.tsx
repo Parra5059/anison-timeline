@@ -151,6 +151,7 @@ export const RevealModal: React.FC<RevealModalProps> = ({
                   ? getEffectivePlayerColor(cardWinner.color, cardWinner.equippedVinylId)
                   : undefined
               }
+              vinylId={cardWinner?.equippedVinylId || null}
               masteryWins={cardWinner?.mastery?.[card.id] || 0}
               artId={
                 cardWinner

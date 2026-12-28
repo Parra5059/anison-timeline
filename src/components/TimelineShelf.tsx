@@ -181,6 +181,7 @@ export const TimelineShelf: React.FC<TimelineShelfProps> = ({
                               }
                               compact
                               playerColor={effectiveOwnerColor}
+                              vinylId={owner.equippedVinylId || null}
                             />
                           )}
                           <span

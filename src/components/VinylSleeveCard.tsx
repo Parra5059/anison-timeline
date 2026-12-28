@@ -5,6 +5,7 @@ import type { AnimeCard } from '../types/game';
 import { getContrastInk, getDecadePalette } from '../utils/decadeTheme';
 import { getMasteryTier } from '../utils/mastery';
 import { getFranchiseArtById, RARITY_BY_ID, type ArtMotif } from '../utils/cardArts';
+import { VinylDiscVisual } from './VinylDiscVisual';
 
 const FranchiseArtMotifOverlay: React.FC<{ motif?: ArtMotif; compact?: boolean }> = ({
   motif,
@@ -686,6 +687,7 @@ interface MysterySleeveCardProps {
   label?: string;
   compact?: boolean;
   playerColor?: string;
+  vinylId?: string | null;
 }
 
 export const MysterySleeveCard: React.FC<MysterySleeveCardProps> = ({
@@ -693,6 +695,7 @@ export const MysterySleeveCard: React.FC<MysterySleeveCardProps> = ({
   label = 'DISCO MISTERIOSO',
   compact = false,
   playerColor = '#E04F2E',
+  vinylId = null,
 }) => {
   return (
     <div
@@ -720,38 +723,48 @@ export const MysterySleeveCard: React.FC<MysterySleeveCardProps> = ({
         </div>
 
         <div className="flex flex-col items-center gap-2 my-2">
-          <div
-            className={`rounded-full flex items-center justify-center relative ${
-              compact ? 'w-16 h-16' : 'w-24 h-24'
-            }`}
-            style={{
-              backgroundImage: `
-                repeating-radial-gradient(
-                  circle at 50% 50%,
-                  rgba(12, 10, 9, 0.48) 0px,
-                  rgba(12, 10, 9, 0.48) 1.3px,
-                  rgba(255, 248, 238, 0.08) 2px,
-                  rgba(12, 10, 9, 0.14) 3.2px
-                ),
-                radial-gradient(
-                  circle at 50% 50%,
-                  color-mix(in srgb, ${playerColor} 78%, #161311) 0%,
-                  color-mix(in srgb, ${playerColor} 50%, #0E0C0B) 100%
-                )
-              `,
-              boxShadow: `inset 0 0 0 1.5px color-mix(in srgb, ${playerColor} 55%, #FFF8EE), 0 10px 22px rgba(0,0,0,0.55)`,
-            }}
-          >
-            <div className="vinyl-sheen absolute inset-0 rounded-full" />
+          {vinylId ? (
             <div
-              className={`rounded-full flex items-center justify-center font-mono-tech font-extrabold text-[#171411] bg-[#F5EFE4] border-2 ${
-                compact ? 'w-6 h-6 text-[10px]' : 'w-9 h-9 text-sm'
+              className={`relative rounded-full shadow-[0_10px_22px_rgba(0,0,0,0.55)] ${
+                compact ? 'w-16 h-16' : 'w-24 h-24'
               }`}
-              style={{ borderColor: playerColor }}
             >
-              ?
+              <VinylDiscVisual vinylId={vinylId} playerColor={playerColor} spinning />
             </div>
-          </div>
+          ) : (
+            <div
+              className={`rounded-full flex items-center justify-center relative ${
+                compact ? 'w-16 h-16' : 'w-24 h-24'
+              }`}
+              style={{
+                backgroundImage: `
+                  repeating-radial-gradient(
+                    circle at 50% 50%,
+                    rgba(12, 10, 9, 0.48) 0px,
+                    rgba(12, 10, 9, 0.48) 1.3px,
+                    rgba(255, 248, 238, 0.08) 2px,
+                    rgba(12, 10, 9, 0.14) 3.2px
+                  ),
+                  radial-gradient(
+                    circle at 50% 50%,
+                    color-mix(in srgb, ${playerColor} 78%, #161311) 0%,
+                    color-mix(in srgb, ${playerColor} 50%, #0E0C0B) 100%
+                  )
+                `,
+                boxShadow: `inset 0 0 0 1.5px color-mix(in srgb, ${playerColor} 55%, #FFF8EE), 0 10px 22px rgba(0,0,0,0.55)`,
+              }}
+            >
+              <div className="vinyl-sheen absolute inset-0 rounded-full" />
+              <div
+                className={`rounded-full flex items-center justify-center font-mono-tech font-extrabold text-[#171411] bg-[#F5EFE4] border-2 ${
+                  compact ? 'w-6 h-6 text-[10px]' : 'w-9 h-9 text-sm'
+                }`}
+                style={{ borderColor: playerColor }}
+              >
+                ?
+              </div>
+            </div>
+          )}
           <span className="font-mono-tech text-[10px] font-semibold tracking-[0.18em] uppercase text-[#F5EFE4]">
             {label}
           </span>
@@ -773,6 +786,7 @@ interface FlipRevealCardProps {
   flipped: boolean;
   highlight?: 'none' | 'valid' | 'wrong';
   obiColorOverride?: string;
+  vinylId?: string | null;
   masteryWins?: number;
   artId?: string | null;
 }
@@ -782,6 +796,7 @@ export const FlipRevealCard: React.FC<FlipRevealCardProps> = ({
   flipped,
   highlight = 'none',
   obiColorOverride,
+  vinylId = null,
   masteryWins = 0,
   artId = null,
 }) => {
@@ -799,6 +814,7 @@ export const FlipRevealCard: React.FC<FlipRevealCardProps> = ({
             catalogCode={card.catalogCode}
             label="VIRANDO DISCO..."
             playerColor={obiColorOverride || '#E04F2E'}
+            vinylId={vinylId}
           />
         </div>
 
